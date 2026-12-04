@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Skills</title>
+<meta name="description" content="Copy-ready Claude Code skill markdowns. Each card is sized by how much the skill says.">
+<link rel="icon" type="image/png" href="../assets/ibrahim-image-circle.png">
+<!-- GENERATED FILE. Built by the add-md-skill skill (~/.claude/skills/add-md-skill/) from skills/mds/*.md.
+     Do not hand-edit: add or change a markdown in skills/mds/ and rebuild with /add-md-skill. -->
+<style>
+  /* Skills board. One screen, no scrolling, laid out like TaskMaster: a squarified treemap
+     where a card's AREA is the size of its skill (words in the markdown). */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #020617; overflow: hidden; }
+  body {
+    color: #e2e8f0;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  code, pre, .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace; }
+  :root { --accent: 251, 113, 133; } /* rose: the Skills hub accent */
+
+  #board {
+    position: fixed;
+    inset: 0;
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+             max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    background: radial-gradient(120% 80% at 100% 0%, #1a0f22 0%, #020617 60%);
+  }
+  .frame {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 20px;
+    background: rgba(8, 13, 26, 0.86);
+    box-shadow: 0 0 40px rgba(var(--accent), 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  /* ---- Top bar ---- */
+  .bar { display: flex; align-items: center; gap: 10px; padding: 4px 6px 2px; min-width: 0; }
+  .back {
+    flex: none; display: grid; place-items: center; width: 34px; height: 34px;
+    border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.18); color: #94a3b8; text-decoration: none;
+  }
+  .back:hover { color: #fff; border-color: rgba(var(--accent), 0.6); }
+  .brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; color: #fff; white-space: nowrap; }
+  .brand h1 span { color: rgb(var(--accent)); }
+  .meta { font-size: 12px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search {
+    margin-left: auto; flex: 0 1 260px; min-width: 120px;
+    background: #0f172a; border: 1px solid #1e293b; color: #e2e8f0; border-radius: 10px;
+    padding: 8px 12px; font-size: 13px; outline: none;
+  }
+  .search:focus { border-color: rgba(var(--accent), 0.7); }
+  .cmd {
+    flex: none; font-size: 12px; color: rgb(var(--accent)); border: 1px dashed rgba(var(--accent), 0.45);
+    border-radius: 10px; padding: 7px 10px; white-space: nowrap;
+  }
+  @media (max-width: 640px) { .cmd, .meta { display: none; } .search { flex-basis: 100%; } }
+
+  /* ---- Treemap area ---- */
+  .area { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; }
+  .empty {
+    position: absolute; inset: 0; display: none; place-items: center; text-align: center;
+    color: #64748b; font-size: 14px;
+  }
+  .empty.show { display: grid; }
+
+  /* ---- A skill card ---- */
+  .tile {
+    --c: 251, 113, 133;
+    position: absolute;
+    overflow: hidden;
+    border-radius: 14px;
+    background: linear-gradient(to bottom, rgba(var(--c), 0.12), rgba(var(--c), 0.03) 55%), #0b1324;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-top: 3px solid rgba(var(--c), 0.9);
+    transition: left 320ms ease, top 320ms ease, width 320ms ease, height 320ms ease,
+                border-color 200ms ease, box-shadow 200ms ease;
+  }
+  .tile:hover { border-color: rgba(var(--c), 0.55); box-shadow: 0 0 26px rgba(var(--c), 0.18); }
+  .tile .hit {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    gap: 0.45em; padding: 2.4em 1.1em 3em; text-align: left;
+    font-size: var(--fs, 16px);
+  }
+  .tile .hit:focus-visible { outline: 2px solid rgb(var(--c)); outline-offset: -6px; border-radius: 12px; }
+  .tile .size {
+    position: absolute; top: 0.7rem; left: 0.85rem; z-index: 2; pointer-events: none;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgb(var(--c)); white-space: nowrap;
+  }
+  .tile .name {
+    font-size: 1.15em; font-weight: 700; color: #fff; line-height: 1.2;
+    word-break: break-word; max-width: 100%;
+  }
+  .tile .name i { font-style: normal; color: rgb(var(--c)); }
+  .tile .purpose {
+    font-size: 0.72em; line-height: 1.45; color: #94a3b8; max-width: 46em;
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tile .hint { font-size: 0.6em; color: #64748b; }
+  .tile .hint code { color: #cbd5e1; }
+  .tile .copy {
+    position: absolute; right: 0.7rem; bottom: 0.7rem; z-index: 2;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700; color: #0b1324;
+    background: rgb(var(--c)); border-radius: 9px; padding: 6px 11px;
+  }
+  .tile .copy:hover { filter: brightness(1.1); }
+  .tile .copy.ok { background: #34d399; }
+  .tile.tiny .purpose, .tile.tiny .hint { display: none; }
+  .tile.tiny .hit { padding: 2em 0.7em 2.6em; }
+  .tile.micro .size, .tile.micro .copy span { display: none; }
+  .tile.micro .hit { padding: 0.5em; justify-content: center; }
+
+  /* ---- Detail sheet ---- */
+  .scrim {
+    position: fixed; inset: 0; z-index: 50; display: none;
+    background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(3px);
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .scrim.open { display: flex; }
+  .sheet {
+    --c: 251, 113, 133;
+    width: min(860px, 100%); max-height: 100%; display: flex; flex-direction: column;
+    background: #0b1324; border: 1px solid rgba(148, 163, 184, 0.16); border-top: 3px solid rgb(var(--c));
+    border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  }
+  .sheet header { padding: 18px 20px 12px; display: flex; gap: 12px; align-items: flex-start; }
+  .sheet header .t { flex: 1; min-width: 0; }
+  .sheet h2 { font-size: 20px; color: #fff; word-break: break-word; }
+  .sheet h2 i { font-style: normal; color: rgb(var(--c)); }
+  .sheet .d { margin-top: 6px; font-size: 14px; color: #94a3b8; line-height: 1.5; }
+  .sheet .facts { margin-top: 8px; font-size: 12px; color: #64748b; }
+  .sheet .x { flex: none; width: 34px; height: 34px; border-radius: 10px; color: #94a3b8; font-size: 20px; }
+  .sheet .x:hover { background: #1e293b; color: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 12px; }
+  .btn {
+    font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.2); color: #e2e8f0;
+  }
+  .btn:hover { border-color: rgba(var(--c), 0.7); }
+  .btn.primary { background: rgb(var(--c)); border-color: transparent; color: #0b1324; }
+  .btn.ok { background: #34d399; color: #0b1324; border-color: transparent; }
+  .install { padding: 0 20px 12px; font-size: 12px; color: #64748b; line-height: 1.6; }
+  .install code { color: #cbd5e1; background: #111a2e; padding: 1px 6px; border-radius: 5px; }
+  .sheet pre {
+    flex: 1 1 auto; overflow: auto; margin: 0 12px 12px; padding: 16px;
+    background: #050b18; border: 1px solid #16213a; border-radius: 12px;
+    font-size: 12.5px; line-height: 1.6; color: #cbd5e1; white-space: pre-wrap; word-break: break-word;
+  }
+  .sheet pre .h { color: rgb(var(--c)); font-weight: 700; }
+  .sheet pre .fm { color: #7dd3fc; }
+  .sheet pre .ar { color: #fbbf24; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(20px);
+    z-index: 60; opacity: 0; pointer-events: none; transition: opacity 200ms, transform 200ms;
+    background: #0f172a; border: 1px solid rgba(var(--accent), 0.5); color: #fff;
+    padding: 9px 16px; border-radius: 10px; font-size: 13px;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<!-- LOGIN OVERLAY -->
+<div id="loginView" style="position:fixed;inset:0;z-index:9999;background:#030712;display:flex;align-items:center;justify-content:center;padding:1rem">
+  <div style="width:100%;max-width:360px;background:rgba(15,23,42,0.95);border:1px solid rgba(255,255,255,0.08);border-radius:1.25rem;padding:2rem;box-shadow:0 25px 50px -12px rgba(0,0,0,0.8)">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="width:3.5rem;height:3.5rem;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem">🔒</div>
+      <h2 style="color:white;font-size:1.25rem;font-weight:700;margin:0 0 0.25rem">Secure Access</h2>
+      <p style="color:#64748b;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;margin:0">Private App</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div>
+        <label style="display:block;color:#94a3b8;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem">Username</label>
+        <input type="text" id="loginUsername" placeholder="Enter username" autocomplete="username"
+          style="width:100%;background:#1e293b;border:1px solid #334155;color:white;border-radius:0.75rem;padding:0.75rem 1rem;font-size:0.875rem;outline:none;box-sizing:border-box;transition:border-color 0.2s"
+          onfocus="this.style.borderColor='#10b981'" onblur="this.style.borderColor='#334155'">
+      </div>
+      <div>
+        <label style="display:block;color:#94a3b8;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password"
+          style="width:100%;background:#1e293b;border:1px solid #334155;color:white;border-radius:0.75rem;padding:0.75rem 1rem;font-size:0.875rem;outline:none;box-sizing:border-box;transition:border-color 0.2s"
+          onfocus="this.style.borderColor='#10b981'" onblur="this.style.borderColor='#334155'"
+          onkeydown="if(event.key==='Enter')_login()">
+      </div>
+      <button onclick="_login()"
+        style="width:100%;background:#059669;color:white;font-weight:700;padding:0.75rem 1rem;border-radius:0.75rem;border:none;cursor:pointer;font-size:0.875rem;transition:background 0.2s;margin-top:0.25rem"
+        onmouseover="this.style.background='#10b981'" onmouseout="this.style.background='#059669'">
+        Unlock
+      </button>
+      <p id="loginError" style="display:none;text-align:center;color:#f87171;font-size:0.75rem;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:0.5rem;padding:0.5rem;margin:0">
+        Incorrect credentials. Try again.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div id="board">
+  <div class="frame">
+    <div class="bar">
+      <a class="back" href="../" aria-label="Back to portfolio" title="Back to portfolio">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <div class="brand">
+        <h1>Skills<span>.</span></h1>
+        <div class="meta" id="meta"></div>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Search skills  ( / )" aria-label="Search skills">
+      <div class="cmd mono" title="Add a skill from Claude Code">/add-md-skill</div>
+    </div>
+    <div class="area" id="area">
+      <div class="empty" id="empty">No skill matches that search.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true">
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sName">
+    <header>
+      <div class="t">
+        <h2 id="sName"></h2>
+        <p class="d" id="sDesc"></p>
+        <p class="facts" id="sFacts"></p>
+      </div>
+      <button class="x" id="sClose" aria-label="Close">&times;</button>
+    </header>
+    <div class="actions">
+      <button class="btn primary" id="sCopy">Copy markdown</button>
+      <button class="btn" id="sDownload">Download .md</button>
+      <button class="btn" id="sPath">Copy save path</button>
+    </div>
+    <p class="install" id="sInstall"></p>
+    <pre id="sBody"></pre>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="skillData">[{"name":"plan-then-go","description":"Turn a multi-step request into a numbered plan, wait for an explicit go, then execute it step by step and report what changed","argumentHint":"[the task]","words":196,"lines":31,"sections":5,"file":"mds/plan-then-go.md","markdown":"---\nname: plan-then-go\ndescription: Turn a multi-step request into a numbered plan, wait for an explicit go, then execute it step by step and report what changed\nargument-hint: [the task]\n---\n\n# Plan Then Go\n\nTask: $ARGUMENTS\n\nBefore you change anything, plan. Use this for batch work (lint, clean, refactor, commit, publish) where a wrong step is costly to undo.\n\n## 1. Inspect\n- Read only what you need to understand the current state: files, git status, config.\n- Make no edits yet.\n\n## 2. Propose the plan\n- A numbered list, one action per line, in the order you will run them.\n- Name the files each step touches.\n- Mark every step that is hard to reverse (delete, overwrite, push, publish, send) with **[irreversible]**.\n- End with one \"Assumptions\" line listing the defaults you picked.\n\nThen stop and ask: \"Go?\" Do nothing else until the user answers.\n\n## 3. Execute on go\n- \"go\" runs the whole plan. \"go 1-3\" runs only those steps. Any change to the plan means proposing it again.\n- Run the steps in order. If a step fails or the facts differ from the plan, stop and report. Do not improvise a new step.\n\n## 4. Report\n- One line per step: done, skipped, or failed, with the reason.\n- What is left for the user to do, if anything.\n"},{"name":"self-evolving-setup","description":"Set up the self-evolving agent pattern (task DAG, short/long memory, on-the-fly tools) in the current project","argumentHint":"[optional project goal]","words":384,"lines":40,"sections":6,"file":"mds/self-evolving-setup.md","markdown":"---\nname: self-evolving-setup\ndescription: Set up the self-evolving agent pattern (task DAG, short/long memory, on-the-fly tools) in the current project\nargument-hint: [optional project goal]\n---\n\n# Self-Evolving Project Setup\n\nGoal (from the user, if given): $ARGUMENTS\n\nApply this pattern to the current project. Inspect the project first. Ask a question only if you are blocked. Otherwise pick sensible defaults and list them in your final message.\n\n## 1. Architecture: task DAG of tools and agents\n- Each task runs as a DAG. Nodes are tools (deterministic functions) or agents (LLM roles such as planner, coder, reviewer). Edges are data dependencies.\n- Store the graph as data (JSON/YAML), not hard-coded, so it can be inspected and edited.\n\n## 2. Learning: short and long memory\n- Short-term: per-run scratchpad of observations, errors, and retries.\n- Long-term: a store of lessons (task, what worked, what failed), retrieved by similarity at the start of each task.\n- Keep a lesson only if it improves the score on held-out eval tasks.\n\n## 3. Capability: build and use tools on the fly\n- When a step fails because a capability is missing, propose a new tool: a small script with a docstring and tests. Register it in the tool registry and reuse it.\n- Promote a tool only if its tests pass and the task succeeds with it.\n\n## Guardrails (non-negotiable)\n- No promotion without evidence. Every change (tool, lesson, graph edit) must beat the baseline on the eval suite.\n- Humans own the goals. The task spec, eval suite, and safety rules live in files the agent may not edit.\n- Every change is logged, versioned, and reversible.\n- Generated tools run in a sandbox with explicit permissions.\n\n## Steps to run now\n1. Inspect the existing project (language, layout, tests, build). Do not overwrite existing code.\n2. Scaffold only what is missing: `src/graph/`, `src/agents/`, `src/tools/`, `src/memory/short/`, `src/memory/long/`, `evals/`, `changelog/`. Adapt the paths to the project's language and conventions if they differ.\n3. Create `evals/README.md` with the task spec and a placeholder held-out eval set. Mark it as human-owned.\n4. Create `changelog/CHANGELOG.md` with a first entry: \"Pattern applied.\"\n5. Milestone 1 only: a fixed-graph agent that completes one eval task end to end. Stop there.\n6. Report: the directories created, the defaults you chose, the eval score (or \"no eval run yet\"), and the next milestone (long-term memory).\n\nDo not add graph self-editing yet. It comes after the memory and tool milestones are stable.\n"},{"name":"session-retro","description":"End-of-session retro that turns what cost time into durable lessons in CLAUDE.md or the skill that was used, so the next session does not repeat the mistake","argumentHint":"[optional focus]","words":243,"lines":38,"sections":5,"file":"mds/session-retro.md","markdown":"---\nname: session-retro\ndescription: End-of-session retro that turns what cost time into durable lessons in CLAUDE.md or the skill that was used, so the next session does not repeat the mistake\nargument-hint: [optional focus]\n---\n\n# Session Retro\n\nFocus (optional): $ARGUMENTS\n\nRun this at the end of a working session. The goal is fewer repeated mistakes, not a diary.\n\n## 1. Collect\nScan this session for moments that cost time:\n- a command or tool that failed before it worked\n- a wrong assumption you had to correct\n- a correction or stated preference from the user\n- a convention you only discovered by reading the code\n\n## 2. Filter\nKeep a lesson only if all three hold:\n- It will come up again in a future session.\n- It is not already written down. Check CLAUDE.md, the skill's SKILL.md and the README first.\n- It is specific enough to act on: \"use X, not Y, because Z\".\n\nDrop everything else, including anything already obvious from the code or the git history.\n\n## 3. Put each lesson where it will be read\n- A project fact or convention goes in `CLAUDE.md`.\n- A lesson about a skill goes in that skill's `SKILL.md` or its references.\n- A personal preference that applies to every project goes in user-level memory.\n\nUpdate an existing line instead of adding a near duplicate, and delete lines that turned out to be wrong.\n\n## 4. Report\nA short table: the lesson, where it went, and why it will matter next time. If nothing passed the filter, say \"No new lessons\" and change nothing.\n\nNever write secrets, tokens or passwords into any of these files.\n"}]</script>
+<script>
+(function () {
+  var SKILLS = JSON.parse(document.getElementById('skillData').textContent);
+  var GAP = 4, MIN_SHARE = 0.05;
+  // Card colours are picked from the name, so a skill keeps its colour across rebuilds.
+  var PALETTE = ['251, 113, 133', '56, 189, 248', '52, 211, 153', '167, 139, 250', '251, 191, 36', '244, 114, 182', '45, 212, 191', '129, 140, 248', '163, 230, 53', '251, 146, 60'];
+  var $ = function (id) { return document.getElementById(id); };
+  var area = $('area'), tiles = {}, query = '', current = null;
+
+  function hue(name) {
+    var h = 0;
+    for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    return PALETTE[h % PALETTE.length];
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function words(n) { return n.toLocaleString() + (n === 1 ? ' word' : ' words'); }
+
+  // ---------- copy ----------
+  function copyText(text, btn, label) {
+    function done() {
+      toast(label || 'Copied');
+      if (btn) { btn.classList.add('ok'); setTimeout(function () { btn.classList.remove('ok'); }, 1200); }
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+    } else { fallback(text); done(); }
+  }
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+  var toastTimer;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1500);
+  }
+
+  // ---------- layout: squarified treemap (same algorithm as TaskMaster) ----------
+  function worst(row, side) {
+    var s = 0, mx = 0, mn = Infinity;
+    row.forEach(function (it) { s += it.a; if (it.a > mx) mx = it.a; if (it.a < mn) mn = it.a; });
+    return Math.max(side * side * mx / (s * s), (s * s) / (side * side * mn));
+  }
+  function place(row, r) {
+    var s = row.reduce(function (n, it) { return n + it.a; }, 0);
+    if (r.w >= r.h) {
+      var cw = s / r.h, y = r.y;
+      row.forEach(function (it) { var h = it.a / cw; it.r = { x: r.x, y: y, w: cw, h: h }; y += h; });
+      return { x: r.x + cw, y: r.y, w: r.w - cw, h: r.h };
+    }
+    var rh = s / r.w, x = r.x;
+    row.forEach(function (it) { var w = it.a / rh; it.r = { x: x, y: r.y, w: w, h: rh }; x += w; });
+    return { x: r.x, y: r.y + rh, w: r.w, h: r.h - rh };
+  }
+  function squarify(items, r) {
+    var row = [], i = 0;
+    while (i < items.length) {
+      var side = Math.min(r.w, r.h), it = items[i];
+      if (!row.length || worst(row.concat(it), side) <= worst(row, side)) { row.push(it); i++; }
+      else { r = place(row, r); row = []; }
+    }
+    if (row.length) place(row, r);
+  }
+
+  function visible() {
+    var q = query.trim().toLowerCase();
+    return SKILLS.filter(function (s) {
+      return !q || (s.name + ' ' + s.description + ' ' + s.markdown).toLowerCase().indexOf(q) !== -1;
+    }).sort(function (a, b) { return b.words - a.words || a.name.localeCompare(b.name); });
+  }
+
+  function buildTile(s) {
+    var el = document.createElement('div');
+    el.className = 'tile';
+    el.style.setProperty('--c', hue(s.name));
+    el.innerHTML =
+      '<div class="size">' + esc(words(s.words)) + '</div>' +
+      '<button class="hit" type="button">' +
+        '<span class="name mono"><i>/</i>' + esc(s.name) + '</span>' +
+        '<span class="purpose">' + esc(s.description) + '</span>' +
+        (s.argumentHint ? '<span class="hint">args <code>' + esc(s.argumentHint) + '</code></span>' : '') +
+      '</button>' +
+      '<button class="copy" type="button" aria-label="Copy the ' + esc(s.name) + ' markdown">' +
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+        '<span>Copy</span></button>';
+    el.querySelector('.hit').addEventListener('click', function () { openSheet(s); });
+    el.querySelector('.hit').title = 'Open ' + s.name;
+    el.querySelector('.copy').addEventListener('click', function (e) {
+      e.stopPropagation();
+      copyText(s.markdown, e.currentTarget, 'Copied /' + s.name);
+    });
+    area.appendChild(el);
+    return el;
+  }
+
+  function layout() {
+    var W = area.clientWidth, H = area.clientHeight;
+    var list = visible();
+    $('empty').classList.toggle('show', !list.length);
+    Object.keys(tiles).forEach(function (n) {
+      if (!list.some(function (s) { return s.name === n; })) { tiles[n].remove(); delete tiles[n]; }
+    });
+    if (!list.length || !W || !H) return;
+    // Area is proportional to words, with a floor so a short skill stays readable.
+    var total = list.reduce(function (n, s) { return n + s.words; }, 0);
+    var weights = list.map(function (s) { return Math.max(s.words, total * MIN_SHARE); });
+    var wsum = weights.reduce(function (a, b) { return a + b; }, 0);
+    var items = list.map(function (s, i) { return { s: s, a: weights[i] / wsum * W * H }; });
+    squarify(items, { x: 0, y: 0, w: W, h: H });
+    items.forEach(function (it) {
+      var s = it.s, el = tiles[s.name] || (tiles[s.name] = buildTile(s));
+      var x = it.r.x + GAP, y = it.r.y + GAP, w = Math.max(0, it.r.w - GAP * 2), h = Math.max(0, it.r.h - GAP * 2);
+      el.style.left = x + 'px'; el.style.top = y + 'px';
+      el.style.width = w + 'px'; el.style.height = h + 'px';
+      var fs = Math.max(13, Math.min(34, Math.sqrt(w * h) * 0.06, w / 11));
+      el.style.setProperty('--fs', fs.toFixed(1) + 'px');
+      el.classList.toggle('tiny', w < 190 || h < 140);
+      el.classList.toggle('micro', w < 110 || h < 80);
+    });
+  }
+
+  function renderMeta() {
+    var total = SKILLS.reduce(function (n, s) { return n + s.words; }, 0);
+    $('meta').textContent = SKILLS.length + (SKILLS.length === 1 ? ' skill' : ' skills') + ' · ' + words(total) + ' · card area = skill size';
+  }
+
+  // ---------- sheet ----------
+  function highlight(md) {
+    var lines = md.split('\n'), out = [], inFm = false;
+    lines.forEach(function (ln, i) {
+      var e = esc(ln);
+      if (i === 0 && ln === '---') { inFm = true; out.push('<span class="fm">' + e + '</span>'); return; }
+      if (inFm) { out.push('<span class="fm">' + e + '</span>'); if (ln === '---') inFm = false; return; }
+      e = e.replace(/\$ARGUMENTS/g, '<span class="ar">$ARGUMENTS</span>');
+      out.push(/^#{1,6}\s/.test(ln) ? '<span class="h">' + e + '</span>' : e);
+    });
+    return out.join('\n');
+  }
+  function openSheet(s) {
+    current = s;
+    $('sheet').style.setProperty('--c', hue(s.name));
+    $('sName').innerHTML = '<i>/</i>' + esc(s.name);
+    $('sDesc').textContent = s.description;
+    $('sFacts').textContent = words(s.words) + ' · ' + s.lines + ' lines · ' + s.sections + ' sections' +
+      (s.argumentHint ? ' · args ' + s.argumentHint : '') + ' · ' + s.file;
+    $('sInstall').innerHTML = 'Save as <code>.claude/commands/' + esc(s.name) + '.md</code> in a project ' +
+      '(or <code>~/.claude/commands/</code> for every project), then run <code>/' + esc(s.name) + '</code> in Claude Code.';
+    $('sBody').innerHTML = highlight(s.markdown);
+    $('sBody').scrollTop = 0;
+    $('scrim').classList.add('open');
+    $('scrim').setAttribute('aria-hidden', 'false');
+    $('sCopy').focus();
+  }
+  function closeSheet() {
+    $('scrim').classList.remove('open');
+    $('scrim').setAttribute('aria-hidden', 'true');
+    current = null;
+  }
+  $('sClose').addEventListener('click', closeSheet);
+  $('scrim').addEventListener('click', function (e) { if (e.target === $('scrim')) closeSheet(); });
+  $('sCopy').addEventListener('click', function (e) { if (current) copyText(current.markdown, e.currentTarget, 'Copied /' + current.name); });
+  $('sPath').addEventListener('click', function (e) { if (current) copyText('.claude/commands/' + current.name + '.md', e.currentTarget, 'Path copied'); });
+  $('sDownload').addEventListener('click', function () {
+    if (!current) return;
+    var blob = new Blob([current.markdown], { type: 'text/markdown;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = current.name + '.md';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  // ---------- input ----------
+  $('search').addEventListener('input', function (e) { query = e.target.value; layout(); });
+  document.addEventListener('keydown', function (e) {
+    if ($('loginView') && $('loginView').style.display !== 'none') return;
+    if (e.key === 'Escape' && current) { closeSheet(); return; }
+    if (e.key === '/' && document.activeElement !== $('search') && !current) { e.preventDefault(); $('search').focus(); }
+  });
+  var rz;
+  window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(layout, 60); });
+
+  renderMeta();
+  layout();
+})();
+</script>
+
+<script>
+function _login() {
+  var u = document.getElementById('loginUsername').value;
+  var p = document.getElementById('loginPassword').value;
+  if (u.toLowerCase() === 'ibrahim' && p === 'ibrahimwin') {
+    document.getElementById('loginView').style.display = 'none';
+  } else {
+    var err = document.getElementById('loginError');
+    err.style.display = 'block';
+    var inputs = [document.getElementById('loginUsername'), document.getElementById('loginPassword')];
+    inputs.forEach(function(el) {
+      el.style.borderColor = '#ef4444';
+      setTimeout(function() { el.style.borderColor = '#334155'; }, 1000);
+    });
+  }
+}
+document.getElementById('loginUsername').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') _login();
+});
+</script>
+</body>
+</html>
