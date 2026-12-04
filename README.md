@@ -62,7 +62,7 @@ No build step, no package manager.
     ├── systems/        # Life Systems Visualizer (AFPISH & P3N3SLW)
     ├── tasfeer-alsadi/ # Tafseer Al-Sadi — full 114-surah Arabic video series
     ├── tier-lists/     # Exercise tier-list video playlist (7 videos)
-    ├── todo/           # TaskMaster Pro — focus-mode task manager
+    ├── todo/           # TaskMaster: full-screen time-block task board
     ├── warmup/         # Warmup & core workout playlist (25 videos)
     ├── game-train/     # Siege Hands — left-hand & mouse muscle-memory trainer game
     └── wizard-duel/    # Wizard Duel — 2-player turn-based battle game with monsters
@@ -125,7 +125,7 @@ No build step, no package manager.
 | Tafseer Al-Sadi | `/apps/tasfeer-alsadi/` | Complete Quran Tafseer Al-Sadi — all 114 surahs (Arabic, 114 videos) |
 | Tier Lists | `/apps/tier-lists/` | Science-ranked exercise tier-list video playlist (7 videos) |
 | Canada Tax Maximizer | `/apps/tax/` | Ontario federal/provincial tax estimator with RRSP/TFSA strategy, deductions and refund optimization |
-| TaskMaster Pro | `/apps/todo/` | Focus-mode task manager with active-task hero view |
+| TaskMaster | `/apps/todo/` | Full-screen task board: cards sized by time, colour fills while the timer runs, focus mode |
 | Warmup | `/apps/warmup/` | Daily warmup and core workout video playlist (25 videos) |
 | Wizard Duel | `/apps/wizard-duel/` | 2-player turn-based wizard battle game with monsters |
 | theMITmonk Vault | `/apps/mitmonk/` | Searchable explorer for Sandeep Swadia's videos — filter by topic/year/value, AI concept summaries, in-page playback, and a paste-a-URL watchlist |

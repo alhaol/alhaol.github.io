@@ -1,78 +1,570 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskMaster Pro - Focus UI</title>
-    <link rel="icon" type="image/png" href="../../assets/ibrahim-image-circle.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #1e293b; }
-        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TaskMaster</title>
+<meta name="description" content="A full-screen task board: every card is sized by the time it needs and fills with colour while you work on it.">
+<link rel="icon" type="image/png" href="../../assets/ibrahim-image-circle.png">
+<style>
+  /* TaskMaster board. One screen, no scrolling: the board owns the viewport and the
+     cards are laid out as a squarified treemap, so a card's AREA is the time it needs.
+     A card fills bottom-up only while its timer runs, and only one timer runs at once. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #020617; overflow: hidden; }
+  body {
+    color: #e2e8f0;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  svg { display: block; }
 
-        .glass-panel {
-            background: rgba(30, 41, 59, 0.6);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        }
+  /* ---- The board: one full-screen card ---- */
+  #todoBoard {
+    position: fixed;
+    inset: 0;
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+             max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    background: radial-gradient(120% 80% at 100% 0%, #0b1730 0%, #020617 60%);
+  }
+  .frame {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 20px;
+    background: rgba(8, 13, 26, 0.86);
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+  /* The treemap lives here. Cards are absolutely placed in px by layout(). */
+  .area { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; }
 
-        .progress-bar-transition {
-            transition: width 0.2s linear; 
-        }
+  /* ---- A task card ---- */
+  .tile {
+    --c: 59, 130, 246;
+    position: absolute;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background:
+      linear-gradient(to bottom, rgba(var(--c), 0.10), rgba(var(--c), 0.03) 55%),
+      #0b1324;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-top: 3px solid rgba(var(--c), 0.9);
+    transform-origin: var(--ox, 50%) var(--oy, 50%);
+    transition: transform 200ms cubic-bezier(.2, .8, .2, 1), box-shadow 260ms ease,
+                left 320ms ease, top 320ms ease, width 320ms ease, height 320ms ease;
+  }
+  .tile .fill {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 0;
+    background: linear-gradient(to top, rgba(var(--c), 0.92), rgba(var(--c), 0.55));
+    box-shadow: 0 -1px 0 rgba(var(--c), 1);
+    transition: height 380ms cubic-bezier(.2, .8, .2, 1);
+    pointer-events: none;
+  }
+  /* While running, the fill advances once a second; a linear 1s step makes it glide. */
+  .tile.running .fill { transition: height 1s linear; }
+  .tile.running .fill::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: -2px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent) 0 0 / 40% 100% no-repeat;
+    animation: sweep 1.8s linear infinite;
+  }
+  @keyframes sweep { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+  .tile.running {
+    border-color: rgba(var(--c), 0.9);
+    animation: glow 2.4s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(var(--c), 0.7), 0 0 18px rgba(var(--c), 0.25); }
+    50%      { box-shadow: 0 0 0 2px rgba(var(--c), 1),   0 0 34px rgba(var(--c), 0.5); }
+  }
+  /* Paused keeps its progress but reads as on hold: hatched and dimmer. */
+  .tile.paused .fill {
+    background:
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0 7px, transparent 7px 15px),
+      linear-gradient(to top, rgba(var(--c), 0.62), rgba(var(--c), 0.34));
+  }
+  .tile.done { border-color: rgba(var(--c), 0.6); }
+  .tile.done .fill { background: linear-gradient(to top, rgba(var(--c), 0.85), rgba(var(--c), 0.6)); }
+  .tile.just-done { animation: burst 1.1s ease-out 1; }
+  @keyframes burst {
+    0%   { box-shadow: 0 0 0 0 rgba(var(--c), 0.9); }
+    100% { box-shadow: 0 0 0 26px rgba(var(--c), 0); }
+  }
 
-        .task-completed {
-            opacity: 0.5;
-            transition: opacity 0.3s ease;
-        }
-        .task-completed .task-title {
-            text-decoration: line-through;
-            color: #94a3b8;
-        }
+  /* The whole card is the main control: tap to start, tap again to pause. */
+  .tile .hit {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
+    padding: 2.1em 0.9em 1.9em;
+    min-width: 0;
+    text-align: center;
+    font-size: var(--fs, 16px);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .tile .hit:focus-visible { outline: 2px solid rgb(var(--c)); outline-offset: -6px; border-radius: 12px; }
+  .tile .cat {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(var(--c), 1);
+    white-space: nowrap;
+  }
+  .tile .cat b {
+    display: grid;
+    place-items: center;
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    background: rgba(var(--c), 0.18);
+    border: 1px solid rgba(var(--c), 0.55);
+    letter-spacing: 0;
+  }
+  .tile .title {
+    max-width: 100%;
+    font-weight: 700;
+    font-size: 1em;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: #f1f5f9;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tile .meta {
+    position: absolute;
+    left: 0; right: 0; bottom: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .tile .st { width: 14px; height: 14px; flex: 0 0 auto; }
+  .tile .st svg { width: 100%; height: 100%; }
+  .tile.running .st::before {
+    content: "";
+    display: block;
+    width: 10px; height: 10px; margin: 2px;
+    border-radius: 50%;
+    background: #fff;
+    animation: beat 1s ease-in-out infinite;
+  }
+  @keyframes beat { 50% { transform: scale(0.55); opacity: 0.6; } }
+  /* Running: the countdown is the thing to read, so it grows. */
+  .tile.running .meta { font-size: clamp(13px, calc(var(--fs, 16px) * 0.62), 26px); color: #fff; }
+  .tile.running .title, .tile.paused .title, .tile.done .title { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45); }
+  .tile.running .cat, .tile.done .cat { color: #fff; }
+  .tile.paused .meta, .tile.done .meta { color: #f8fafc; }
 
-        /* Pulsing animation for the Active Task Hero Section */
-        @keyframes pulse-border {
-            0% { border-color: rgba(59, 130, 246, 0.3); box-shadow: 0 0 10px rgba(59, 130, 246, 0.1); }
-            50% { border-color: rgba(59, 130, 246, 0.8); box-shadow: 0 0 25px rgba(59, 130, 246, 0.3); }
-            100% { border-color: rgba(59, 130, 246, 0.3); box-shadow: 0 0 10px rgba(59, 130, 246, 0.1); }
-        }
-        .hero-active {
-            animation: pulse-border 3s infinite;
-            border: 1px solid #3b82f6;
-            transform: scale(1.01);
-        }
-        
-        /* Pause state for hero */
-        .hero-paused {
-            border: 1px solid #eab308;
-            box-shadow: none;
-            transform: scale(1);
-        }
+  .tile .more {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 2;
+    width: 34px; height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: rgba(226, 232, 240, 0.55);
+    transition: background 160ms ease, color 160ms ease;
+  }
+  .tile .more:hover, .tile .more:focus-visible { background: rgba(2, 6, 23, 0.55); color: #fff; outline: none; }
+  .tile .more svg { width: 18px; height: 18px; }
 
-        .category-radio:checked + div {
-            transform: scale(1.15);
-            box-shadow: 0 0 15px currentColor;
-            z-index: 10;
-        }
+  /* A card too small for the full layout keeps the title and a one-line status. */
+  .tile.tiny .hit { padding: 0.5em 0.5em 1.4em; }
+  .tile.tiny .cat .cw { display: none; }
+  .tile.tiny .cat { top: 0.45rem; left: 0.45rem; }
+  .tile.tiny .title { -webkit-line-clamp: 2; }
+  .tile.tiny .meta { bottom: 0.35rem; font-size: 11px; }
+  .tile.tiny .more { top: 0.1rem; right: 0.1rem; width: 28px; height: 28px; }
+  .tile.micro .cat, .tile.micro .more { display: none; }
+  .tile.micro .hit { padding: 0.3em 0.3em 1.2em; }
 
-        /* FAB Animation */
-        .fab-hover:hover {
-            transform: rotate(90deg);
-        }
-        
-        /* Background Pattern */
-        .bg-pattern {
-            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-            background-size: 30px 30px;
-        }
-    </style>
+  /* Hover pop, mouse only (touch keeps :hover after a tap). Only cards too small to
+     read get a scale; layout() solves --pop and the origin so the popped card stays
+     inside the board. */
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover, .tile:focus-within {
+      transform: scale(var(--pop, 1));
+      z-index: 10;
+    }
+    .tile.pops:hover, .tile.pops:focus-within {
+      box-shadow: 0 0 0 1px rgba(var(--c), 0.9), 0 12px 30px rgba(0, 0, 0, 0.7);
+    }
+    .tile:not(.running):not(.done):hover { background-color: #101b31; }
+    .tile.pops:hover .cat .cw { display: inline; }
+  }
+
+  /* ---- Empty board ---- */
+  .empty {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    border: 2px dashed rgba(148, 163, 184, 0.22);
+    border-radius: 16px;
+    color: #94a3b8;
+    font-size: clamp(16px, 2.6vh, 22px);
+    font-weight: 600;
+  }
+  .empty.show { display: grid; }
+  .empty span { display: flex; align-items: center; gap: 0.6rem; }
+  .empty svg { width: 1.4em; height: 1.4em; }
+  .empty:hover, .empty:focus-visible { color: #fff; border-color: rgba(96, 165, 250, 0.6); outline: none; }
+
+  /* ---- HUD strip at the foot of the card ---- */
+  .hud {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 4px 4px 0 10px;
+    min-height: 46px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .brand h1 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #60a5fa, #34d399);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .brand .date { font-size: 12px; color: #64748b; font-weight: 600; }
+  .meter { flex: 1 1 auto; min-width: 90px; display: flex; flex-direction: column; gap: 5px; }
+  .meter .lbl {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748b;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .meter .lbl b { color: #cbd5e1; font-weight: 700; }
+  .meter .bar { height: 6px; border-radius: 6px; background: rgba(148, 163, 184, 0.14); overflow: hidden; }
+  .meter .bar i {
+    display: block; height: 100%; width: 0;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #3b82f6, #10b981);
+    transition: width 600ms ease;
+  }
+  .now {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 34%;
+    min-width: 0;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+    white-space: nowrap;
+  }
+  .now.on { background: rgba(var(--c), 0.16); border: 1px solid rgba(var(--c), 0.55); color: #fff; }
+  .now .dot { width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--c)); flex: 0 0 auto; display: none; }
+  .now.on .dot { display: block; animation: beat 1s ease-in-out infinite; }
+  .now .txt { overflow: hidden; text-overflow: ellipsis; }
+  .now .tm { font-variant-numeric: tabular-nums; font-weight: 800; }
+  .now .ex { width: 14px; height: 14px; flex: 0 0 auto; display: none; opacity: 0.8; }
+  .now.on .ex { display: block; }
+  .tools { display: flex; align-items: center; gap: 4px; }
+  .tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 11px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+    white-space: nowrap;
+    transition: background 160ms ease, color 160ms ease;
+  }
+  .tool svg { width: 17px; height: 17px; flex: 0 0 auto; }
+  .tool:hover, .tool:focus-visible { background: rgba(148, 163, 184, 0.12); color: #fff; outline: none; }
+  .tool.primary { background: #2563eb; color: #fff; }
+  .tool.primary:hover, .tool.primary:focus-visible { background: #3b82f6; }
+  .tool.armed { background: rgba(244, 63, 94, 0.2); color: #fecdd3; }
+
+  /* ---- Task sheet (add / edit) ---- */
+  dialog {
+    margin: auto;
+    width: min(460px, calc(100vw - 24px));
+    max-height: calc(100vh - 24px);
+    overflow: auto;
+    padding: 22px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 18px;
+    background: #0d1628;
+    color: #e2e8f0;
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.85);
+  }
+  dialog::backdrop { background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(4px); }
+  dialog h2 { font-size: 18px; font-weight: 800; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .x { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; color: #94a3b8; }
+  .x:hover, .x:focus-visible { background: rgba(148, 163, 184, 0.12); color: #fff; outline: none; }
+  .x svg { width: 18px; height: 18px; }
+  .field { margin-bottom: 16px; }
+  .field > label, .field > .lab {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+  .inp {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    background: #020617;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+  }
+  .inp:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    min-width: 46px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #111c31;
+    font-size: 13px;
+    font-weight: 700;
+    color: #cbd5e1;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip:hover { border-color: #64748b; }
+  .chip[aria-pressed="true"] { background: #2563eb; border-color: #60a5fa; color: #fff; }
+  .chips .inp { width: 84px; height: 36px; padding: 0 10px; font-size: 14px; text-align: center; }
+  .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .catopt {
+    --c: 59, 130, 246;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #111c31;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+    text-align: left;
+  }
+  .catopt b {
+    display: grid; place-items: center;
+    width: 22px; height: 22px; border-radius: 6px;
+    background: rgba(var(--c), 0.2); color: rgb(var(--c)); font-size: 12px;
+  }
+  .catopt[aria-pressed="true"] { border-color: rgb(var(--c)); background: rgba(var(--c), 0.16); color: #fff; }
+  .toggle { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #cbd5e1; cursor: pointer; }
+  .toggle input { width: 18px; height: 18px; accent-color: #3b82f6; }
+  .toggle small { color: #64748b; }
+  .actions { display: flex; gap: 8px; margin-top: 20px; }
+  .actions .grow { flex: 1; }
+  .btn {
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    background: #1e293b;
+    color: #e2e8f0;
+  }
+  .btn:hover, .btn:focus-visible { background: #334155; outline: none; }
+  .btn.primary { background: #2563eb; color: #fff; }
+  .btn.primary:hover, .btn.primary:focus-visible { background: #3b82f6; }
+  .btn.danger { background: rgba(244, 63, 94, 0.14); color: #fda4af; }
+  .btn.danger.armed { background: #e11d48; color: #fff; }
+  .edit-only { display: none; }
+  dialog.editing .edit-only { display: flex; }
+  .secondary { gap: 8px; margin-top: 10px; }
+  .secondary .btn { flex: 1; height: 38px; font-size: 13px; }
+  .err { color: #fda4af; font-size: 12px; margin-top: 6px; min-height: 1em; }
+
+  /* ---- Focus mode: the running task fills the whole screen ---- */
+  dialog#focus {
+    --c: 59, 130, 246;
+    width: 100vw; height: 100vh; height: 100dvh;
+    max-width: none; max-height: none;
+    margin: 0; padding: 0;
+    border: 0; border-radius: 0;
+    overflow: hidden;
+    background: #050a16;
+    box-shadow: none;
+  }
+  dialog#focus::backdrop { background: #020617; }
+  #focus .ffill {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 0;
+    background: linear-gradient(to top, rgba(var(--c), 0.62), rgba(var(--c), 0.26));
+    box-shadow: 0 -2px 0 rgba(var(--c), 1);
+    transition: height 1s linear;
+    pointer-events: none;
+  }
+  #focus.running .ffill::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: -2px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent) 0 0 / 30% 100% no-repeat;
+    animation: sweep 2.4s linear infinite;
+  }
+  #focus.paused .ffill {
+    background:
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0 12px, transparent 12px 26px),
+      linear-gradient(to top, rgba(var(--c), 0.45), rgba(var(--c), 0.18));
+  }
+  #focus.done .ffill { height: 100% !important; background: linear-gradient(to top, rgba(var(--c), 0.75), rgba(var(--c), 0.45)); }
+  #focus .fclose {
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    right: max(14px, env(safe-area-inset-right));
+    z-index: 2;
+    width: 46px; height: 46px;
+    background: rgba(2, 6, 23, 0.45);
+  }
+  #focus .fbody {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 2vh, 18px);
+    padding: 24px;
+    text-align: center;
+  }
+  #focus .fcat {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgb(var(--c));
+  }
+  #focus.running .fcat, #focus.done .fcat { color: #fff; }
+  #focus .fcat b {
+    display: grid; place-items: center;
+    width: 26px; height: 26px; border-radius: 8px;
+    background: rgba(var(--c), 0.22); border: 1px solid rgba(var(--c), 0.7);
+    letter-spacing: 0;
+  }
+  #focus h2 {
+    display: block;
+    margin: 0;
+    max-width: 22ch;
+    font-size: clamp(24px, 5vh, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #f8fafc;
+    overflow-wrap: anywhere;
+  }
+  #focus .ftime {
+    font-size: clamp(64px, min(24vh, 22vw), 240px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+    text-shadow: 0 4px 40px rgba(0, 0, 0, 0.45);
+  }
+  #focus .fsub { font-size: clamp(13px, 1.9vh, 17px); font-weight: 600; color: #cbd5e1; }
+  #focus .fbtn {
+    margin-top: clamp(8px, 2.5vh, 26px);
+    min-width: 200px;
+    height: 60px;
+    padding: 0 32px;
+    border-radius: 999px;
+    background: #f8fafc;
+    color: #020617;
+    font-size: 18px;
+    font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  #focus .fbtn svg { width: 20px; height: 20px; }
+  #focus .fbtn:hover { background: #fff; }
+  #focus .fbtn:focus-visible { outline: 3px solid rgb(var(--c)); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    #focus .ffill { transition: none; }
+    #focus.running .ffill::after { animation: none; }
+  }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---- Narrow: the HUD drops its words, keeps its numbers ---- */
+  @media (max-width: 760px) {
+    .brand .date, .tool .lbl, .meter .lbl .sum { display: none; }
+    .hud { gap: 8px; padding-left: 6px; }
+    .tool { padding: 0 9px; }
+    .now { max-width: 42%; padding: 6px 10px; font-size: 12px; }
+  }
+  @media (max-width: 560px) { .brand { display: none; } }
+  @media (max-width: 480px) {
+    #todoBoard { padding: 4px; }
+    .frame { padding: 5px; gap: 5px; border-radius: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tile, .tile .fill, .tile.running .fill { transition: none; }
+    .tile.running, .tile.running .fill::after, .tile.running .st::before, .now.on .dot, .tile.just-done { animation: none; }
+    .tile.running { box-shadow: 0 0 0 2px rgba(var(--c), 1); }
+  }
+</style>
 </head>
-<body class="bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-slate-800 via-slate-900 to-black text-slate-100 font-sans min-h-screen flex flex-col items-center py-6 pb-24 relative overflow-x-hidden">
-
+<body>
 <!-- LOGIN OVERLAY -->
 <div id="loginView" style="position:fixed;inset:0;z-index:9999;background:#030712;display:flex;align-items:center;justify-content:center;padding:1rem">
   <div style="width:100%;max-width:360px;background:rgba(15,23,42,0.95);border:1px solid rgba(255,255,255,0.08);border-radius:1.25rem;padding:2rem;box-shadow:0 25px 50px -12px rgba(0,0,0,0.8)">
@@ -107,527 +599,636 @@
   </div>
 </div>
 
-    <!-- Background Texture -->
-    <div class="fixed inset-0 bg-pattern pointer-events-none z-0"></div>
-
-    <div class="w-full max-w-2xl px-4 flex flex-col gap-6 relative z-10">
-        
-        <!-- Header -->
-        <header class="flex justify-between items-center">
-            <div>
-                <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400 drop-shadow-sm">
-                    TaskMaster <span class="text-slate-500 text-base font-normal">Focus</span>
-                </h1>
-            </div>
-            <div class="flex gap-2">
-                <button onclick="app.downloadJSON()" class="p-2 text-slate-400 hover:text-blue-400 transition" title="Export JSON">
-                    <i class="fas fa-file-download fa-lg"></i>
-                </button>
-                <label for="file-upload" class="p-2 text-slate-400 hover:text-emerald-400 transition cursor-pointer" title="Import JSON">
-                    <i class="fas fa-file-upload fa-lg"></i>
-                </label>
-                <input id="file-upload" type="file" accept=".json" class="hidden" onchange="app.uploadJSON(this)"/>
-            </div>
-        </header>
-
-        <!-- HERO SECTION: Active Task -->
-        <div id="heroContainer" class="w-full">
-            <!-- Injected by JS -->
-        </div>
-
-        <!-- QUEUE LABEL -->
-        <div class="flex items-center gap-4 text-slate-500 text-xs font-bold uppercase tracking-widest divider-text">
-            <div class="h-px bg-slate-700 flex-grow"></div>
-            <span>Up Next / History</span>
-            <div class="h-px bg-slate-700 flex-grow"></div>
-        </div>
-
-        <!-- Task List (Queue) -->
-        <div id="taskList" class="space-y-3 pb-20">
-            <!-- Injected by JS -->
-        </div>
-
-        <!-- Empty State -->
-        <div id="emptyState" class="hidden text-center py-20 opacity-50">
-            <div class="text-slate-600 text-6xl mb-4"><i class="fas fa-check-circle"></i></div>
-            <p class="text-slate-500 text-lg">All caught up! Tap + to add a task.</p>
-        </div>
+<main id="todoBoard" aria-label="TaskMaster board">
+  <div class="frame">
+    <div class="area" id="area">
+      <button class="empty" id="empty" type="button"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add your first task</span></button>
     </div>
+    <footer class="hud">
+      <div class="brand"><h1>TaskMaster</h1><span class="date" id="date"></span></div>
+      <div class="meter" aria-live="off">
+        <div class="lbl"><span><b id="mDone">0</b> of <span id="mTotal">0</span> min</span><span class="sum"><b id="cDone">0</b>/<span id="cTotal">0</span> done</span></div>
+        <div class="bar"><i id="mBar"></i></div>
+      </div>
+      <button class="now" id="now" type="button" title="Focus mode (F)"><span class="dot"></span><span class="txt" id="nowTxt">Tap a card to start its timer</span><svg class="ex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <div class="tools">
+        <button class="tool primary" id="addBtn" type="button" title="New task (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add</span></button>
+        <button class="tool" id="dayBtn" type="button" title="Start a new day: daily tasks reset, finished one-off tasks are cleared"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span class="lbl">New day</span></button>
+        <button class="tool" id="expBtn" type="button" title="Export tasks as JSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="sr">Export</span></button>
+        <button class="tool" id="impBtn" type="button" title="Import tasks from JSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg><span class="sr">Import</span></button>
+        <input type="file" id="impFile" accept=".json,application/json" hidden>
+      </div>
+    </footer>
+  </div>
+</main>
 
-    <!-- Floating Action Button (FAB) -->
-    <button onclick="app.openAddModal()" 
-        class="fixed bottom-8 right-8 w-16 h-16 bg-blue-600 hover:bg-blue-500 text-white rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 group z-40 border-2 border-blue-400/50">
-        <i class="fas fa-plus text-2xl group-hover:rotate-90 transition-transform duration-300"></i>
-    </button>
-
-    <!-- Add Task Modal -->
-    <div id="addModal" class="fixed inset-0 bg-black/90 hidden items-end sm:items-center justify-center z-50 backdrop-blur-sm transition-opacity duration-300">
-        <div class="bg-slate-800 border border-slate-700 p-6 rounded-t-2xl sm:rounded-2xl w-full max-w-lg mx-4 shadow-2xl transform transition-all">
-            <div class="flex justify-between items-center mb-6">
-                <h3 class="text-xl font-bold text-white">New Task</h3>
-                <button onclick="app.closeAddModal()" class="text-slate-400 hover:text-white"><i class="fas fa-times fa-lg"></i></button>
-            </div>
-            
-            <div class="flex flex-col gap-6">
-                <!-- Task Name -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">What are you working on?</label>
-                    <input type="text" id="addTitleInput" placeholder="e.g. Finish Monthly Report" 
-                        class="w-full bg-slate-900 border border-slate-600 rounded-lg px-4 py-4 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition text-white text-lg placeholder-slate-600">
-                </div>
-
-                <!-- Duration -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Time Allocation (Minutes)</label>
-                    <div class="flex gap-4">
-                        <button onclick="document.getElementById('addTimeInput').value=15" class="px-4 py-2 rounded bg-slate-700 hover:bg-slate-600 text-sm font-mono text-slate-300">15m</button>
-                        <button onclick="document.getElementById('addTimeInput').value=30" class="px-4 py-2 rounded bg-slate-700 hover:bg-slate-600 text-sm font-mono text-slate-300">30m</button>
-                        <button onclick="document.getElementById('addTimeInput').value=60" class="px-4 py-2 rounded bg-slate-700 hover:bg-slate-600 text-sm font-mono text-slate-300">1h</button>
-                        <div class="relative flex-grow">
-                            <input type="number" id="addTimeInput" placeholder="Custom" value="30" min="1"
-                                class="w-full bg-slate-900 border border-slate-600 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 text-white text-center h-full">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Category -->
-                <div>
-                    <span class="block text-xs font-semibold text-slate-400 mb-3 uppercase tracking-wider">Category</span>
-                    <div class="flex gap-4 justify-between sm:justify-start" id="addCategoryContainer">
-                        <label class="cursor-pointer group relative">
-                            <input type="radio" name="addCategory" value="A" class="category-radio sr-only">
-                            <div class="w-10 h-10 rounded-full border-2 border-orange-500 text-orange-500 flex items-center justify-center font-bold bg-slate-900 hover:bg-orange-500/20 transition-all">A</div>
-                            <span class="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] text-slate-500 opacity-0 group-hover:opacity-100">Action</span>
-                        </label>
-                        <label class="cursor-pointer group relative">
-                            <input type="radio" name="addCategory" value="F" class="category-radio sr-only">
-                            <div class="w-10 h-10 rounded-full border-2 border-emerald-500 text-emerald-500 flex items-center justify-center font-bold bg-slate-900 hover:bg-emerald-500/20 transition-all">F</div>
-                            <span class="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] text-slate-500 opacity-0 group-hover:opacity-100">Fin</span>
-                        </label>
-                        <label class="cursor-pointer group relative">
-                            <input type="radio" name="addCategory" value="P" class="category-radio sr-only" checked>
-                            <div class="w-10 h-10 rounded-full border-2 border-blue-500 text-blue-500 flex items-center justify-center font-bold bg-slate-900 hover:bg-blue-500/20 transition-all">P</div>
-                            <span class="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] text-slate-500 opacity-0 group-hover:opacity-100">Pers</span>
-                        </label>
-                        <label class="cursor-pointer group relative">
-                            <input type="radio" name="addCategory" value="I" class="category-radio sr-only">
-                            <div class="w-10 h-10 rounded-full border-2 border-cyan-500 text-cyan-500 flex items-center justify-center font-bold bg-slate-900 hover:bg-cyan-500/20 transition-all">I</div>
-                            <span class="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] text-slate-500 opacity-0 group-hover:opacity-100">Info</span>
-                        </label>
-                        <label class="cursor-pointer group relative">
-                            <input type="radio" name="addCategory" value="S" class="category-radio sr-only">
-                            <div class="w-10 h-10 rounded-full border-2 border-violet-500 text-violet-500 flex items-center justify-center font-bold bg-slate-900 hover:bg-violet-500/20 transition-all">S</div>
-                            <span class="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] text-slate-500 opacity-0 group-hover:opacity-100">Study</span>
-                        </label>
-                        <label class="cursor-pointer group relative">
-                            <input type="radio" name="addCategory" value="H" class="category-radio sr-only">
-                            <div class="w-10 h-10 rounded-full border-2 border-rose-500 text-rose-500 flex items-center justify-center font-bold bg-slate-900 hover:bg-rose-500/20 transition-all">H</div>
-                            <span class="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] text-slate-500 opacity-0 group-hover:opacity-100">Health</span>
-                        </label>
-                    </div>
-                </div>
-
-                <button onclick="app.addTask()" 
-                    class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-blue-500/20 transition duration-200 mt-2 flex items-center justify-center gap-2">
-                    <i class="fas fa-bolt"></i> Start Task Immediately
-                </button>
-            </div>
-        </div>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <form method="dialog" id="sheetForm" novalidate>
+    <h2><span id="sheetTitle">New task</span><button class="x" type="button" id="sheetClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
+    <div class="field">
+      <label for="fTitle">Task</label>
+      <input class="inp" id="fTitle" maxlength="60" autocomplete="off" placeholder="e.g. Call parents">
     </div>
-
-    <!-- Edit Modal (Simplified) -->
-    <div id="editModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 backdrop-blur-sm">
-        <div class="bg-slate-800 border border-slate-700 p-6 rounded-xl w-full max-w-md mx-4 shadow-2xl">
-            <h3 class="text-xl font-bold mb-4 text-white">Adjust Time</h3>
-            <input type="hidden" id="editTaskId">
-            <div class="mb-6">
-                <label class="block text-xs font-semibold text-slate-400 mb-1 uppercase">Total Minutes Needed</label>
-                <input type="number" id="editDurationInput" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-4 py-2 text-white focus:border-blue-500 focus:outline-none">
-            </div>
-            <div class="flex justify-end gap-3">
-                <button onclick="document.getElementById('editModal').classList.add('hidden')" class="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 transition">Cancel</button>
-                <button onclick="app.saveEdit()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white shadow-lg">Save</button>
-            </div>
-        </div>
+    <div class="field">
+      <span class="lab" id="minLab">Time it needs (minutes)</span>
+      <div class="chips" id="fMinChips" role="group" aria-labelledby="minLab">
+        <input class="inp" id="fMin" type="number" min="1" max="600" inputmode="numeric" aria-label="Custom minutes">
+      </div>
     </div>
+    <div class="field">
+      <span class="lab" id="catLab">Area</span>
+      <div class="cats" id="fCats" role="group" aria-labelledby="catLab"></div>
+    </div>
+    <label class="toggle"><input type="checkbox" id="fDaily" checked> Repeats every day <small>(off: cleared once done)</small></label>
+    <p class="err" id="fErr" role="alert"></p>
+    <div class="actions">
+      <button class="btn grow" type="button" id="cancelBtn">Cancel</button>
+      <button class="btn primary grow" type="submit" id="saveBtn">Add task</button>
+    </div>
+    <div class="actions secondary edit-only">
+      <button class="btn" type="button" id="doneBtn">Mark done</button>
+      <button class="btn" type="button" id="resetBtn">Reset timer</button>
+      <button class="btn danger" type="button" id="delBtn">Delete</button>
+    </div>
+  </form>
+</dialog>
 
-    <script>
-        class TaskApp {
-            constructor() {
-                this.tasks = [];
-                this.STORAGE_KEY = 'taskmaster_focus_v6'; // Bump version to force fresh load of defaults
-                this.lastTick = Date.now();
-                
-                this.categoryColors = {
-                    'A': 'bg-orange-500 text-white border-orange-500',
-                    'F': 'bg-emerald-500 text-white border-emerald-500',
-                    'P': 'bg-blue-500 text-white border-blue-500',
-                    'I': 'bg-cyan-500 text-slate-900 border-cyan-500',
-                    'S': 'bg-violet-500 text-white border-violet-500',
-                    'H': 'bg-rose-500 text-white border-rose-500'
-                };
+<dialog id="focus" aria-labelledby="fcTitle">
+  <div class="ffill" id="fcFill"></div>
+  <button class="x fclose" type="button" id="fcClose" aria-label="Back to the board" title="Back to the board (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="fbody">
+    <p class="fcat"><b id="fcLetter"></b><span id="fcCat"></span></p>
+    <h2 id="fcTitle"></h2>
+    <p class="ftime" id="fcTime" role="timer" aria-live="off"></p>
+    <p class="fsub" id="fcSub"></p>
+    <button class="fbtn" type="button" id="fcBtn"></button>
+  </div>
+</dialog>
 
-                this.loadTasks();
-                this.render();
-                
-                setInterval(() => this.tick(), 1000);
-            }
+<div class="sr" id="live" aria-live="polite"></div>
 
-            // --- UI Modal Logic ---
-            openAddModal() {
-                document.getElementById('addModal').classList.remove('hidden');
-                document.getElementById('addModal').classList.add('flex');
-                document.getElementById('addTitleInput').focus();
-            }
-            closeAddModal() {
-                document.getElementById('addModal').classList.add('hidden');
-                document.getElementById('addModal').classList.remove('flex');
-            }
+<script>
+(function () {
+  'use strict';
 
-            // --- Data Logic ---
+  var KEY = 'todo-board.v1';
+  var OLD_KEY = 'taskmaster_focus_v6';            // the previous TaskMaster layout; migrated once
+  var GAP = 4;                                    // half the gutter between cards, px
+  var MIN_SHARE = 0.035;                          // a card never gets less than this share of the board
+  var MINUTE_CHIPS = [5, 10, 15, 25, 30, 45, 60, 90];
 
-            loadTasks() {
-                const stored = localStorage.getItem(this.STORAGE_KEY);
-                if (stored) {
-                    try {
-                        this.tasks = JSON.parse(stored);
-                        this.tasks.forEach(t => {
-                            if (t.elapsedMs === undefined) t.elapsedMs = 0;
-                            if (t.durationMs === undefined) t.durationMs = t.durationMinutes * 60 * 1000;
-                            if (!t.category) t.category = 'P';
-                            if (t.isPaused === undefined) t.isPaused = false;
-                        });
-                    } catch (e) { this.tasks = []; }
-                } else {
-                    // No data found? Load the user's requested defaults
-                    this.initDefaults();
-                }
-            }
+  // AFPISH: the six areas the original task set was tagged with.
+  var CATS = {
+    A: { name: 'Allah',        rgb: '249, 115, 22' },
+    F: { name: 'Family',       rgb: '16, 185, 129' },
+    P: { name: 'Profession',   rgb: '59, 130, 246' },
+    I: { name: 'Independence', rgb: '6, 182, 212' },
+    S: { name: 'Social',       rgb: '139, 92, 246' },
+    H: { name: 'Health',       rgb: '244, 63, 94' }
+  };
+  var DEFAULTS = [
+    ['Pray Doha', 5, 'A'], ['Handshake all family members', 5, 'F'], ['Check your email', 5, 'P'],
+    ['Check website links', 5, 'I'], ['Call parents', 15, 'S'], ['Sun therapy and cold shower', 15, 'H']
+  ];
 
-            initDefaults() {
-                const defaultTasks = [
-                    { title: "Pray Doha", min: 5, cat: 'A' },
-                    { title: "Handshake all family members", min: 5, cat: 'F' },
-                    { title: "Check your email", min: 5, cat: 'P' },
-                    { title: "Check website links", min: 5, cat: 'I' },
-                    { title: "Call parents", min: 15, cat: 'S' },
-                    { title: "Sun therapy and cold shower", min: 15, cat: 'H' }
-                ];
+  var ICON = {
+    play:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    more:  '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
+  };
 
-                const now = Date.now();
-                
-                this.tasks = defaultTasks.map((def, index) => ({
-                    id: 'init_' + index + '_' + Math.random().toString(36).substr(2),
-                    title: def.title,
-                    created: now,
-                    durationMinutes: def.min,
-                    durationMs: def.min * 60 * 1000,
-                    elapsedMs: 0,
-                    category: def.cat,
-                    isCompleted: false,
-                    isPaused: false, // Default to running (Active task will run)
-                    completedAt: null
-                }));
-                
-                this.saveTasks();
-            }
+  var $ = function (id) { return document.getElementById(id); };
+  var area = $('area');
+  var S = { day: '', tasks: [] };
+  var tiles = {};                                  // id -> card element
+  var editing = null;                              // task being edited in the sheet, or null
 
-            saveTasks() {
-                localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.tasks));
-            }
+  // ---------- time helpers ----------
+  function todayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function totalMs(t) { return t.minutes * 60000; }
+  function spent(t) { return t.elapsed + (t.startedAt ? Date.now() - t.startedAt : 0); }
+  function progress(t) { return t.done ? 1 : Math.min(1, spent(t) / totalMs(t)); }
+  function left(t) { return Math.max(0, totalMs(t) - spent(t)); }
+  function clock(ms) {
+    var s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(r).padStart(2, '0');
+  }
+  function mins(n) { return n >= 60 && n % 60 === 0 ? (n / 60) + ' h' : n >= 60 ? Math.floor(n / 60) + ' h ' + (n % 60) + ' min' : n + ' min'; }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
-            addTask() {
-                const titleInput = document.getElementById('addTitleInput');
-                const timeInput = document.getElementById('addTimeInput');
-                const categoryInput = document.querySelector('input[name="addCategory"]:checked');
-                
-                const title = titleInput.value.trim();
-                const durationMinutes = parseInt(timeInput.value);
-                const category = categoryInput ? categoryInput.value : 'P';
+  // ---------- state ----------
+  function makeTask(title, minutes, cat, daily) {
+    return { id: uid(), title: title, minutes: minutes, cat: CATS[cat] ? cat : 'P', daily: daily !== false,
+             elapsed: 0, startedAt: null, done: false, doneAt: null, created: Date.now() };
+  }
+  function clean(t) {
+    var m = Math.round(Number(t.minutes != null ? t.minutes : t.durationMinutes));
+    if (!t.title || !(m > 0)) return null;
+    var done = !!(t.done != null ? t.done : t.isCompleted);
+    return {
+      id: String(t.id || uid()), title: String(t.title).slice(0, 60), minutes: Math.min(600, m),
+      cat: CATS[t.cat || t.category] ? (t.cat || t.category) : 'P',
+      daily: t.daily !== false, elapsed: Math.max(0, Number(t.elapsed != null ? t.elapsed : t.elapsedMs) || 0),
+      startedAt: typeof t.startedAt === 'number' ? t.startedAt : null, done: done,
+      doneAt: t.doneAt || t.completedAt || null, created: Number(t.created) || Date.now()
+    };
+  }
+  function load() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (raw && Array.isArray(raw.tasks)) {
+      S.day = raw.day || todayKey();
+      S.tasks = raw.tasks.map(clean).filter(Boolean);
+    } else {
+      var old = null;
+      try { old = JSON.parse(localStorage.getItem(OLD_KEY) || 'null'); } catch (e) {}
+      S.day = todayKey();
+      S.tasks = Array.isArray(old) && old.length
+        ? old.map(function (t) { var c = clean(t); if (c) c.startedAt = null; return c; }).filter(Boolean)
+        : DEFAULTS.map(function (d) { return makeTask(d[0], d[1], d[2], true); });
+    }
+    // At most one timer runs.
+    var running = S.tasks.filter(function (t) { return t.startedAt; });
+    running.slice(1).forEach(pauseTask);
+    rollover(false);
+    save();
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
-                if (!title) return alert("Please enter a task name.");
-                if (!durationMinutes || durationMinutes <= 0) return alert("Please enter a valid duration.");
+  // A new day: daily tasks start empty, finished one-off tasks leave the board,
+  // unfinished one-off tasks keep their progress.
+  function rollover(force) {
+    if (!force && S.day === todayKey()) return false;
+    S.tasks = S.tasks.filter(function (t) { return t.daily || !t.done; });
+    S.tasks.forEach(function (t) {
+      if (t.daily) { t.elapsed = 0; t.startedAt = null; t.done = false; t.doneAt = null; }
+      else if (t.startedAt) pauseTask(t);
+    });
+    S.day = todayKey();
+    return true;
+  }
 
-                const newTask = {
-                    id: Date.now().toString(36) + Math.random().toString(36).substr(2),
-                    title: title,
-                    created: Date.now(),
-                    durationMinutes: durationMinutes,
-                    durationMs: durationMinutes * 60 * 1000,
-                    elapsedMs: 0,
-                    category: category,
-                    isCompleted: false,
-                    isPaused: false,
-                    completedAt: null
-                };
+  function runningTask() { for (var i = 0; i < S.tasks.length; i++) if (S.tasks[i].startedAt) return S.tasks[i]; return null; }
+  function pauseTask(t) { if (t.startedAt) { t.elapsed += Date.now() - t.startedAt; t.startedAt = null; } }
+  function startTask(t) {
+    var r = runningTask();
+    if (r && r !== t) pauseTask(r);
+    if (!t.startedAt) t.startedAt = Date.now();
+  }
+  // A hidden tab runs setInterval at most once a minute after a few minutes, so the
+  // 1s tick alone can finish a task up to a minute late. One setTimeout aimed at the
+  // exact finish fixes that. It is only ever scheduled from a user action, boot or a
+  // visibility change, never from the tick, so the browser does not treat it as a
+  // chained timer and throttle it too.
+  var finishTimer = null;
+  function scheduleFinish() {
+    clearTimeout(finishTimer); finishTimer = null;
+    var r = runningTask();
+    if (r) finishTimer = setTimeout(function () { finishTimer = null; tick(); }, left(r) + 60);
+  }
 
-                // Add to TOP
-                this.tasks.unshift(newTask);
-                this.saveTasks();
-                this.render();
-                this.closeAddModal();
+  // Notifications are asked for once, on the first timer start (a user gesture),
+  // never on page load. Used only when the tab is hidden; a visible tab has the chime.
+  var ASKED_KEY = KEY + '.notify-asked';
+  function askNotify() {
+    if (!('Notification' in window) || Notification.permission !== 'default') return;
+    try { if (localStorage.getItem(ASKED_KEY)) return; localStorage.setItem(ASKED_KEY, '1'); } catch (e) {}
+    try { var q = Notification.requestPermission(); if (q && q.catch) q.catch(function () {}); } catch (e) {}
+  }
+  var hiddenDone = null;
+  function notifyDone(t) {
+    if (!document.hidden) return;
+    hiddenDone = t.title;
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    try {
+      var n = new Notification('Done: ' + t.title, {
+        body: mins(t.minutes) + ' finished. Pick your next card.',
+        icon: '../../assets/ibrahim-image-circle.png',
+        tag: 'taskmaster-done'
+      });
+      n.onclick = function () { window.focus(); n.close(); };
+    } catch (e) {}                                 // mobile browsers without a service worker refuse; the title still says it
+  }
 
-                // Reset Inputs
-                titleInput.value = '';
-                const defaultRadio = document.querySelector('input[name="addCategory"][value="P"]');
-                if(defaultRadio) defaultRadio.checked = true;
-            }
+  // 2. Keep the screen awake while a timer runs. The browser drops the lock whenever
+  // the tab is hidden, so it is re-taken on return if the timer is still running.
+  var wake = null, wakePending = false;
+  function syncWake() {
+    if (!('wakeLock' in navigator)) return;
+    var want = !!runningTask() && !document.hidden;
+    if (want && !wake && !wakePending) {
+      wakePending = true;
+      navigator.wakeLock.request('screen').then(function (lock) {
+        wakePending = false; wake = lock;
+        lock.addEventListener('release', function () { if (wake === lock) wake = null; });
+        if (!runningTask() || document.hidden) { wake = null; lock.release().catch(function () {}); }
+      }).catch(function () { wakePending = false; });
+    } else if (!want && wake) {
+      var l = wake; wake = null; l.release().catch(function () {});
+    }
+  }
+  function syncTimers() { scheduleFinish(); syncWake(); }
 
-            deleteTask(id) {
-                if(confirm('Delete this task?')) {
-                    this.tasks = this.tasks.filter(t => t.id !== id);
-                    this.saveTasks();
-                    this.render();
-                }
-            }
+  function completeTask(t, auto) {
+    pauseTask(t);
+    if (auto) t.elapsed = totalMs(t);
+    t.done = true; t.doneAt = Date.now();
+    var el = tiles[t.id];
+    if (el) { el.classList.remove('just-done'); void el.offsetWidth; el.classList.add('just-done'); }
+    announce(t.title + ' done.');
+    if (auto) { chime(); notifyDone(t); }
+  }
+  function resetTask(t) { t.elapsed = 0; t.startedAt = null; t.done = false; t.doneAt = null; }
 
-            toggleComplete(id) {
-                const task = this.tasks.find(t => t.id === id);
-                if (task) {
-                    task.isCompleted = !task.isCompleted;
-                    task.completedAt = task.isCompleted ? Date.now() : null;
-                    task.isPaused = false; // Reset pause state on complete toggle
-                    
-                    if (task.isCompleted) {
-                        this.tasks = this.tasks.filter(t => t.id !== id);
-                        this.tasks.push(task); // To bottom
-                    } else {
-                        this.tasks = this.tasks.filter(t => t.id !== id);
-                        this.tasks.unshift(task); // To top
-                    }
-                    this.saveTasks();
-                    this.render();
-                }
-            }
+  // ---------- feedback ----------
+  var audio = null;
+  function chime() {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      [659.25, 987.77].forEach(function (f, i) {
+        var o = audio.createOscillator(), g = audio.createGain(), t0 = audio.currentTime + i * 0.16;
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.18, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.6);
+        o.connect(g); g.connect(audio.destination); o.start(t0); o.stop(t0 + 0.65);
+      });
+    } catch (e) {}
+    if (navigator.vibrate) navigator.vibrate([90, 60, 90]);
+  }
+  function announce(msg) { $('live').textContent = ''; setTimeout(function () { $('live').textContent = msg; }, 30); }
 
-            togglePause(id) {
-                const task = this.tasks.find(t => t.id === id);
-                if (task) {
-                    task.isPaused = !task.isPaused;
-                    this.saveTasks();
-                    this.render();
-                }
-            }
+  // ---------- layout: squarified treemap ----------
+  function worst(row, side) {
+    var s = 0, mx = 0, mn = Infinity;
+    row.forEach(function (it) { s += it.a; if (it.a > mx) mx = it.a; if (it.a < mn) mn = it.a; });
+    return Math.max(side * side * mx / (s * s), (s * s) / (side * side * mn));
+  }
+  function place(row, r) {
+    var s = row.reduce(function (n, it) { return n + it.a; }, 0);
+    if (r.w >= r.h) {
+      var cw = s / r.h, y = r.y;
+      row.forEach(function (it) { var h = it.a / cw; it.r = { x: r.x, y: y, w: cw, h: h }; y += h; });
+      return { x: r.x + cw, y: r.y, w: r.w - cw, h: r.h };
+    }
+    var rh = s / r.w, x = r.x;
+    row.forEach(function (it) { var w = it.a / rh; it.r = { x: x, y: r.y, w: w, h: rh }; x += w; });
+    return { x: r.x, y: r.y + rh, w: r.w, h: r.h - rh };
+  }
+  function squarify(items, r) {
+    var row = [], i = 0;
+    while (i < items.length) {
+      var side = Math.min(r.w, r.h), it = items[i];
+      if (!row.length || worst(row.concat(it), side) <= worst(row, side)) { row.push(it); i++; }
+      else { r = place(row, r); row = []; }
+    }
+    if (row.length) place(row, r);
+  }
+  // Stable order: longest first (what squarify needs), then the order they were added.
+  function ordered() {
+    return S.tasks.slice().sort(function (a, b) { return b.minutes - a.minutes || a.created - b.created; });
+  }
 
-            // --- Engine ---
+  function buildTile(t) {
+    var el = document.createElement('div');
+    el.className = 'tile';
+    el.innerHTML =
+      '<div class="fill"></div>' +
+      '<button class="hit" type="button"><span class="cat"><b></b><span class="cw"></span></span>' +
+      '<span class="title"></span><span class="meta"><span class="st"></span><span class="mt"></span></span></button>' +
+      '<button class="more" type="button">' + ICON.more + '</button>';
+    var hit = el.querySelector('.hit');
+    hit.addEventListener('click', function (e) {
+      if (el._longPressed) { el._longPressed = false; e.preventDefault(); return; }
+      var t = el._task, ms = Date.now();
+      // Double tap: the first tap already toggled the timer; the second makes sure it
+      // runs and opens focus mode, so a double tap never leaves the task paused.
+      if (t && !t.done && ms - (el._lastTap || 0) < 380) {
+        el._lastTap = 0;
+        if (!t.startedAt) { startTask(t); askNotify(); }
+        save(); paint(); syncTimers(); openFocus(t);
+        return;
+      }
+      el._lastTap = ms;
+      tap(t);
+    });
+    el.querySelector('.more').addEventListener('click', function () { openSheet(el._task); });
+    el.addEventListener('contextmenu', function (e) { e.preventDefault(); openSheet(el._task); });
+    // Long-press on touch opens the options too.
+    var timer = null;
+    hit.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse') return;
+      el._longPressed = false;
+      timer = setTimeout(function () { el._longPressed = true; openSheet(el._task); }, 550);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
+      hit.addEventListener(ev, function () { clearTimeout(timer); });
+    });
+    area.appendChild(el);
+    return el;
+  }
 
-            tick() {
-                const now = Date.now();
-                const delta = now - this.lastTick;
-                this.lastTick = now;
+  function layout() {
+    var W = area.clientWidth, H = area.clientHeight;
+    var list = ordered();
+    $('empty').classList.toggle('show', !list.length);
+    Object.keys(tiles).forEach(function (id) {
+      if (!list.some(function (t) { return t.id === id; })) { tiles[id].remove(); delete tiles[id]; }
+    });
+    if (!list.length || !W || !H) { paint(); return; }
 
-                const activeIndex = this.tasks.findIndex(t => !t.isCompleted);
-                
-                if (activeIndex !== -1) {
-                    const activeTask = this.tasks[activeIndex];
-                    
-                    // Only update time if NOT paused
-                    if (!activeTask.isPaused) {
-                        activeTask.elapsedMs += delta;
-                        if (activeIndex === 0) this.saveTasks();
-                        this.updateTaskDOM(activeTask, true);
-                    }
-                }
-            }
+    var total = list.reduce(function (n, t) { return n + t.minutes; }, 0);
+    var weights = list.map(function (t) { return Math.max(t.minutes, total * MIN_SHARE); });
+    var wsum = weights.reduce(function (a, b) { return a + b; }, 0);
+    var items = list.map(function (t, i) { return { t: t, a: weights[i] / wsum * W * H }; });
+    squarify(items, { x: 0, y: 0, w: W, h: H });
 
-            formatTime(ms) {
-                const totalSeconds = Math.floor(ms / 1000);
-                const minutes = Math.floor(totalSeconds / 60);
-                const seconds = totalSeconds % 60;
-                return `${minutes}m ${seconds.toString().padStart(2, '0')}s`;
-            }
+    items.forEach(function (it) {
+      var t = it.t, el = tiles[t.id] || (tiles[t.id] = buildTile(t));
+      el._task = t;
+      var x = it.r.x + GAP, y = it.r.y + GAP, w = Math.max(0, it.r.w - GAP * 2), h = Math.max(0, it.r.h - GAP * 2);
+      el.style.left = x + 'px'; el.style.top = y + 'px';
+      el.style.width = w + 'px'; el.style.height = h + 'px';
+      el.style.setProperty('--c', CATS[t.cat].rgb);
+      var fs = Math.max(13, Math.min(42, Math.sqrt(w * h) * 0.085, w / 9));
+      el.style.setProperty('--fs', fs.toFixed(1) + 'px');
+      el.classList.toggle('tiny', w < 150 || h < 110);
+      el.classList.toggle('micro', w < 90 || h < 70);
+      // Pop only what is too small to read, and solve the origin so it stays on the board.
+      var s = Math.min(2.2, Math.max(1, 210 / Math.min(w, h)), W / w, H / h);
+      if (s < 1.08) s = 1;
+      el.style.setProperty('--pop', s.toFixed(3));
+      el.classList.toggle('pops', s > 1);
+      el.style.setProperty('--ox', origin(x, w, W, s));
+      el.style.setProperty('--oy', origin(y, h, H, s));
+      var hit = el.querySelector('.hit');
+      el.querySelector('.cat b').textContent = t.cat;
+      el.querySelector('.cw').textContent = CATS[t.cat].name;
+      el.querySelector('.title').textContent = t.title;
+      el.querySelector('.more').setAttribute('aria-label', 'Options for ' + t.title);
+      hit.dataset.id = t.id;
+      hit.title = 'Tap to start or pause. Double-tap for focus mode.';
+    });
+    paint();
+  }
+  function origin(pos, size, bound, s) {
+    if (s <= 1) return '50%';
+    var extra = size * (s - 1);
+    var lo = 1 - (bound - pos - size) / extra, hi = pos / extra;
+    var o = Math.min(Math.max(0.5, lo), hi);
+    return (Math.min(1, Math.max(0, o)) * 100).toFixed(1) + '%';
+  }
 
-            updateTaskDOM(task, isActive) {
-                const bar = document.getElementById(`progress-${task.id}`);
-                const label = document.getElementById(`timer-${task.id}`);
-                
-                if (!bar || !label) return;
+  // ---------- paint: everything that changes with time ----------
+  function paint() {
+    var doneMin = 0, totalMin = 0, doneCount = 0, run = null;
+    S.tasks.forEach(function (t) {
+      var p = progress(t), el = tiles[t.id];
+      totalMin += t.minutes; doneMin += p * t.minutes; if (t.done) doneCount++;
+      if (t.startedAt) run = t;
+      if (!el) return;
+      var state = t.done ? 'done' : t.startedAt ? 'running' : t.elapsed > 0 ? 'paused' : 'idle';
+      if (el._state !== state) {
+        el.classList.remove('done', 'running', 'paused', 'idle');
+        el.classList.add(state);
+        el.querySelector('.st').innerHTML = state === 'done' ? ICON.check : state === 'paused' ? ICON.pause : state === 'idle' ? ICON.play : '';
+        el._state = state;
+      }
+      el.querySelector('.fill').style.height = (p * 100).toFixed(2) + '%';
+      var meta = state === 'done' ? 'Done' : state === 'running' ? clock(left(t)) + ' left'
+               : state === 'paused' ? clock(left(t)) + ' left' : mins(t.minutes);
+      var mt = el.querySelector('.mt');
+      if (mt.textContent !== meta) mt.textContent = meta;
+      var verb = state === 'running' ? 'Running, ' + clock(left(t)) + ' left. Press to pause.'
+               : state === 'paused' ? 'Paused, ' + clock(left(t)) + ' left. Press to resume.'
+               : state === 'done' ? 'Done. Press for options.' : mins(t.minutes) + '. Press to start.';
+      el.querySelector('.hit').setAttribute('aria-label', t.title + ', ' + CATS[t.cat].name + '. ' + verb);
+    });
+    paintFocus();
+    $('mDone').textContent = Math.floor(doneMin);
+    $('mTotal').textContent = totalMin;
+    $('cDone').textContent = doneCount;
+    $('cTotal').textContent = S.tasks.length;
+    $('mBar').style.width = (totalMin ? doneMin / totalMin * 100 : 0).toFixed(2) + '%';
 
-                const percent = Math.min((task.elapsedMs / task.durationMs) * 100, 100);
-                const remaining = Math.max(0, task.durationMs - task.elapsedMs);
+    var now = $('now');
+    now.classList.toggle('on', !!run);
+    if (run) {
+      now.style.setProperty('--c', CATS[run.cat].rgb);
+      $('nowTxt').innerHTML = '';
+      var tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = clock(left(run));
+      $('nowTxt').append(tm, ' ' + run.title);
+      document.title = clock(left(run)) + ' ' + run.title + ' | TaskMaster';
+    } else {
+      var started = S.tasks.some(function (t) { return t.elapsed > 0 || t.done; });
+      $('nowTxt').textContent = !S.tasks.length ? 'Add a task to begin'
+        : doneCount === S.tasks.length ? 'All done for today'
+        : started ? 'Paused. Tap a card to continue' : 'Tap a card to start its timer';
+      document.title = hiddenDone && document.hidden ? 'Done: ' + hiddenDone + ' | TaskMaster' : 'TaskMaster';
+    }
+    now.disabled = !run;
+  }
 
-                // Update width
-                bar.style.width = `${percent}%`;
+  // ---------- focus mode ----------
+  var focusDlg = $('focus'), focusId = null;
+  function focusTask() { for (var i = 0; i < S.tasks.length; i++) if (S.tasks[i].id === focusId) return S.tasks[i]; return null; }
+  function openFocus(t) {
+    if (!t || focusDlg.open) return;
+    if (sheet.open) closeSheet();
+    focusId = t.id;
+    focusDlg.showModal();
+    paintFocus();
+    $('fcBtn').focus();
+  }
+  function closeFocus() { if (focusDlg.open) focusDlg.close(); }
+  function paintFocus() {
+    if (!focusDlg.open) return;
+    var t = focusTask();
+    if (!t) { closeFocus(); return; }
+    var state = t.done ? 'done' : t.startedAt ? 'running' : t.elapsed > 0 ? 'paused' : 'idle';
+    focusDlg.className = state;
+    focusDlg.style.setProperty('--c', CATS[t.cat].rgb);
+    $('fcLetter').textContent = t.cat;
+    $('fcCat').textContent = CATS[t.cat].name;
+    if ($('fcTitle').textContent !== t.title) $('fcTitle').textContent = t.title;
+    $('fcFill').style.height = (progress(t) * 100).toFixed(2) + '%';
+    $('fcTime').textContent = t.done ? 'Done' : clock(left(t));
+    $('fcSub').textContent = t.done ? mins(t.minutes) + ' finished. Nice work.'
+      : (state === 'paused' ? 'Paused. ' : '') + 'Left of ' + mins(t.minutes);
+    var label = t.done ? 'Back to board' : state === 'running' ? 'Pause' : state === 'paused' ? 'Resume' : 'Start';
+    var icon = t.done ? '' : state === 'running' ? ICON.pause : ICON.play;
+    if ($('fcBtn')._label !== label) { $('fcBtn').innerHTML = icon + label; $('fcBtn')._label = label; }
+  }
+  $('fcBtn').addEventListener('click', function () {
+    var t = focusTask();
+    if (!t || t.done) { closeFocus(); return; }
+    tap(t);
+  });
+  $('fcClose').addEventListener('click', closeFocus);
+  focusDlg.addEventListener('close', function () { focusId = null; $('fcBtn')._label = null; });
 
-                // Update colors (Active only)
-                if (isActive) {
-                    bar.className = bar.className.replace(/bg-\w+-\d+/, '');
-                    let color = 'bg-blue-500';
-                    if (percent > 50) color = 'bg-yellow-500';
-                    if (percent > 85) color = 'bg-orange-500';
-                    if (percent >= 100) color = 'bg-red-600';
-                    
-                    // If paused, maybe grey it out? No, keep it visible but static.
-                    bar.classList.add(color);
-                }
+  // ---------- interaction ----------
+  function tap(t) {
+    if (!t) return;
+    if (t.done) { openSheet(t); return; }
+    if (t.startedAt) { pauseTask(t); announce(t.title + ' paused.'); }
+    else { startTask(t); askNotify(); announce(t.title + ' started, ' + clock(left(t)) + ' left.'); }
+    save(); paint(); syncTimers();
+  }
 
-                // Update Text
-                if (isActive) {
-                    if (remaining <= 0) {
-                        label.innerHTML = `<span class="text-red-400 font-bold animate-pulse">OVERTIME: +${this.formatTime(Math.abs(remaining))}</span>`;
-                    } else {
-                        label.innerText = this.formatTime(remaining);
-                    }
-                }
-            }
+  function tick() {
+    if (rollover(false)) { save(); layout(); syncWake(); return; }
+    var r = runningTask();
+    if (r && left(r) <= 0) { completeTask(r, true); save(); syncWake(); }
+    paint();
+  }
 
-            // --- Rendering ---
+  // ---------- the sheet ----------
+  var sheet = $('sheet'), fMin = $('fMin');
+  MINUTE_CHIPS.forEach(function (m) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = m >= 60 ? (m / 60 === 1 ? '1 h' : (m / 60) + ' h') : m + 'm';
+    b.dataset.min = m;
+    b.addEventListener('click', function () { fMin.value = m; syncChips(); });
+    $('fMinChips').insertBefore(b, fMin);
+  });
+  fMin.addEventListener('input', syncChips);
+  function syncChips() {
+    [].forEach.call($('fMinChips').querySelectorAll('.chip'), function (b) {
+      b.setAttribute('aria-pressed', String(Number(b.dataset.min) === Number(fMin.value)));
+    });
+  }
+  var selCat = 'P';
+  Object.keys(CATS).forEach(function (k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'catopt'; b.dataset.cat = k;
+    b.style.setProperty('--c', CATS[k].rgb);
+    b.innerHTML = '<b>' + k + '</b>';
+    b.append(CATS[k].name);
+    b.addEventListener('click', function () { selCat = k; syncCats(); });
+    $('fCats').appendChild(b);
+  });
+  function syncCats() {
+    [].forEach.call($('fCats').children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.cat === selCat)); });
+  }
 
-            render() {
-                const heroContainer = document.getElementById('heroContainer');
-                const listContainer = document.getElementById('taskList');
-                const emptyState = document.getElementById('emptyState');
-                
-                heroContainer.innerHTML = '';
-                listContainer.innerHTML = '';
+  function openSheet(t) {
+    if (sheet.open) return;
+    editing = t || null;
+    sheet.classList.toggle('editing', !!t);
+    $('sheetTitle').textContent = t ? 'Edit task' : 'New task';
+    $('saveBtn').textContent = t ? 'Save' : 'Add task';
+    $('fTitle').value = t ? t.title : '';
+    fMin.value = t ? t.minutes : 15;
+    selCat = t ? t.cat : selCat;
+    $('fDaily').checked = t ? t.daily : true;
+    $('doneBtn').hidden = !!(t && t.done);
+    $('fErr').textContent = '';
+    disarm($('delBtn'), 'Delete');
+    syncChips(); syncCats();
+    sheet.showModal();
+    if (!t) $('fTitle').focus();
+  }
+  function closeSheet() { if (sheet.open) sheet.close(); editing = null; }
 
-                if (this.tasks.length === 0) {
-                    emptyState.classList.remove('hidden');
-                    return;
-                }
-                emptyState.classList.add('hidden');
+  $('sheetForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var title = $('fTitle').value.trim(), m = Math.round(Number(fMin.value));
+    if (!title) { $('fErr').textContent = 'Give the task a name.'; $('fTitle').focus(); return; }
+    if (!(m >= 1 && m <= 600)) { $('fErr').textContent = 'Time must be between 1 and 600 minutes.'; fMin.focus(); return; }
+    if (editing) {
+      editing.title = title; editing.minutes = m; editing.cat = selCat; editing.daily = $('fDaily').checked;
+      if (!editing.done && left(editing) <= 0) completeTask(editing, true);
+    } else {
+      S.tasks.push(makeTask(title, m, selCat, $('fDaily').checked));
+    }
+    save(); closeSheet(); layout(); syncTimers();
+  });
+  $('sheetClose').addEventListener('click', closeSheet);
+  $('cancelBtn').addEventListener('click', closeSheet);
+  sheet.addEventListener('close', function () { editing = null; });
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+  $('doneBtn').addEventListener('click', function () { if (editing) { var t = editing; completeTask(t, false); save(); closeSheet(); paint(); syncTimers(); } });
+  $('resetBtn').addEventListener('click', function () { if (editing) { resetTask(editing); save(); closeSheet(); paint(); syncTimers(); } });
+  $('delBtn').addEventListener('click', function () {
+    var b = $('delBtn');
+    if (!b.classList.contains('armed')) { arm(b, 'Tap again to delete'); return; }
+    if (editing) { var id = editing.id; S.tasks = S.tasks.filter(function (t) { return t.id !== id; }); save(); closeSheet(); layout(); syncTimers(); }
+  });
 
-                const activeIndex = this.tasks.findIndex(t => !t.isCompleted);
-                const activeTask = activeIndex !== -1 ? this.tasks[activeIndex] : null;
+  // Two-tap confirm for anything that throws work away; no browser dialogs.
+  function arm(b, text) {
+    b.classList.add('armed'); b._label = b._label || b.innerHTML;
+    var lbl = b.querySelector('.lbl'); if (lbl) lbl.textContent = text; else b.textContent = text;
+    b.title = text;
+    clearTimeout(b._t); b._t = setTimeout(function () { disarm(b); }, 3500);
+  }
+  function disarm(b, text) {
+    clearTimeout(b._t); b.classList.remove('armed');
+    if (b._label) { b.innerHTML = b._label; b._label = null; } else if (text) b.textContent = text;
+  }
 
-                // 1. Render Hero (Active Task)
-                if (activeTask) {
-                    const catStyle = this.categoryColors[activeTask.category] || this.categoryColors['P'];
-                    const percent = Math.min((activeTask.elapsedMs / activeTask.durationMs) * 100, 100);
-                    
-                    // Dynamic classes based on pause state
-                    const containerClass = activeTask.isPaused ? 'hero-paused border-yellow-500/50' : 'hero-active';
-                    const timerColor = activeTask.isPaused ? 'text-yellow-400' : 'text-blue-400';
-                    const progressColor = activeTask.isPaused ? 'bg-yellow-500' : 'bg-blue-500';
+  $('addBtn').addEventListener('click', function () { openSheet(null); });
+  $('empty').addEventListener('click', function () { openSheet(null); });
+  $('now').addEventListener('click', function () { var r = runningTask(); if (r) openFocus(r); });
+  $('dayBtn').addEventListener('click', function () {
+    var b = $('dayBtn');
+    if (!b.classList.contains('armed')) { arm(b, 'Tap again'); return; }
+    disarm(b); rollover(true); save(); layout(); syncTimers(); announce('New day started.');
+  });
+  $('expBtn').addEventListener('click', function () {
+    var r = runningTask(); if (r) { pauseTask(r); startTask(r); }
+    var blob = new Blob([JSON.stringify(S.tasks, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'taskmaster-' + todayKey() + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  $('impBtn').addEventListener('click', function () { $('impFile').click(); });
+  $('impFile').addEventListener('change', function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var data = JSON.parse(rd.result), arr = Array.isArray(data) ? data : data && data.tasks;
+        var list = (arr || []).map(clean).filter(Boolean);
+        if (!list.length) throw new Error('empty');
+        list.forEach(function (t, i) { t.startedAt = null; if (list.findIndex(function (u) { return u.id === t.id; }) !== i) t.id = uid(); });
+        S.tasks = list; save(); layout(); syncTimers(); announce(list.length + ' tasks imported.');
+      } catch (e) { announce('That file has no tasks I can read.'); }
+    };
+    rd.readAsText(f);
+    this.value = '';
+  });
 
-                    const heroHTML = `
-                        <div class="glass-panel p-6 rounded-2xl relative overflow-hidden ${containerClass} shadow-2xl mb-2 transition-all duration-300">
-                            <!-- Background Progress -->
-                            <div class="absolute bottom-0 left-0 h-1.5 bg-slate-800 w-full">
-                                <div id="progress-${activeTask.id}" class="h-full ${progressColor} progress-bar-transition" style="width: ${percent}%"></div>
-                            </div>
+  document.addEventListener('keydown', function (e) {
+    if (sheet.open || focusDlg.open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if ($('loginView') && $('loginView').style.display !== 'none') return;
+    if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openSheet(null); }
+    if (e.key === 'f' || e.key === 'F') { var fr = runningTask(); if (fr) { e.preventDefault(); openFocus(fr); } }
+    if (e.key === ' ' && e.target === document.body) { var r = runningTask(); if (r) { e.preventDefault(); tap(r); } }
+  });
 
-                            <div class="flex justify-between items-start mb-4 relative z-10">
-                                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${catStyle} shadow-lg shadow-black/50">
-                                    ${activeTask.isPaused ? 'Paused' : 'Current Focus'}
-                                </span>
-                                <div class="flex gap-2">
-                                    <button onclick="app.togglePause('${activeTask.id}')" class="text-slate-300 hover:text-yellow-400 p-2 border border-slate-600 rounded-full w-10 h-10 flex items-center justify-center transition hover:bg-slate-700" title="${activeTask.isPaused ? 'Resume' : 'Pause'}">
-                                        <i class="fas fa-${activeTask.isPaused ? 'play pl-1' : 'pause'}"></i>
-                                    </button>
-                                    <button onclick="app.openEditModal('${activeTask.id}')" class="text-slate-500 hover:text-blue-400 p-2"><i class="fas fa-pen"></i></button>
-                                    <button onclick="app.toggleComplete('${activeTask.id}')" class="text-emerald-500 hover:text-emerald-400 p-2 border border-emerald-500/30 rounded-full w-10 h-10 flex items-center justify-center hover:bg-emerald-500/10 transition"><i class="fas fa-check"></i></button>
-                                </div>
-                            </div>
-                            
-                            <h2 class="text-2xl sm:text-4xl font-bold text-white mb-2 tracking-tight leading-tight">${activeTask.title}</h2>
-                            
-                            <div class="flex items-center gap-4 text-slate-400 mt-4">
-                                <div class="flex flex-col">
-                                    <span class="text-[10px] uppercase tracking-wider font-bold text-slate-500">Time Remaining</span>
-                                    <span id="timer-${activeTask.id}" class="text-3xl font-mono ${timerColor} font-bold tabular-nums">
-                                        ${activeTask.isPaused ? 'PAUSED' : 'Loading...'}
-                                    </span>
-                                </div>
-                                <div class="h-8 w-px bg-slate-700"></div>
-                                <div class="flex flex-col">
-                                    <span class="text-[10px] uppercase tracking-wider font-bold text-slate-500">Allocated</span>
-                                    <span class="text-lg font-mono text-slate-300">${activeTask.durationMinutes}m</span>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                    heroContainer.innerHTML = heroHTML;
-                }
+  // ---------- boot ----------
+  $('date').textContent = new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  load();
+  layout();
+  if (window.ResizeObserver) new ResizeObserver(function () { layout(); }).observe(area);
+  else window.addEventListener('resize', layout);
+  setInterval(tick, 1000);
+  syncTimers();
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) { hiddenDone = null; tick(); }
+    syncTimers();
+  });
+})();
+</script>
 
-                // 2. Render Queue (Everything else)
-                this.tasks.forEach((task, index) => {
-                    if (task === activeTask) return; // Skip active
-
-                    const isQueued = !task.isCompleted;
-                    const catStyle = this.categoryColors[task.category] || this.categoryColors['P'];
-
-                    const itemHTML = `
-                        <div class="glass-panel rounded-lg p-4 flex items-center justify-between group ${task.isCompleted ? 'task-completed' : 'opacity-80 hover:opacity-100'} transition-all">
-                            <div class="flex items-center gap-4">
-                                <button onclick="app.toggleComplete('${task.id}')" 
-                                    class="w-5 h-5 rounded-full border-2 ${task.isCompleted ? 'bg-emerald-500 border-emerald-500' : 'border-slate-600 hover:border-emerald-500'} flex items-center justify-center transition">
-                                    ${task.isCompleted ? '<i class="fas fa-check text-white text-[10px]"></i>' : ''}
-                                </button>
-                                
-                                <div>
-                                    <div class="flex items-center gap-2">
-                                        <span class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-bold ${catStyle}">
-                                            ${task.category}
-                                        </span>
-                                        <span class="font-medium text-slate-200 ${task.isCompleted ? 'line-through text-slate-500' : ''}">${task.title}</span>
-                                    </div>
-                                    <div class="text-xs text-slate-500 ml-6 mt-0.5">
-                                        ${task.durationMinutes}m • ${task.isCompleted ? 'Done' : 'Queued'}
-                                    </div>
-                                </div>
-                            </div>
-
-                            <button onclick="app.deleteTask('${task.id}')" class="text-slate-600 hover:text-red-400 p-2 opacity-0 group-hover:opacity-100 transition">
-                                <i class="fas fa-trash-alt"></i>
-                            </button>
-                        </div>
-                    `;
-                    listContainer.innerHTML += itemHTML;
-                });
-            }
-            
-            // --- Edit ---
-            openEditModal(id) {
-                const task = this.tasks.find(t => t.id === id);
-                if (!task) return;
-                document.getElementById('editTaskId').value = id;
-                document.getElementById('editDurationInput').value = task.durationMinutes;
-                document.getElementById('editModal').classList.remove('hidden');
-                document.getElementById('editModal').classList.add('flex');
-            }
-
-            saveEdit() {
-                const id = document.getElementById('editTaskId').value;
-                const newDuration = parseInt(document.getElementById('editDurationInput').value);
-                const task = this.tasks.find(t => t.id === id);
-                if (task && newDuration > 0) {
-                    task.durationMinutes = newDuration;
-                    task.durationMs = newDuration * 60 * 1000;
-                    this.saveTasks();
-                    this.render();
-                    document.getElementById('editModal').classList.add('hidden');
-                    document.getElementById('editModal').classList.remove('flex');
-                }
-            }
-
-            // --- JSON ---
-            downloadJSON() {
-                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.tasks, null, 2));
-                const a = document.createElement('a');
-                a.href = dataStr;
-                a.download = "taskmaster_focus_" + new Date().toISOString().slice(0,10) + ".json";
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-            }
-
-            uploadJSON(input) {
-                const file = input.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    try {
-                        this.tasks = JSON.parse(e.target.result);
-                        this.saveTasks();
-                        this.render();
-                    } catch(err) { alert("Invalid JSON"); }
-                };
-                reader.readAsText(file);
-            }
-        }
-        const app = new TaskApp();
-    </script>
 <script>
 function _login() {
   var u = document.getElementById('loginUsername').value;
