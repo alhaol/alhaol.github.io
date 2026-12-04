@@ -1,149 +1,110 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masterclass Library</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } }
-        }
-    </script>
-
-    <style>
-        .glow-emerald { box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.25); }
-        .glow-purple  { box-shadow: 0 0 25px -5px rgba(139, 92, 246, 0.25); }
-        .glow-amber   { box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.25); }
-        .glow-pink    { box-shadow: 0 0 25px -5px rgba(236, 72, 153, 0.25); }
-        .glow-sky     { box-shadow: 0 0 25px -5px rgba(56, 189, 248, 0.25); }
-        .glow-cyan    { box-shadow: 0 0 25px -5px rgba(34, 211, 238, 0.25); }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masterclass Library</title>
+<meta name="description" content="Zero to Hero learning pages: each one distils a topic into a handful of skills you can recall, drill and rate yourself on.">
+<link rel="icon" type="image/png" href="../assets/ibrahim-image-circle.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* The library hub. Registration = one <a class="card"> per page, --c set to that page's palette.accent.
+   Pages themselves are built by the create-page skill; this hub is edited by hand, one card at a time. */
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2e4f;--bg3:#143a62;--ink:#fff;--mute:#b9cde3;--accent:#8fd3ff;--line:rgba(143,211,255,.22)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+a{color:inherit}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);font-size:15px}
+.topbar a{display:inline-flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;min-height:44px}
+.topbar a:hover,.topbar a:focus-visible{color:var(--ink)}
+.topbar img{width:26px;height:26px;border-radius:50%}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(40px,6vw,76px);line-height:1.02;margin:0 0 14px;letter-spacing:-.02em}
+.lede{color:var(--mute);max-width:64ch;font-size:19px;margin:0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:var(--line);margin-top:28px}
+.how div{background:var(--bg);padding:16px 18px;font-size:15px;color:var(--mute)}
+.how b{display:block;color:var(--accent);font-size:14px;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--bg2);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:22px;text-decoration:none;transition:transform .2s,background .2s}
+.card:hover,.card:focus-visible{background:var(--bg3);transform:translateY(-3px);outline:none}
+.card:focus-visible{box-shadow:0 0 0 3px var(--c)}
+.no{font-weight:300;font-size:44px;line-height:1;color:var(--c)}
+.card h2{font-size:22px;line-height:1.2;margin:0;font-weight:600}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.go{font-size:14px;font-weight:600;color:var(--c)}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-sky-500 selection:text-white leading-relaxed">
+<body>
 
-    <header class="border-b border-slate-800">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-3">
-            <div class="p-2 bg-gradient-to-tr from-sky-500 to-indigo-600 rounded-lg text-white font-bold shadow-lg shadow-sky-500/20">
-                <i class="fa-solid fa-graduation-cap text-xl"></i>
-            </div>
-            <div>
-                <h1 class="font-bold text-lg text-white leading-tight">Masterclass Library</h1>
-                <p class="text-xs text-slate-400">Self-contained interactive learning pages, generated on demand</p>
-            </div>
-        </div>
-    </header>
+<div class="topbar"><a href="../"><img src="../assets/ibrahim-image-circle.png" alt="">Ibrahim AbuAlhaol</a></div>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-        <div class="max-w-2xl space-y-3">
-            <h2 class="text-3xl font-extrabold text-white tracking-tight">Every masterclass, one click away.</h2>
-            <p class="text-slate-400 text-sm leading-relaxed">
-                Each card below opens one self-contained <code class="text-slate-300">NNN_&#123;slug&#125;.html</code> page —
-                dual-coded diagrams, real code, and an active-recall quiz for a single topic. Click a card, or use
-                <span class="font-mono text-slate-300">Export .MD</span> / <span class="font-mono text-slate-300">Print</span>
-                inside any page to take it with you.
-            </p>
-        </div>
+<header class="band">
+<div class="wrap">
+<h1>Masterclass Library</h1>
+<p class="lede">Each page distils one topic into a handful of skills you can remember and use. Climb from Zero to Hero, then test yourself until it sticks.</p>
+<div class="how">
+<div><b>Learn</b>Every skill: the rule, why it works, the trap, and a 5-minute drill.</div>
+<div><b>Recall</b>Type each skill back from its letter, then answer the recall checks.</div>
+<div><b>Apply</b>Pick the right skill for real scenarios, then rate yourself.</div>
+<div><b>Review</b>Come back on day 1, 3, 7 and 21. Your ratings stay in this browser.</div>
+</div>
+</div>
+</header>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+<main class="band" style="padding-top:0">
+<div class="wrap grid">
 
-            <a href="001_the_synthetic_mind.html" class="group block bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 hover:border-emerald-500/50 hover:-translate-y-1 transition-all glow-emerald">
-                <div class="flex items-center justify-between">
-                    <div class="p-3 bg-emerald-500/20 text-emerald-400 rounded-xl text-2xl">
-                        <i class="fa-solid fa-brain"></i>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-full bg-slate-950 border border-slate-800 text-slate-400 text-[10px] font-mono font-bold">No. 001</span>
-                </div>
-                <div>
-                    <h3 class="text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">The Synthetic Mind</h3>
-                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">How Knowledge, Cognitive, Causal &amp; Wisdom graphs let AI agents mirror — and outgrow — human working-memory limits.</p>
-                </div>
-                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 pt-2 border-t border-slate-800">
-                    <span>Open Masterclass</span>
-                    <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
-                </div>
-            </a>
+<a class="card" href="001_the_synthetic_mind.html" style="--c:#34d399">
+<span class="no">001</span>
+<h2>The Synthetic Mind</h2>
+<p>How knowledge, cognitive, causal and wisdom graphs let AI agents mirror, and outgrow, human working-memory limits.</p>
+<span class="go">Open the page</span>
+</a>
 
-            <a href="002_the_wealth_barbell.html" class="group block bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 hover:border-purple-500/50 hover:-translate-y-1 transition-all glow-purple">
-                <div class="flex items-center justify-between">
-                    <div class="p-3 bg-purple-500/20 text-purple-400 rounded-xl text-2xl">
-                        <i class="fa-solid fa-seedling"></i>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-full bg-slate-950 border border-slate-800 text-slate-400 text-[10px] font-mono font-bold">No. 002</span>
-                </div>
-                <div>
-                    <h3 class="text-lg font-bold text-white group-hover:text-purple-300 transition-colors">The Wealth Barbell</h3>
-                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">Sequencing employment, investing, entrepreneurship &amp; family business with Taleb's Barbell Strategy for minimal ruin risk.</p>
-                </div>
-                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-purple-400 pt-2 border-t border-slate-800">
-                    <span>Open Masterclass</span>
-                    <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
-                </div>
-            </a>
+<a class="card" href="002_the_wealth_barbell.html" style="--c:#e6c065">
+<span class="no">002</span>
+<h2>The Wealth Barbell</h2>
+<p>Sequencing employment, investing, entrepreneurship and family business with Taleb's barbell strategy for minimal ruin risk.</p>
+<span class="go">Open the page</span>
+</a>
 
-            <a href="003_the_grafted_tree.html" class="group block bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 hover:border-amber-500/50 hover:-translate-y-1 transition-all glow-amber">
-                <div class="flex items-center justify-between">
-                    <div class="p-3 bg-amber-500/20 text-amber-400 rounded-xl text-2xl">
-                        <i class="fa-solid fa-tree"></i>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-full bg-slate-950 border border-slate-800 text-slate-400 text-[10px] font-mono font-bold">No. 003</span>
-                </div>
-                <div>
-                    <h3 class="text-lg font-bold text-white group-hover:text-amber-300 transition-colors">The Grafted Tree</h3>
-                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">Raising kids fluent in Western life and rooted in Islamic values — one integrated identity, not a hidden double life, built into real leadership.</p>
-                </div>
-                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-amber-400 pt-2 border-t border-slate-800">
-                    <span>Open Masterclass</span>
-                    <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
-                </div>
-            </a>
+<a class="card" href="003_the_grafted_tree.html" style="--c:#f4b860">
+<span class="no">003</span>
+<h2>The Grafted Tree</h2>
+<p>Raising kids fluent in Western life and rooted in Islamic values: one integrated identity, not a hidden double life, built into real leadership.</p>
+<span class="go">Open the page</span>
+</a>
 
-            <a href="004_the_afpish_operating_system.html" class="group block bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 hover:border-pink-500/50 hover:-translate-y-1 transition-all glow-pink">
-                <div class="flex items-center justify-between">
-                    <div class="p-3 bg-pink-500/20 text-pink-400 rounded-xl text-2xl">
-                        <i class="fa-solid fa-microchip"></i>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-full bg-slate-950 border border-slate-800 text-slate-400 text-[10px] font-mono font-bold">No. 004</span>
-                </div>
-                <div>
-                    <h3 class="text-lg font-bold text-white group-hover:text-pink-300 transition-colors">The AFPISH Operating System</h3>
-                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">Scheduling Allah, family, profession, independence, social life, and health as six processes sharing one CPU and one clock, not six competing lives.</p>
-                </div>
-                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-pink-400 pt-2 border-t border-slate-800">
-                    <span>Open Masterclass</span>
-                    <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
-                </div>
-            </a>
+<a class="card" href="004_the_afpish_operating_system.html" style="--c:#4ff0d8">
+<span class="no">004</span>
+<h2>The AFPISH Operating System</h2>
+<p>Scheduling Allah, family, profession, independence, social life and health as six processes sharing one CPU and one clock, not six competing lives.</p>
+<span class="go">Open the page</span>
+</a>
 
-            <a href="005_the_focus_loop.html" class="group block bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 hover:border-sky-500/50 hover:-translate-y-1 transition-all glow-sky">
-                <div class="flex items-center justify-between">
-                    <div class="p-3 bg-sky-500/20 text-sky-400 rounded-xl text-2xl">
-                        <i class="fa-solid fa-crosshairs"></i>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-full bg-slate-950 border border-slate-800 text-slate-400 text-[10px] font-mono font-bold">No. 005</span>
-                </div>
-                <div>
-                    <h3 class="text-lg font-bold text-white group-hover:text-sky-300 transition-colors">The Focus Loop</h3>
-                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">Why a restart, not the interruption itself, costs 23 minutes, and how an AI system that holds task state and resizes the next step turns that into a 20-second tax.</p>
-                </div>
-                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-sky-400 pt-2 border-t border-slate-800">
-                    <span>Open Masterclass</span>
-                    <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
-                </div>
-            </a>
+<a class="card" href="005_the_focus_loop.html" style="--c:#ffd23f">
+<span class="no">005</span>
+<h2>The Focus Loop</h2>
+<p>Why a restart, not the interruption itself, costs 23 minutes, and how an AI system that holds task state turns that into a 20-second tax.</p>
+<span class="go">Open the page</span>
+</a>
 
-        </div>
-    </main>
+<a class="card" href="006_ai_skills_that_outlast_the_tools.html" style="--c:#8fd3ff">
+<span class="no">006</span>
+<h2>7 AI skills that outlast the tools</h2>
+<p>Seven habits that work with any model, from AI literacy to knowing what not to delegate, climbed as a route from Zero to Hero with drills and recall checks.</p>
+<span class="go">Open the page</span>
+</a>
 
-    <footer class="border-t border-slate-800 py-8 text-center text-xs text-slate-500">
-        <p>Generated with the <span class="font-mono text-slate-400">create-masterclass-page</span> local skill.</p>
-    </footer>
+</div>
+</main>
+
+<footer class="band"><p>Pages are built with the create-page skill. <a href="../">Back to the portfolio</a></p></footer>
 
 </body>
 </html>

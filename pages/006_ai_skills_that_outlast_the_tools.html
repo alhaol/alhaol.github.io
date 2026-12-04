@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 AI Skills: Zero to Hero</title>
+<meta name="description" content="Seven habits that work with any model, from AI literacy to knowing what not to delegate, climbed as a route from Zero to Hero with drills and recall checks.">
+<link rel="icon" type="image/png" href="../assets/ibrahim-image-circle.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, expert coach; specific, causal, no hype.
+   IDEA: an alpine route map, seven stations climbing from Zero (valley) to Hero (summit).
+   PICTURE: the climbing route itself, stations lettered L A C V S J D, the mnemonic beneath.
+   COLOUR AND TYPE: deep sea ground, sky blue lines, white text, signal pink for the summit and checks; Hanken Grotesk 300 large + Hanken Grotesk.
+   LAYOUT: three strips on one axis: route (tallest), the seven stations, then practice (recall, scenarios, self-rating). */
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2e4f;--bg3:#143a62;--ink:#ffffff;--mute:#b9cde3;--accent:#8fd3ff;--signal:#ff5c8a;--line:color-mix(in srgb,var(--accent) 22%,transparent);--display:"Hanken Grotesk",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--dw:300}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+a{color:var(--accent)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,16px);font-size:15px}
+.topbar a{display:inline-flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;min-height:44px}
+.topbar a:hover,.topbar a:focus-visible{color:var(--ink)}
+.topbar img{width:26px;height:26px;border-radius:50%}
+.topbar .no{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-family:var(--display);font-weight:var(--dw);font-size:clamp(40px,6vw,76px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+h2{font-family:var(--display);font-weight:var(--dw);font-size:clamp(30px,3.6vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h3{font-size:26px;line-height:1.15;margin:0;font-weight:600}
+p{margin:0 0 12px}
+.lede{color:var(--mute);max-width:64ch;font-size:19px}
+.notice{color:var(--mute);max-width:64ch;font-size:14px;border-left:2px solid var(--line);padding-left:12px}
+.fig{position:relative;margin:28px 0 8px}
+.fig svg{width:100%;height:auto;display:block}
+.mn{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--display);font-size:clamp(20px,2.6vw,30px);font-weight:var(--dw);margin-top:8px}
+.mn b{color:var(--accent);font-weight:700}
+.hint{color:var(--mute);font-size:15px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--bg2);border-block:1px solid var(--line)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--bg3);outline:2px solid var(--accent)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin-top:22px;background:var(--line)}
+.loop div{background:var(--bg);padding:18px}
+.loop b{display:block;color:var(--accent);font-size:14px;margin-bottom:4px}
+.skill{background:var(--bg2);border-top:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:clamp(16px,3vw,40px);max-width:1180px;margin:0 auto}
+.let{font-family:var(--display);font-size:clamp(72px,9vw,120px);font-weight:var(--dw);line-height:.9;color:var(--accent)}
+.lvl{font-size:14px;color:var(--mute);margin-top:8px}
+.rule{font-size:20px;margin:10px 0 18px;max-width:62ch}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}
+.lab{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 4px}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);margin:18px 0}
+.ladder div{background:var(--bg2);padding:14px 16px}
+.ladder div:last-child{background:var(--bg3)}
+.ladder b{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.ladder div:last-child b{color:var(--signal)}
+.recall{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.recall p{margin:0}
+.ans{display:none;margin-top:10px!important;color:var(--mute)}
+.recall.open .ans{display:block}
+button{font:inherit;font-size:16px;color:var(--bg);background:var(--accent);border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.q{background:var(--bg2);border-radius:12px;padding:20px;margin-bottom:14px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.q .opts button{background:var(--bg3);color:var(--ink);font-weight:500;border:1px solid var(--line)}
+.q .opts button.ok{background:var(--accent);color:var(--bg)}
+.q .opts button.no{background:transparent;color:var(--mute);text-decoration:line-through}
+.fb{margin-top:10px;color:var(--mute);display:none}
+.q.done .fb{display:block}
+.rc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rc label{display:flex;gap:10px;align-items:center;background:var(--bg2);padding:10px 12px;border-radius:10px}
+.rc span{font-size:24px;color:var(--accent);min-width:22px;font-weight:700}
+input[type=text]{flex:1;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px}
+.rc label.good{outline:2px solid var(--accent)}.rc label.bad{outline:2px solid var(--signal)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.rate{display:flex;gap:6px}
+.rate button{background:var(--bg3);color:var(--ink);font-weight:500;padding:8px 12px;border:1px solid var(--line)}
+.rate button.on{background:var(--signal);color:var(--bg)}
+.sched{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);margin-top:18px}
+.sched div{background:var(--bg);padding:16px}
+.sched b{display:block;font-family:var(--display);font-size:28px;font-weight:var(--dw);color:var(--accent)}
+.score{font-size:22px;color:var(--signal);font-weight:600}
+footer{border-top:1px solid var(--line);text-align:center}
+footer p{font-family:var(--display);font-size:clamp(24px,3vw,36px);font-weight:var(--dw);max-width:26ch;margin:0 auto;text-wrap:balance}
+footer p b{color:var(--signal);font-weight:500}
+footer .back{display:inline-block;margin-top:22px;font-size:15px;color:var(--mute)}
+.nm{font:500 13px var(--body);fill:var(--ink)}
+.lv{font:500 12px var(--body);fill:var(--accent);opacity:.8}
+@media(max-width:700px){.sk{grid-template-columns:1fr}.let{font-size:64px}.grid2,.ladder,.sched,.loop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.nm{display:none}}
+@media(prefers-reduced-motion:no-preference){#route{stroke-dasharray:var(--route-len,1400);stroke-dashoffset:var(--route-len,1400);animation:draw 2.4s ease-out .2s forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><a href="./"><img src="../assets/ibrahim-image-circle.png" alt="">Masterclass Library</a><span class="no">No. 006</span></div>
+
+<header class="band">
+<div class="wrap">
+<h1>7 AI skills that outlast the tools</h1>
+<p class="lede">Tools change every few months. These seven habits work with any model. Climb the route from Zero to Hero. At each station you&#x27;ll learn why the skill works, what mastery looks like, and how to drill it. Then you&#x27;ll test yourself until it sticks.</p>
+
+<div class="fig">
+<svg viewBox="0 0 1000 420" role="img" aria-label="A climbing route with seven stations from Zero in the valley to Hero at the summit: L, A, C, V, S, J, D">
+<defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143a62"/><stop offset="1" stop-color="#0a2540"/></linearGradient></defs>
+<path d="M0 420 L180 300 L300 340 L470 200 L560 250 L760 90 L860 140 L940 30 L1000 80 L1000 420Z" fill="url(#mt)"/>
+<path d="M760 90 L800 120 L740 128Z M940 30 L965 58 L920 60Z" fill="#8fd3ff" opacity=".35"/>
+<g stroke="#8fd3ff" stroke-opacity=".15"><line x1="0" y1="330" x2="1000" y2="330"/><line x1="0" y1="240" x2="1000" y2="240"/><line x1="0" y1="150" x2="1000" y2="150"/><line x1="0" y1="60" x2="1000" y2="60"/></g>
+<text class="lv" x="8" y="322">Level 1 · Understand</text><text class="lv" x="8" y="232">Level 2 · Co-create</text><text class="lv" x="8" y="142">Level 3 · Check</text><text class="lv" x="8" y="52">Level 4 · Decide</text>
+<path id="route" d="M70 380 C120 360 140 340 190 330 S280 300 320 280 S400 250 440 235 S520 200 560 190 S650 150 690 130 S780 100 820 90 S880 60 920 50" fill="none" stroke="#8fd3ff" stroke-width="3"/>
+<g id="stations"></g>
+<text x="40" y="408" class="nm" style="fill:#b9cde3">Zero</text>
+<text x="900" y="22" class="nm" style="fill:#ff5c8a;font-weight:700">Hero</text>
+</svg>
+</div>
+<div class="mn" aria-label="Mnemonic" id="mn"></div>
+<p class="hint" id="mnHint"></p>
+<div class="loop" id="loop"></div>
+</div>
+</header>
+
+<nav class="nav scroll" aria-label="Sections" id="nav"></nav>
+
+<main id="skills"></main>
+
+<section class="band" id="recall-all">
+<div class="wrap">
+<h2 id="rcTitle"></h2>
+<p class="lede">Retrieval beats rereading: pulling a fact out of memory is what makes it stick. Type each name from memory before you scroll back up. Rough wording counts.</p>
+<div class="rc" id="rc"></div>
+<div class="row"><button id="rcCheck">Check my recall</button><button class="ghost" id="rcReset">Clear</button><span class="score" id="rcScore" aria-live="polite"></span></div>
+</div>
+</section>
+
+<section class="band" id="scenarios" style="background:var(--bg2)">
+<div class="wrap">
+<h2 id="qTitle"></h2>
+<p class="lede">Knowing the list isn't enough. You also need to spot which one a real situation calls for. Pick one answer, then read why.</p>
+<div id="quiz"></div>
+<div class="row"><span class="score" id="qScore" aria-live="polite"></span><button class="ghost" id="qReset">Retry scenarios</button></div>
+</div>
+</section>
+
+<section class="band" id="plan">
+<div class="wrap">
+<h2>Rate yourself, then review on a schedule</h2>
+<p class="lede" id="rateLede"></p>
+<table><thead><tr><th id="rateCol"></th><th>Your level</th></tr></thead><tbody id="rateBody"></tbody></table>
+<p class="hint" id="focus" style="margin-top:14px" aria-live="polite"></p>
+<div class="sched">
+<div><b>Day 1</b>Read once, then do the letter recall.</div>
+<div><b>Day 3</b>Recall again cold, then do the scenario drill.</div>
+<div><b>Day 7</b>Do one drill on a real task.</div>
+<div><b>Day 21</b>Re-rate yourself and pick the next weakest one.</div>
+</div>
+<p class="hint" style="margin-top:12px">Spacing your reviews works because each time you nearly forget and then recall, the memory gets stronger. Cramming skips that step.</p>
+</div>
+</section>
+
+<footer class="band">
+<p>The value isn&#x27;t in the first answer; <b>it&#x27;s in the iteration.</b></p>
+<a class="back" href="./">Back to the Masterclass Library</a>
+</footer>
+
+<script type="application/json" id="page-data">{"stations":[{"k":"L","id":"literacy","name":"AI Literacy","lvl":"Level 1 · Understand","rule":"Base your beliefs on what models can actually do, not on the hype. Read the documentation.","why":"A model predicts plausible text from patterns. That makes fluency cheap: it sounds equally confident when it is right and when it is wrong. Its abilities are also uneven, strong at some tasks and weak at neighbouring ones, and they shift with every release. Your mental model decides how much you trust it. Overtrust and you ship errors. Undertrust and you miss value your peers are getting.","trap":"Judging AI from one impressive demo or one bad failure. Both are a sample of one.","ladder":["\"AI is magic,\" or \"AI is useless.\"","Knows the usual strengths (drafting, summarizing, code) and weak spots (exact facts, arithmetic, recent events without search).","Reads release notes and data policies, and tests each new model on their own real tasks before trusting it."],"drill":"Keep a capability log: list 5 tasks you do every week, and score the AI 1 to 5 on each whenever a new model comes out.","q":"Why is a fluent, confident answer not evidence that it is correct?","a":"The model is built to produce plausible text, so a wrong answer reads just as confidently as a right one. Fluency tells you nothing about accuracy.","keys":["literacy","literate"],"short":"Literacy"},{"k":"A","id":"ask","name":"Ask Sharp Questions","lvl":"Level 1 · Understand","rule":"Give context and constraints, and define what \"done\" looks like.","why":"Every gap you leave gets filled with the most average assumption. Context narrows the range of possible answers to the ones that fit your situation. Constraints rule out the rest. A definition of done gives both you and the model a test to judge the result, and a point where you can stop.","trap":"Sending a vague one-liner, getting a generic answer, then blaming the model.","ladder":["\"Write a report on X.\"","Adds the audience, the purpose, and the format.","Adds examples, success criteria, and what to avoid, and has the model ask clarifying questions before it starts."],"drill":"Rewrite your last prompt as Context + Constraints + Done. Run both versions side by side and compare.","q":"Name the three parts of a sharp question, and what each one prevents.","a":"Context (stops it assuming an average situation), constraints (rule out answers you can't use), and done (gives you a test, so you know when to stop).","keys":["ask","question","prompt"],"short":"Ask"},{"k":"C","id":"collab","name":"Collaborate, Don't Query","lvl":"Level 2 · Co-create","rule":"Treat AI as a partner, and work through several drafts.","why":"A first draft is the average of what the model could have written. Each round of feedback adds your information and your taste, which pulls the output from generic toward specific. The partnership runs both ways: the model can critique your thinking too.","trap":"Accepting the first answer, or iterating forever without a target. Your definition of done is what ends the loop.","ladder":["Copies the first answer.","Asks for a revision or two.","Asks for 3 options and merges the best parts, has the model criticize its own draft against the done criteria, and switches its role (critic, skeptic, reader)."],"drill":"On your next task, run three rounds: draft, then \"critique this against my done criteria,\" then revise.","q":"Why does iterating improve output, mechanically?","a":"Each round adds information and judgment that only you have, pulling the output away from the average first draft.","keys":["collab","partner","iterat"],"short":"Collaborate"},{"k":"V","id":"verify","name":"Verify Output","lvl":"Level 3 · Check","rule":"Check the load-bearing claims in particular: numbers, dates and names.","why":"Errors cluster in specifics. Exact figures, dates, names and citations are where a plausible-sounding guess is most likely to be wrong, and a made-up detail looks exactly like a real one. A claim is load-bearing if your conclusion falls apart when it's wrong. Spend your checking effort there, in proportion to the stakes.","trap":"Checking the easy trivia and missing the one claim your decision depends on.","ladder":["Trusts everything, or nothing.","Spot-checks a few facts.","Lists the load-bearing claims first, checks them against primary sources, opens every cited source, and redoes the key arithmetic."],"drill":"Highlight every number, date and name in an AI answer. Check the three that matter most against a primary source.","q":"What makes a claim \"load-bearing\"?","a":"If it were wrong, your conclusion or decision would fall apart. Those are the claims to check first.","keys":["verif","check"],"short":"Verify"},{"k":"S","id":"synth","name":"Synthesis","lvl":"Level 3 · Check","rule":"Cross-check across several sources, and bring in your own expertise.","why":"Every source has blind spots, AI included. Agreement between independent sources raises your confidence, and disagreement shows you where thinking is needed. Your own expertise supplies context no model has: your organization, its constraints, and what you know but have never written down.","trap":"Treating three AI answers as three sources. They share training data, so they are not independent.","ladder":["Pastes in one answer.","Compares two tools, or AI against a search.","Combines AI, primary sources and people, notes where they disagree, and adds an expert view, producing an insight none of them had alone."],"drill":"Pick one question and gather 3 independent sources. Write three sentences: where they agree, where they differ, and what you conclude.","q":"Why doesn't agreement between two AI chatbots count as confirmation?","a":"They learned from overlapping data, so they can share the same error. Confirmation needs independent sources.","keys":["synth","triangul"],"short":"Synthesize"},{"k":"J","id":"judge","name":"Judgment Under Ambiguity","lvl":"Level 4 · Decide","rule":"AI can map the tradeoffs, but a human must make the final decision.","why":"Ambiguous decisions turn on values, risk appetite and accountability, and none of those can be computed from data. AI is fast at listing options, second-order effects and the best case for each side. But the consequences land on a person, so a person has to choose and own the outcome.","trap":"Handing off the decision while keeping the accountability. \"The AI said so\" won't hold up in front of your team.","ladder":["Asks \"What should I do?\" and follows the answer.","Uses AI to list pros and cons.","Has AI map the options, the unknowns and the strongest case for each side, then decides explicitly and writes down what would change their mind."],"drill":"For your next real decision, write one paragraph: \"I chose X because…, and I would revisit it if…\"","q":"What does AI contribute to an ambiguous decision, and what stays with you?","a":"AI maps options, tradeoffs and unknowns. You supply the values and the risk appetite, make the call, and own it.","keys":["judg","ambigu","decid"],"short":"Judgment"},{"k":"D","id":"delegate","name":"Know What Not to Delegate","lvl":"Level 4 · Decide","rule":"Protect the human-centred work: ethics, trust and presence.","why":"Some work has value because a person does it. Trust is built through effort and presence. Ethical calls need someone who can be held responsible. And what you hand off tells people how much you care. Examples: hard feedback, condolences, apologies, mentoring, and ethics decisions.","trap":"Being efficient but hollow. People can tell when the care was outsourced.","ladder":["Delegates whatever it can.","Avoids the obvious cases.","Keeps an explicit \"keep list\" and uses AI to prepare, but shows up in person to deliver."],"drill":"Write your \"never delegate\" list of 5 tasks. Check it against last week: did any slip through?","q":"Name the three things this principle protects, and give one task you would never hand off.","a":"Ethics, trust and presence. For example: giving hard feedback, an apology, or a condolence message.","keys":["delegat","not to"],"short":"Don't delegate"}],"ladderNames":["Zero","Practitioner","Hero"],"unit":"Station","itemNoun":"skill","mnemonic":{"words":["Lazy","Agents","Can't","Verify","Smart","Judgment","Decisions"],"hint":"Mnemonic: Literacy, Ask, Collaborate, Verify, Synthesize, Judge, Don't delegate. It's also a warning: an agent that doesn't check its work can't be trusted to decide."},"moments":[{"label":"Before you prompt","items":["L · Literacy","A · Ask sharp questions"]},{"label":"While you work","items":["C · Collaborate, don't query"]},{"label":"Before you trust it","items":["V · Verify","S · Synthesize"]},{"label":"When it matters","items":["J · Judgment","D · Don't delegate the human parts"]}],"stationPoints":[[190,330],[320,280],[440,235],[560,190],[690,130],[820,90],[920,50]],"scenarios":[{"s":"An AI tool gives you a market-size figure, and your whole pitch rests on it.","answer":"Verify","options":["Collaborate","Verify","Synthesis"],"why":"The figure is load-bearing: if it's wrong, the pitch falls apart. Check it against a primary source before anything else."},{"s":"You asked for \"help with my strategy\" and got a bland, generic answer.","answer":"Ask Sharp Questions","options":["Ask Sharp Questions","Judgment","AI Literacy"],"why":"The model filled your gaps with average assumptions. Add context, constraints and a definition of done."},{"s":"A colleague says, \"AI can't do arithmetic, so it's useless for analysis.\"","answer":"AI Literacy","options":["Verify","AI Literacy","Know What Not to Delegate"],"why":"Your colleague is generalizing from one weakness. Calibrate instead: use it to structure and draft the analysis, and check or compute the numbers separately."},{"s":"AI lists four options for restructuring your team. What's the right next step?","answer":"Judgment","options":["Collaborate","Synthesis","Judgment"],"why":"The map of options is done. Now a human weighs the values and risks, decides, and owns the outcome."},{"s":"The first draft is decent but generic.","answer":"Collaborate","options":["Collaborate","Verify","Ask Sharp Questions"],"why":"Iterate: critique it against your done criteria, add your own specifics, and ask for alternatives."},{"s":"Two different chatbots agree on a historical claim. Is that enough?","answer":"Synthesis","options":["Verify","Synthesis","AI Literacy"],"why":"They share overlapping training data, so they aren't independent. Cross-check with a primary source and your own expertise."},{"s":"You need to tell a team member that their role is being cut.","answer":"Know What Not to Delegate","options":["Judgment","Collaborate","Know What Not to Delegate"],"why":"Trust and presence are the point here. AI can help you prepare, but you deliver the message in person."},{"s":"A vendor says its new model \"reasons like an expert.\"","answer":"AI Literacy","options":["AI Literacy","Synthesis","Ask Sharp Questions"],"why":"Read the documentation and test the model on your own real tasks before believing the claim."}],"scores":{"all":"summit reached","most":"nearly there","few":"reread the red ones, then try again tomorrow"},"storageKey":"ai7rate"}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('page-data').textContent);
+const S=D.stations, N=S.length, L=D.ladderNames, U=D.unit;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=getComputedStyle(document.documentElement), C=v=>css.getPropertyValue(v).trim();
+
+document.getElementById('mn').innerHTML=D.mnemonic.words.map(w=>`<span><b>${esc(w[0])}</b>${esc(w.slice(1))}</span>`).join('');
+document.getElementById('mnHint').textContent=D.mnemonic.hint;
+const loop=document.getElementById('loop');
+if(D.moments&&D.moments.length){loop.innerHTML=D.moments.map(m=>`<div><b>${esc(m.label)}</b>${m.items.map(esc).join('<br>')}</div>`).join('')}else{loop.remove()}
+
+const g=document.getElementById('stations'), P=D.stationPoints||[];
+if(g&&P.length===N){g.innerHTML=S.map((s,i)=>{const[x,y]=P[i];const up=i%2;const last=i===N-1;const a=C('--accent'),sg=C('--signal'),bg=C('--bg');return `<a href="#${s.id}"><circle cx="${x}" cy="${y}" r="18" fill="${last?sg:bg}" stroke="${last?sg:a}" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" style="font:700 17px var(--body);fill:${last?bg:a}">${esc(s.k)}</text><text class="nm" x="${x}" y="${up?y-28:y+40}" text-anchor="middle">${esc(s.short||s.name.split(' ').slice(0,2).join(' '))}</text></a>`}).join('')}
+
+document.getElementById('nav').innerHTML=S.map(s=>`<a href="#${s.id}">${esc(s.k)} · ${esc(s.name)}</a>`).join('')+'<a href="#recall-all">Recall</a><a href="#scenarios">Scenarios</a><a href="#plan">My plan</a>';
+
+document.getElementById('skills').innerHTML=S.map((s,i)=>`<section class="skill band" id="${s.id}"><div class="sk">
+<div><div class="let">${esc(s.k)}</div><div class="lvl">${esc(U)} ${i+1} of ${N}<br>${esc(s.lvl)}</div></div>
+<div><h3>${esc(s.name)}</h3><p class="rule">${esc(s.rule)}</p>
+<div class="grid2"><div><p class="lab">Why it works</p><p>${esc(s.why)}</p></div><div><p class="lab">The trap</p><p>${esc(s.trap)}</p><p class="lab" style="margin-top:14px">5-minute drill</p><p>${esc(s.drill)}</p></div></div>
+<div class="ladder">${s.ladder.map((t,j)=>`<div><b>${esc(L[j])}</b>${esc(t)}</div>`).join('')}</div>
+<div class="recall"><p class="lab">Recall check: answer in your head first</p><p>${esc(s.q)}</p><p class="ans">${esc(s.a)}</p><div class="row"><button class="ghost" data-rev aria-expanded="false">Reveal answer</button></div></div>
+</div></div></section>`).join('');
+document.querySelectorAll('[data-rev]').forEach(b=>b.addEventListener('click',()=>{const r=b.closest('.recall');const o=r.classList.toggle('open');b.textContent=o?'Hide answer':'Reveal answer';b.setAttribute('aria-expanded',o)}));
+
+document.getElementById('rcTitle').textContent=`Recall all ${N} from the letters`;
+const rc=document.getElementById('rc');
+rc.innerHTML=S.map((s,i)=>`<label for="r${i}"><span>${esc(s.k)}</span><input type="text" id="r${i}" autocomplete="off" placeholder="Name..."></label>`).join('');
+const sc=D.scores;
+document.getElementById('rcCheck').addEventListener('click',()=>{let n=0;S.forEach((s,i)=>{const inp=document.getElementById('r'+i);const v=inp.value.toLowerCase();const ok=s.keys.some(w=>v.includes(w.toLowerCase()));if(ok)n++;const l=inp.parentElement;l.classList.toggle('good',ok);l.classList.toggle('bad',!ok);if(!ok)inp.placeholder=s.name});document.getElementById('rcScore').textContent=n+' / '+N+': '+(n===N?sc.all:n>=Math.ceil(N*.7)?sc.most:sc.few)});
+document.getElementById('rcReset').addEventListener('click',()=>{rc.querySelectorAll('input').forEach(i=>{i.value='';i.placeholder='Name...';i.parentElement.classList.remove('good','bad')});document.getElementById('rcScore').textContent=''});
+
+document.getElementById('qTitle').textContent=`Scenario drill: which ${D.itemNoun} does this need?`;
+const Q=D.scenarios, quiz=document.getElementById('quiz');let got=0,done=0;
+const renderQ=()=>{got=0;done=0;document.getElementById('qScore').textContent='';quiz.innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}"><p><b>${i+1}.</b> ${esc(q.s)}</p><div class="opts">${q.options.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="fb"></p></div>`).join('');
+quiz.querySelectorAll('.q').forEach(el=>{const q=Q[+el.dataset.i];el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(el.classList.contains('done'))return;el.classList.add('done');done++;const ok=b.dataset.o===q.answer;if(ok)got++;el.querySelectorAll('button').forEach(x=>{if(x.dataset.o===q.answer)x.classList.add('ok');else if(x===b)x.classList.add('no')});el.querySelector('.fb').textContent=(ok?'Correct. ':'It\'s '+q.answer+'. ')+q.why;if(done===Q.length)document.getElementById('qScore').textContent=got+' / '+Q.length+' scenarios'}))})};
+renderQ();document.getElementById('qReset').addEventListener('click',renderQ);
+
+document.getElementById('rateLede').textContent=`Be honest: 1 = ${L[0]}, 2 = ${L[1]}, 3 = ${L[2]}. Your weakest ${D.itemNoun} becomes this week's drill. Ratings are saved in this browser only.`;
+document.getElementById('rateCol').textContent=D.itemNoun[0].toUpperCase()+D.itemNoun.slice(1);
+let R={};try{R=JSON.parse(localStorage.getItem(D.storageKey)||'{}')}catch(e){}
+const rb=document.getElementById('rateBody');
+const drawR=()=>{rb.innerHTML=S.map(s=>`<tr><td><b style="color:var(--accent)">${esc(s.k)}</b> ${esc(s.name)}</td><td><div class="rate">${[1,2,3].map(n=>`<button data-k="${esc(s.id)}" data-n="${n}" class="${R[s.id]===n?'on':''}" aria-pressed="${R[s.id]===n}">${n}</button>`).join('')}</div></td></tr>`).join('');
+rb.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{R[b.dataset.k]=+b.dataset.n;try{localStorage.setItem(D.storageKey,JSON.stringify(R))}catch(e){}drawR()}));
+const rated=S.filter(s=>R[s.id]);const f=document.getElementById('focus');
+if(!rated.length){f.textContent=`Rate each ${D.itemNoun} to see your focus for this week.`}else{const w=rated.reduce((a,b)=>R[b.id]<R[a.id]?b:a);f.innerHTML='This week\'s focus: <b style="color:var(--signal)">'+esc(w.name)+'</b>. Drill: '+esc(w.drill)}};
+drawR();
+}
+</script>
+</body>
+</html>
