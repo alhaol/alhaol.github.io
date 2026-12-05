@@ -18,7 +18,7 @@ No build step, no package manager.
 
 ```
 .
-├── index.html          # Main portfolio / CV page (two foldable docks: hub bottom-right → Apps Hub, Articles, Blooms, Memory, Books, Prompts, Pages, Snippets, Resources; stats bottom-left → citations, patents, conferences, journals)
+├── index.html          # Main portfolio / CV page (two foldable docks: hub bottom-right → Playlists, Apps Hub, Articles, Blooms, Memory, Books, Prompts, Pages, Snippets, Resources, TaskMaster, Skills; stats bottom-left → citations, patents, conferences, journals)
 ├── conf/
 │   ├── profile.json    # Portfolio data (bio, experience, publications, patents…)
 │   └── style.json      # Theme / colour-scheme configuration
@@ -96,7 +96,7 @@ No build step, no package manager.
 
 | App | URL | Description |
 |-----|-----|-------------|
-| Portfolio | `/` | Full CV: bio, motto, experience, education, patents, publications, recent activity. The portrait is the contact link (mailto). Every section folds, one open at a time. Two docks, both starting folded: **hub** bottom-right (`+` unfolds Apps Hub, Articles, Blooms, Memory, Books, Prompts, Pages, Snippets, Resources, Playlists; Presentations commented out) and **stats** bottom-left (`#` unfolds citations, patents, conferences, journals). Folding either flattens its glyph — `+` to `−`, `#` to `=` — and Esc or a click outside does the same. |
+| Portfolio | `/` | Full CV: bio, motto, experience, education, patents, publications, recent activity. The portrait is the contact link (mailto). Every section folds, one open at a time. Two docks, both starting folded: **hub** bottom-right (`+` unfolds Playlists, Apps Hub, Articles, Blooms, Memory, Books, Prompts, Pages, Snippets, Resources, TaskMaster, Skills; Presentations commented out) and **stats** bottom-left (`#` unfolds citations, patents, conferences, journals). Folding either flattens its glyph — `+` to `−`, `#` to `=` — and Esc or a click outside does the same. |
 | Apps Hub | `/links/` | Landing page for all apps below — searchable, category-filtered card grid (data-driven via `links/links.json`) |
 | Technical Articles | `/articles/` | 79-article series on agentic AI, cognitive systems, AI security, leadership, and advanced engineering practices (dark-blue theme). Data-carrying diagrams are authored inline SVG (see `the-experience-bottleneck.html`); heroes are authored as vector art and exported to `Post_Images/Image_NN.png` |
 | Bloom Classes | `/blooms/` | Single-topic learning pages structured by Bloom's Taxonomy in Peak Preview order: an opening judgment call you cannot yet defend, the foundation built underneath it, then a capstone that resolves it. Each page carries a level pyramid, sticky sidebar, freehand sketchpad and a retrieval quiz that resurfaces what you missed. |
