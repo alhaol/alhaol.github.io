@@ -1,76 +1,89 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free, high-quality AI learning resources matched by age band and technical level" />
   <title>AI Roadmap</title>
+  <link rel="icon" type="image/png" href="../../assets/ibrahim-image-circle.png" />
+  <script>
+    /* Apply the saved theme before first paint so dark mode never flashes light. */
+    (function () {
+      try {
+        var t = localStorage.getItem('fg-ai-map-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <style>
     /* =====================================================================
-       Swiss Editorial / Field Guide Design Tokens
-       Zero external dependencies · Optical sharpness · Single-accent discipline
+       Swiss Editorial Field Guide — design tokens
+       Zero external dependencies · optical sharpness · single-accent discipline
        ===================================================================== */
     :root {
-      /* Light Mode — Warm Archival Paper (Default) */
+      /* Light — Archival Paper (default) */
       --bg: #f6f3ed;
       --surface: #fffdf9;
       --ink: #141413;
       --ink-muted: #4b4945;
-      --border: #d6d1c7;
-      --border-subtle: #e6e1d7;
+      --rule: #d9d4c7;
+      --rule-soft: #e7e2d7;
 
-      /* Single Dominant Ink Accent for Actions */
+      /* The single accent IS the ink: every button, link and action */
       --accent: #141413;
       --accent-ink: #fffdf9;
       --accent-hover: #2d2c29;
 
-      /* Quiet 3px Left Index Stripes (Proficiency Levels) */
-      --lvl-1: #3d6b52; /* Forest Sage — No-Code / Curious */
-      --lvl-2: #9e6b24; /* Deep Ochre — Hands-On / Builder */
-      --lvl-3: #2e4c73; /* Slate Cobalt — Code-First / Engineering */
+      /* Print accents — ONLY for 3px index stripes and step numerals */
+      --st-terracotta: #a44a3f;
+      --st-sage: #3d6b52;
+      --st-ochre: #9e6b24;
+      --st-cobalt: #2e4c73;
 
-      /* Classic System Editorial Typography */
-      --font-serif: Georgia, 'Times New Roman', serif;
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Charter, "Iowan Old Style", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, Arial, sans-serif;
+      --body-size: 16px;
+      --body-leading: 1.58;
     }
 
     html[data-theme="dark"] {
-      /* Dark Mode — Warm Espresso Charcoal */
+      /* Dark — Warm Espresso Charcoal */
       --bg: #171513;
       --surface: #211e1b;
       --ink: #f4f2ec;
       --ink-muted: #b4b0a7;
-      --border: #36312d;
-      --border-subtle: #2a2622;
+      --rule: #38342e;
+      --rule-soft: #2b2723;
 
-      /* Single Dominant Ink Accent (Dark) */
       --accent: #f4f2ec;
       --accent-ink: #171513;
       --accent-hover: #dfd9cd;
 
-      /* Gently Lifted Index Stripes for Dark Ground */
-      --lvl-1: #5a9675;
-      --lvl-2: #c99446;
-      --lvl-3: #5b82b0;
+      /* Same four accents, lifted just enough to read on a dark ground */
+      --st-terracotta: #c8705f;
+      --st-sage: #5a9675;
+      --st-ochre: #c99446;
+      --st-cobalt: #5b82b0;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
+    html[dir="rtl"] {
+      --font-serif: "Noto Naskh Arabic", "Geeza Pro", "Times New Roman", serif;
+      --font-sans: "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Tahoma, system-ui, sans-serif;
+      --body-size: 17.5px;
+      --body-leading: 1.8;
     }
 
-    html {
-      background-color: var(--bg);
-      color: var(--ink);
-      scroll-behavior: smooth;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { background-color: var(--bg); color: var(--ink); }
 
     body {
       margin: 0;
-      padding: 0;
       background-color: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.58;
+      font-size: var(--body-size);
+      line-height: var(--body-leading);
       text-rendering: optimizeLegibility;
       font-kerning: normal;
       font-variant-numeric: tabular-nums;
@@ -79,97 +92,74 @@
       transition: background-color 0.18s ease, color 0.18s ease;
     }
 
-    .container {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 2.25rem 1.25rem 4rem;
-    }
+    a { color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-    /* ---------------------------------------------------------------------
-       1. Masthead Header
-       --------------------------------------------------------------------- */
+    .container { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+    /* ---- Masthead ------------------------------------------------------ */
+    .backlink {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      margin-bottom: 1.1rem;
+    }
+    .backlink:hover { color: var(--ink); }
+
     .masthead {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 1.25rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 1.75rem;
       flex-wrap: wrap;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--rule);
     }
-
-    .masthead-copy {
-      max-width: 600px;
+    .masthead-copy { max-width: 620px; }
+    .kicker {
+      margin: 0 0 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
     }
-
+    html[dir="rtl"] .kicker { letter-spacing: 0; }
     h1 {
       font-family: var(--font-serif);
       font-size: clamp(1.85rem, 4.2vw, 2.65rem);
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.12;
       letter-spacing: -0.02em;
       margin: 0 0 0.45rem;
-      color: var(--ink);
     }
+    html[dir="rtl"] h1 { letter-spacing: 0; line-height: 1.35; }
+    .subtitle { margin: 0; color: var(--ink-muted); line-height: 1.5; }
+    html[dir="rtl"] .subtitle { line-height: 1.8; }
 
-    .subtitle {
-      margin: 0;
-      font-size: 1rem;
-      color: var(--ink-muted);
-      line-height: 1.5;
-    }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
+    .controls { display: flex; gap: 0.45rem; flex-wrap: wrap; }
 
     .btn-subtle {
       appearance: none;
       background: transparent;
       color: var(--ink);
-      border: 1px solid var(--border);
+      border: 1px solid var(--rule);
       border-radius: 6px;
       padding: 0.48rem 0.85rem;
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 600;
+      font: 600 0.8rem/1.2 var(--font-sans);
       cursor: pointer;
       white-space: nowrap;
       transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
+    .btn-subtle:hover { border-color: var(--ink); background-color: var(--surface); }
+    .btn-subtle.is-active { background-color: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
-    .btn-subtle:hover {
-      border-color: var(--ink);
-      background-color: var(--surface);
-    }
-
-    .btn-subtle.is-active {
-      background-color: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-
-    /* ---------------------------------------------------------------------
-       2. Compact 2-Control Picker Bar
-       --------------------------------------------------------------------- */
-    .picker-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .picker-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
+    /* ---- Picker -------------------------------------------------------- */
+    .picker { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.4rem; }
+    .picker-row { display: flex; flex-direction: column; gap: 0.4rem; }
     .picker-label {
       font-size: 0.7rem;
       font-weight: 700;
@@ -177,150 +167,105 @@
       text-transform: uppercase;
       color: var(--ink-muted);
     }
+    html[dir="rtl"] .picker-label { letter-spacing: 0; font-size: 0.8rem; }
 
     .segmented {
       display: grid;
+      grid-template-columns: repeat(var(--cols, 3), 1fr);
       gap: 0.35rem;
       padding: 0.3rem;
       background-color: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--rule);
       border-radius: 8px;
     }
-
-    .segmented-4 {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .segmented-3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
     .seg-btn {
       appearance: none;
       border: none;
       background: transparent;
       color: var(--ink-muted);
-      font-family: var(--font-sans);
-      font-size: 0.82rem;
-      font-weight: 600;
+      font: 600 0.84rem/1.25 var(--font-sans);
       padding: 0.6rem 0.55rem;
       border-radius: 6px;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
       text-align: center;
-      line-height: 1.25;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
+    .seg-btn small { display: block; font-weight: 400; font-size: 0.72rem; opacity: 0.85; margin-top: 0.1rem; }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.is-active { background-color: var(--accent); color: var(--accent-ink); }
 
-    .seg-btn:hover {
-      color: var(--ink);
-    }
-
-    .seg-btn.is-active {
-      background-color: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .status-line {
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
       font-size: 0.86rem;
       color: var(--ink-muted);
-      padding-top: 0.2rem;
       padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      border-bottom: 1px solid var(--rule-soft);
     }
+    .status strong { color: var(--ink); font-weight: 600; }
+    .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; }
 
-    .status-line strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .level-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-right: 0.45rem;
-      vertical-align: middle;
-    }
-
-    /* ---------------------------------------------------------------------
-       3. Focused Picker View (Cards)
-       --------------------------------------------------------------------- */
-    .picker-view.is-hidden {
-      display: none;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.9rem;
-    }
+    /* ---- Cards (3-second scan) ---------------------------------------- */
+    .is-hidden { display: none !important; }
+    .cards { display: grid; gap: 0.9rem; }
 
     .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--stripe-color);
-      border-radius: 6px;
-      padding: 1.2rem 1.35rem;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 1.25rem;
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      border-inline-start: 3px solid var(--stripe, var(--rule));
+      border-radius: 6px;
+      padding: 1.15rem 1.35rem;
     }
-
-    .card[data-level="l1"] { --stripe-color: var(--lvl-1); }
-    .card[data-level="l2"] { --stripe-color: var(--lvl-2); }
-    .card[data-level="l3"] { --stripe-color: var(--lvl-3); }
-
-    .card-body {
-      flex: 1;
-      min-width: 0;
+    .card-num {
+      flex: none;
+      align-self: flex-start;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--stripe, var(--ink-muted));
+      min-width: 2.1rem;
     }
-
+    .card-body { flex: 1; min-width: 0; }
     .card-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       font-size: 0.78rem;
       color: var(--ink-muted);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
-
-    .provider-badge {
+    .badge {
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 0.14rem 0.48rem;
+      padding: 0.12rem 0.46rem;
+      border: 1px solid var(--rule);
       border-radius: 4px;
-      border: 1px solid var(--border);
       color: var(--ink);
       background-color: var(--bg);
     }
-
+    html[dir="rtl"] .badge { letter-spacing: 0; text-transform: none; font-size: 0.78rem; }
     .card-title {
       font-family: var(--font-serif);
       font-size: 1.2rem;
       font-weight: 700;
       line-height: 1.25;
-      margin: 0 0 0.32rem;
-      color: var(--ink);
+      margin: 0 0 0.3rem;
     }
-
-    .card-desc {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--ink-muted);
-      line-height: 1.5;
-    }
+    html[dir="rtl"] .card-title { font-size: 1.3rem; line-height: 1.5; }
+    .card-why { margin: 0; font-size: 0.94rem; color: var(--ink-muted); line-height: 1.5; }
+    html[dir="rtl"] .card-why { line-height: 1.8; }
 
     .btn-open {
-      flex-shrink: 0;
+      flex: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -334,110 +279,78 @@
       white-space: nowrap;
       transition: background-color 0.15s ease;
     }
+    .btn-open:hover { background-color: var(--accent-hover); }
 
-    .btn-open:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .next-step-bar {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 1.25rem;
-    }
-
-    .btn-next {
-      appearance: none;
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 0.58rem 1.05rem;
+    /* ---- Disclosure drawers ------------------------------------------- */
+    details.drawer { margin-top: 0.55rem; font-size: 0.86rem; color: var(--ink-muted); }
+    details.drawer > summary {
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      font-weight: 600;
+      color: var(--ink);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
     }
+    details.drawer > summary::-webkit-details-marker { display: none; }
+    details.drawer > summary::before { content: "+"; font-family: var(--font-serif); width: 0.8rem; }
+    details.drawer[open] > summary::before { content: "\2212"; }
+    details.drawer ul { margin: 0.45rem 0 0; padding-inline-start: 1.1rem; }
+    details.drawer p { margin: 0.45rem 0 0; }
 
-    .btn-next:hover {
-      border-color: var(--ink);
-      background-color: var(--surface);
+    .footer-row { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
+
+    .notes { margin-top: 2.5rem; border-top: 1px solid var(--rule); }
+    .notes details.drawer {
+      margin: 0;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--rule-soft);
+      font-size: 0.92rem;
     }
+    .notes details.drawer > summary { font-family: var(--font-serif); font-size: 1.05rem; }
 
-    /* ---------------------------------------------------------------------
-       4. Toggleable Full 4×3 Matrix View
-       --------------------------------------------------------------------- */
-    .matrix-view {
-      display: none;
-    }
-
-    .matrix-view.is-visible {
-      display: block;
-    }
-
-    .matrix-heading {
+    /* ---- Full overview matrix ----------------------------------------- */
+    .overview-heading {
       font-family: var(--font-serif);
       font-size: 1.35rem;
       font-weight: 700;
       margin: 0 0 0.85rem;
-      color: var(--ink);
     }
-
     .matrix-wrap {
-      width: 100%;
       overflow-x: auto;
       background-color: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--rule);
       border-radius: 8px;
     }
-
-    table.matrix {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      min-width: 720px;
-    }
-
-    .matrix th,
-    .matrix td {
+    table.matrix { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.matrix.is-wide { min-width: 720px; }
+    .matrix th, .matrix td {
       padding: 0.9rem;
-      border-bottom: 1px solid var(--border-subtle);
-      border-right: 1px solid var(--border-subtle);
+      text-align: start;
       vertical-align: top;
-      text-align: left;
+      border-bottom: 1px solid var(--rule-soft);
+      border-inline-end: 1px solid var(--rule-soft);
     }
-
-    .matrix th:last-child,
-    .matrix td:last-child {
-      border-right: none;
-    }
-
-    .matrix tr:last-child td {
-      border-bottom: none;
-    }
-
+    .matrix th:last-child, .matrix td:last-child { border-inline-end: none; }
+    .matrix tbody tr:last-child > * { border-bottom: none; }
     .matrix thead th {
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--ink);
       background-color: var(--bg);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--rule);
+      border-top: 3px solid var(--stripe, transparent);
     }
-
-    .matrix thead th.col-l1 { border-top: 3px solid var(--lvl-1); }
-    .matrix thead th.col-l2 { border-top: 3px solid var(--lvl-2); }
-    .matrix thead th.col-l3 { border-top: 3px solid var(--lvl-3); }
-
-    .matrix-age {
+    html[dir="rtl"] .matrix thead th { letter-spacing: 0; text-transform: none; font-size: 0.85rem; }
+    .matrix th.row-head {
+      width: 175px;
       font-family: var(--font-serif);
       font-weight: 700;
-      color: var(--ink);
-      width: 175px;
+      font-size: 0.95rem;
+      border-inline-start: 3px solid var(--stripe, transparent);
     }
-
-    .matrix-age small {
+    .matrix th.row-head small {
       display: block;
       font-family: var(--font-sans);
       font-weight: 400;
@@ -445,666 +358,880 @@
       color: var(--ink-muted);
       margin-top: 0.15rem;
     }
+    .mx-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .mx-list a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    .mx-list a:hover { opacity: 0.72; }
+    .mx-meta { display: block; font-size: 0.74rem; color: var(--ink-muted); margin-top: 0.12rem; }
+    .mx-empty { color: var(--ink-muted); }
 
-    .matrix-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .matrix-list a {
-      color: var(--ink);
-      font-weight: 600;
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 2px;
-    }
-
-    .matrix-list a:hover {
-      opacity: 0.75;
-    }
-
-    .matrix-meta {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--ink-muted);
-      margin-top: 0.12rem;
-    }
-
-    /* ---------------------------------------------------------------------
-       Responsive Breakpoints
-       --------------------------------------------------------------------- */
+    /* ---- Responsive --------------------------------------------------- */
     @media (max-width: 760px) {
-      .container {
-        padding: 1.5rem 1rem 3rem;
-      }
-      .segmented-4 {
-        grid-template-columns: 1fr 1fr;
-      }
-      .segmented-3 {
-        grid-template-columns: 1fr;
-      }
-      .card {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.9rem;
-      }
-      .btn-open {
-        width: 100%;
-      }
+      .container { padding: 1.4rem 1rem 3rem; }
+      .segmented { grid-template-columns: repeat(min(var(--cols, 3), 2), 1fr); }
+      .card { flex-direction: column; align-items: stretch; gap: 0.85rem; }
+      .card-num { align-self: auto; }
+      .btn-open { width: 100%; }
     }
 
-    /* ---------------------------------------------------------------------
-       Print-Ready CSS: Always Light Archival Paper & Full 4×3 Matrix
-       --------------------------------------------------------------------- */
+    /* ---- Print: light archival paper, full overview, drawers open ----- */
     @media print {
-      @page {
-        margin: 12mm;
-      }
+      @page { margin: 12mm; }
       html, body, html[data-theme="dark"] {
-        background: #ffffff !important;
-        color: #141413 !important;
         --bg: #f6f3ed;
         --surface: #ffffff;
         --ink: #141413;
         --ink-muted: #4b4945;
-        --border: #d6d1c7;
-        --border-subtle: #e6e1d7;
+        --rule: #d9d4c7;
+        --rule-soft: #e7e2d7;
         --accent: #141413;
         --accent-ink: #ffffff;
-        --lvl-1: #3d6b52;
-        --lvl-2: #9e6b24;
-        --lvl-3: #2e4c73;
+        --st-terracotta: #a44a3f;
+        --st-sage: #3d6b52;
+        --st-ochre: #9e6b24;
+        --st-cobalt: #2e4c73;
+        background: #ffffff !important;
+        color: #141413 !important;
       }
-      .container {
-        max-width: 100%;
-        padding: 0;
-      }
-      .header-controls,
-      .picker-view {
-        display: none !important;
-      }
-      .matrix-view {
-        display: block !important;
-      }
-      .matrix-wrap {
-        overflow: visible;
-        border-color: #d6d1c7;
-      }
-      table.matrix {
-        min-width: 0;
-        font-size: 0.78rem;
-      }
-      .matrix tr {
-        break-inside: avoid;
-      }
-      .matrix-list a {
-        text-decoration: none;
-        color: #141413;
-      }
+      .container { max-width: 100%; padding: 0; }
+      .controls, .backlink, #pickerView { display: none !important; }
+      #overview { display: block !important; }
+      .matrix-wrap { overflow: visible; }
+      table.matrix, table.matrix.is-wide { min-width: 0; font-size: 0.78rem; }
+      .matrix tr { break-inside: avoid; }
+      .mx-list a { text-decoration: none; color: #141413; }
+      .notes details.drawer { break-inside: avoid; }
+      details.drawer > summary::before { content: ""; width: 0; }
     }
   </style>
 </head>
 <body>
   <main class="container">
-    <!-- 1. Clean Masthead Header -->
+    <a class="backlink" href="../../links/">← Apps</a>
     <header class="masthead">
       <div class="masthead-copy">
-        <h1>AI Roadmap Field Guide — V7 English</h1>
+        <p class="kicker">Field Guide</p>
+        <h1>AI Roadmap Field Guide</h1>
         <p class="subtitle">Free, high-quality AI learning resources matched by age band and technical level</p>
       </div>
-      <div class="header-controls">
-        <button type="button" class="btn-subtle" id="themeToggle" aria-label="Toggle Light or Dark Mode">Dark Mode</button>
-        <button type="button" class="btn-subtle" id="viewToggle" aria-expanded="false">View Full 4×3 Matrix</button>
-        <button type="button" class="btn-subtle" onclick="window.print()">Print Guide</button>
+      <div class="controls">
+        <button type="button" class="btn-subtle" id="themeToggle"></button>
+        <button type="button" class="btn-subtle" id="viewToggle" aria-expanded="false" aria-controls="overview"></button>
+        <button type="button" class="btn-subtle" id="printBtn"></button>
       </div>
     </header>
 
-    <!-- 2. Focused Picker View -->
-    <section class="picker-view" id="pickerView" aria-label="Interactive resource picker">
-      <div class="picker-panel">
-        <div class="picker-row">
-          <span class="picker-label">Age Band</span>
-          <div class="segmented segmented-4" role="tablist" aria-label="Age Band">
-            <button type="button" class="seg-btn" data-age="9-12" role="tab" aria-selected="false">Ages 9–12 (Explorers)</button>
-            <button type="button" class="seg-btn is-active" data-age="12-15" role="tab" aria-selected="true">Ages 12–15 (Teen Makers &amp; Gamers)</button>
-            <button type="button" class="seg-btn" data-age="16-22" role="tab" aria-selected="false">Ages 16–22 (HS &amp; Uni / Yr 1 DS)</button>
-            <button type="button" class="seg-btn" data-age="adults" role="tab" aria-selected="false">Adults &amp; Professionals</button>
-          </div>
-        </div>
-
-        <div class="picker-row">
-          <span class="picker-label">Proficiency Level</span>
-          <div class="segmented segmented-3" role="tablist" aria-label="Proficiency Level">
-            <button type="button" class="seg-btn" data-level="l1" role="tab" aria-selected="false">Level 1: No-Code</button>
-            <button type="button" class="seg-btn is-active" data-level="l2" role="tab" aria-selected="true">Level 2: Hands-On</button>
-            <button type="button" class="seg-btn" data-level="l3" role="tab" aria-selected="false">Level 3: Code-First</button>
-          </div>
-        </div>
-
-        <div class="status-line" id="statusLine" aria-live="polite"></div>
-      </div>
-
-      <div class="cards-grid" id="cardsGrid"></div>
-
-      <div class="next-step-bar">
-        <button type="button" class="btn-next" id="nextStepBtn">Next Step →</button>
-      </div>
+    <section id="pickerView">
+      <div class="picker" id="picker"></div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="cards" id="cards" style="margin-top: 1rem;"></div>
+      <div class="footer-row"><button type="button" class="btn-subtle" id="nextBtn"></button></div>
     </section>
 
-    <!-- 3. Toggleable Full 4×3 Matrix View -->
-    <section class="matrix-view" id="matrixView" aria-label="Full 4 by 3 resource matrix">
-      <h2 class="matrix-heading">Full 4×3 Matrix — Age Band × Proficiency Level</h2>
-      <div class="matrix-wrap">
-        <table class="matrix" id="matrixTable"></table>
-      </div>
+    <section id="overview" class="is-hidden" aria-labelledby="overviewHeading">
+      <h2 class="overview-heading" id="overviewHeading"></h2>
+      <div class="matrix-wrap"><table class="matrix" id="matrix"></table></div>
     </section>
+
+    <section class="notes is-hidden" id="notes"></section>
   </main>
+
+  <!-- All content lives in this JSON block. Edit it (or re-render from guide.json); the engine below never changes. -->
+  <script type="application/json" id="guide-data">{
+ "slug": "ai-map",
+ "lang": "en",
+ "title": "AI Roadmap",
+ "kicker": "Field Guide · V7",
+ "headline": "AI Roadmap Field Guide",
+ "subtitle": "Free, high-quality AI learning resources matched by age band and technical level",
+ "ui": {
+  "one": "free resource",
+  "many": "free resources"
+ },
+ "axes": [
+  {
+   "id": "age",
+   "label": "Age Band",
+   "options": [
+    {
+     "id": "9-12",
+     "label": "Ages 9–12",
+     "sub": "Explorers"
+    },
+    {
+     "id": "12-15",
+     "label": "Ages 12–15",
+     "sub": "Teen Makers & Gamers"
+    },
+    {
+     "id": "16-22",
+     "label": "Ages 16–22",
+     "sub": "HS & Uni / Yr 1 DS"
+    },
+    {
+     "id": "adults",
+     "label": "Adults & Professionals",
+     "sub": "Career & Builders"
+    }
+   ]
+  },
+  {
+   "id": "level",
+   "label": "Proficiency Level",
+   "options": [
+    {
+     "id": "l1",
+     "label": "Level 1: No-Code",
+     "stripe": "sage"
+    },
+    {
+     "id": "l2",
+     "label": "Level 2: Hands-On",
+     "stripe": "ochre"
+    },
+    {
+     "id": "l3",
+     "label": "Level 3: Code-First",
+     "stripe": "cobalt"
+    }
+   ]
+  }
+ ],
+ "stripeAxis": "level",
+ "default": {
+  "age": "12-15",
+  "level": "l2"
+ },
+ "items": [
+  {
+   "at": {
+    "age": "9-12",
+    "level": "l1"
+   },
+   "title": "Google Teachable Machine",
+   "badge": "Google",
+   "meta": [
+    "~5 min",
+    "Free in browser"
+   ],
+   "why": "Train a real image, sound, or pose classifier right in your browser with zero code.",
+   "url": "https://teachablemachine.withgoogle.com/"
+  },
+  {
+   "at": {
+    "age": "9-12",
+    "level": "l1"
+   },
+   "title": "Code.org AI Lessons",
+   "badge": "Code.org",
+   "meta": [
+    "~1–2 hrs",
+    "Free"
+   ],
+   "why": "Explore visual, game-first lessons showing how AI models recognize patterns in data.",
+   "url": "https://code.org/ai"
+  },
+  {
+   "at": {
+    "age": "9-12",
+    "level": "l2"
+   },
+   "title": "Code.org Game Lab",
+   "badge": "Code.org",
+   "meta": [
+    "~2–4 hrs",
+    "Free"
+   ],
+   "why": "Build simple playable games with blocks or JavaScript, the bridge from drag-and-drop to real code.",
+   "url": "https://code.org/educate/gamelab"
+  },
+  {
+   "at": {
+    "age": "9-12",
+    "level": "l2"
+   },
+   "title": "CS50's Intro to Programming with Scratch",
+   "badge": "Harvard",
+   "meta": [
+    "~2–3 hrs",
+    "Free"
+   ],
+   "why": "Practice step-by-step computational thinking and problem solving before diving into Python.",
+   "url": "https://cs50.harvard.edu/scratch/"
+  },
+  {
+   "at": {
+    "age": "9-12",
+    "level": "l3"
+   },
+   "title": "Kaggle Learn: Python (with a parent/mentor)",
+   "badge": "Kaggle",
+   "meta": [
+    "~5 hrs",
+    "Free · Certificate"
+   ],
+   "why": "Take a gentle, browser-based first jump into real Python scripts with zero local setup.",
+   "url": "https://www.kaggle.com/learn/python"
+  },
+  {
+   "at": {
+    "age": "12-15",
+    "level": "l1"
+   },
+   "title": "Elements of AI",
+   "badge": "Univ. of Helsinki",
+   "meta": [
+    "~5–6 hrs",
+    "Free · Certificate"
+   ],
+   "why": "Build clear mental models of what AI can and cannot do with zero math prerequisites.",
+   "url": "https://www.elementsofai.com/"
+  },
+  {
+   "at": {
+    "age": "12-15",
+    "level": "l1"
+   },
+   "title": "Google Skills: Intro to Gen AI",
+   "badge": "Google",
+   "meta": [
+    "~2 hrs",
+    "Free · Badge"
+   ],
+   "why": "Understand how generative AI models work and how to prompt them thoughtfully.",
+   "url": "https://www.skills.google/course_templates/536"
+  },
+  {
+   "at": {
+    "age": "12-15",
+    "level": "l2"
+   },
+   "title": "Kaggle Learn: Intro to Game AI & RL",
+   "badge": "Kaggle",
+   "meta": [
+    "~4 hrs",
+    "Free · Certificate"
+   ],
+   "why": "Program your own Connect 4 bot in browser notebooks and test it on a live leaderboard.",
+   "url": "https://www.kaggle.com/learn/intro-to-game-ai-and-reinforcement-learning"
+  },
+  {
+   "at": {
+    "age": "12-15",
+    "level": "l2"
+   },
+   "title": "3Blue1Brown: Neural Networks",
+   "badge": "3Blue1Brown",
+   "meta": [
+    "~1 hr",
+    "Free on YouTube"
+   ],
+   "why": "See how neural networks actually learn through visual intuition that reads like a game engine.",
+   "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi"
+  },
+  {
+   "at": {
+    "age": "12-15",
+    "level": "l2"
+   },
+   "title": "UEFN & Verse Docs",
+   "badge": "Epic Games",
+   "meta": [
+    "Self-paced",
+    "Free"
+   ],
+   "why": "Write Verse scripts to build custom game mechanics, NPC behaviors, and interactive maps.",
+   "url": "https://dev.epicgames.com/documentation/en-us/uefn/verse-language-reference"
+  },
+  {
+   "at": {
+    "age": "12-15",
+    "level": "l3"
+   },
+   "title": "Hugging Face Deep RL Course",
+   "badge": "Hugging Face",
+   "meta": [
+    "~6–8 hrs (Units 1–3)",
+    "Free · Open Source"
+   ],
+   "why": "Train reinforcement learning agents to land a LunarLander and beat arcade-style tasks.",
+   "url": "https://huggingface.co/learn/deep-rl-course"
+  },
+  {
+   "at": {
+    "age": "12-15",
+    "level": "l3"
+   },
+   "title": "CS50's Intro to Programming with Python",
+   "badge": "Harvard",
+   "meta": [
+    "Self-paced",
+    "Free to learn"
+   ],
+   "why": "Master core Python programming through clear storytelling and practical problem sets.",
+   "url": "https://cs50.harvard.edu/python/"
+  },
+  {
+   "at": {
+    "age": "16-22",
+    "level": "l1"
+   },
+   "title": "AI for All: Essentials for Canadians",
+   "badge": "Gov. of Canada / Amii",
+   "meta": [
+    "Self-paced",
+    "Free · EN / FR"
+   ],
+   "why": "Understand and apply everyday AI tools confidently across study and work.",
+   "url": "https://canadians.ailiteracyforall.ca/"
+  },
+  {
+   "at": {
+    "age": "16-22",
+    "level": "l1"
+   },
+   "title": "Anthropic AI Fluency for Students",
+   "badge": "Anthropic",
+   "meta": [
+    "Self-paced",
+    "Free · Certificate"
+   ],
+   "why": "Develop responsible AI literacy, critical verification habits, and structured prompting.",
+   "url": "https://anthropic.skilljar.com/ai-fluency-for-students"
+  },
+  {
+   "at": {
+    "age": "16-22",
+    "level": "l1"
+   },
+   "title": "IBM SkillsBuild: AI Fundamentals",
+   "badge": "IBM",
+   "meta": [
+    "~10 hrs",
+    "Free · Credly Badge"
+   ],
+   "why": "Map out core AI, NLP, and ethics concepts for a complete conceptual baseline.",
+   "url": "https://www.credly.com/org/ibm/badge/artificial-intelligence-fundamentals"
+  },
+  {
+   "at": {
+    "age": "16-22",
+    "level": "l2"
+   },
+   "title": "Kaggle Learn: Pandas, Viz & Intro to ML",
+   "badge": "Kaggle",
+   "meta": [
+    "~10 hrs",
+    "Free · Badges"
+   ],
+   "why": "Master tabular data wrangling, visualization, and first ML models in interactive notebooks.",
+   "url": "https://www.kaggle.com/learn"
+  },
+  {
+   "at": {
+    "age": "16-22",
+    "level": "l2"
+   },
+   "title": "Google ML Crash Course",
+   "badge": "Google",
+   "meta": [
+    "~15 hrs",
+    "Free · 12 Modules"
+   ],
+   "why": "Learn regression, classification, loss functions, overfitting, and embeddings interactively.",
+   "url": "https://developers.google.com/machine-learning/crash-course"
+  },
+  {
+   "at": {
+    "age": "16-22",
+    "level": "l2"
+   },
+   "title": "Microsoft ML for Beginners",
+   "badge": "Microsoft",
+   "meta": [
+    "12 wks (modular)",
+    "Free · MIT License"
+   ],
+   "why": "Work through classical machine learning labs and quizzes using Python and scikit-learn.",
+   "url": "https://github.com/microsoft/ML-For-Beginners"
+  },
+  {
+   "at": {
+    "age": "16-22",
+    "level": "l3"
+   },
+   "title": "Harvard CS50 AI with Python",
+   "badge": "Harvard",
+   "meta": [
+    "Self-paced",
+    "Free audit · 7 Projects"
+   ],
+   "why": "Implement search, optimization, probability, and neural network algorithms in Python.",
+   "url": "https://cs50.harvard.edu/ai/"
+  },
+  {
+   "at": {
+    "age": "16-22",
+    "level": "l3"
+   },
+   "title": "fast.ai: Practical Deep Learning",
+   "badge": "fast.ai",
+   "meta": [
+    "~13.5 hrs (Part 1)",
+    "Free · PyTorch"
+   ],
+   "why": "Train a real vision model in Lesson 1 and peel back the PyTorch mechanics as you go.",
+   "url": "https://course.fast.ai/"
+  },
+  {
+   "at": {
+    "age": "16-22",
+    "level": "l3"
+   },
+   "title": "Andrej Karpathy: Zero to Hero",
+   "badge": "YouTube",
+   "meta": [
+    "~14.5 hrs",
+    "Free"
+   ],
+   "why": "Build an autograd engine and a working GPT language model from scratch in Python.",
+   "url": "https://karpathy.ai/zero-to-hero.html"
+  },
+  {
+   "at": {
+    "age": "adults",
+    "level": "l1"
+   },
+   "title": "AI for Everyone",
+   "badge": "DeepLearning.AI",
+   "meta": [
+    "~7 hrs",
+    "Free audit"
+   ],
+   "why": "Gain a clear strategic view of how AI fits into products, teams, and business workflows.",
+   "url": "https://www.coursera.org/learn/ai-for-everyone"
+  },
+  {
+   "at": {
+    "age": "adults",
+    "level": "l1"
+   },
+   "title": "Microsoft AI Skills Navigator",
+   "badge": "Microsoft",
+   "meta": [
+    "Self-paced",
+    "Free catalog"
+   ],
+   "why": "Browse a personalized catalog of free AI training matched to your current role.",
+   "url": "https://aiskillsnavigator.microsoft.com/"
+  },
+  {
+   "at": {
+    "age": "adults",
+    "level": "l2"
+   },
+   "title": "Anthropic Academy",
+   "badge": "Anthropic",
+   "meta": [
+    "Self-paced",
+    "Free · Certificates"
+   ],
+   "why": "Build practical workflows with the Claude API, Claude Code, and MCP integrations.",
+   "url": "https://academy.claude.com/"
+  },
+  {
+   "at": {
+    "age": "adults",
+    "level": "l2"
+   },
+   "title": "Hugging Face Agents Course",
+   "badge": "Hugging Face",
+   "meta": [
+    "Self-paced",
+    "Free · Certificate"
+   ],
+   "why": "Design and test tool-using AI agents that complete multi-step tasks autonomously.",
+   "url": "https://huggingface.co/learn/agents-course"
+  },
+  {
+   "at": {
+    "age": "adults",
+    "level": "l2"
+   },
+   "title": "Microsoft Generative AI for Beginners",
+   "badge": "Microsoft",
+   "meta": [
+    "21 lessons",
+    "Free · Open Source"
+   ],
+   "why": "Build end-to-end generative AI apps covering prompting, RAG, and deployment.",
+   "url": "https://github.com/microsoft/generative-ai-for-beginners"
+  },
+  {
+   "at": {
+    "age": "adults",
+    "level": "l3"
+   },
+   "title": "Hugging Face LLM Course",
+   "badge": "Hugging Face",
+   "meta": [
+    "12 chapters",
+    "Free · Open Source"
+   ],
+   "why": "Understand Transformers, fine-tuning, and evaluation across modern LLM pipelines.",
+   "url": "https://huggingface.co/learn/llm-course"
+  },
+  {
+   "at": {
+    "age": "adults",
+    "level": "l3"
+   },
+   "title": "MIT 6.S191 (2026 Edition)",
+   "badge": "MIT",
+   "meta": [
+    "Self-paced",
+    "Free · Colab Labs"
+   ],
+   "why": "Follow MIT lecture videos and runnable Python labs from core networks to generative AI.",
+   "url": "https://introtodeeplearning.com/"
+  },
+  {
+   "at": {
+    "age": "adults",
+    "level": "l3"
+   },
+   "title": "Dive into Deep Learning (d2l.ai)",
+   "badge": "d2l.ai",
+   "meta": [
+    "Reference textbook",
+    "Free · Open Source"
+   ],
+   "why": "Study deep learning theory alongside runnable PyTorch and JAX notebooks.",
+   "url": "https://d2l.ai/"
+  },
+  {
+   "at": {
+    "age": "adults",
+    "level": "l3"
+   },
+   "title": "Stanford CS229",
+   "badge": "Stanford",
+   "meta": [
+    "Graduate level",
+    "Free lectures"
+   ],
+   "why": "Master the mathematical foundations of supervised, unsupervised, and statistical ML.",
+   "url": "https://cs229.stanford.edu/"
+  },
+  {
+   "at": {
+    "age": "adults",
+    "level": "l3"
+   },
+   "title": "ML Zoomcamp",
+   "badge": "DataTalks.Club",
+   "meta": [
+    "Self-paced",
+    "Free · Open Source"
+   ],
+   "why": "Ship production machine learning services with FastAPI, Docker, and cloud deployment.",
+   "url": "https://github.com/DataTalksClub/machine-learning-zoomcamp"
+  }
+ ],
+ "notes": [
+  {
+   "title": "How to use this guide",
+   "body": [
+    "Pick an age band and a level: you only see the handful of resources matched to that pair.",
+    "Next steps you up one level, then into the next age band. Full overview shows every cell at once, and Print gives you the whole matrix on paper.",
+    "Every resource is free to learn. Some charge for an optional certificate."
+   ]
+  }
+ ]
+}</script>
 
   <script>
     (function () {
       'use strict';
 
-      var THEME_KEY = 'ai-roadmap-v7-en-theme';
-      var AGE_KEY = 'ai-roadmap-v7-en-age';
-      var LEVEL_KEY = 'ai-roadmap-v7-en-level';
+      var G = JSON.parse(document.getElementById('guide-data').textContent);
+      var RTL = document.documentElement.dir === 'rtl';
+      var PREFIX = 'fg-ai-map';
 
-      var AGE_ORDER = ['9-12', '12-15', '16-22', 'adults'];
-      var LEVEL_ORDER = ['l1', 'l2', 'l3'];
-
-      var AGE_META = {
-        '9-12': { label: 'Ages 9–12', sub: 'Explorers' },
-        '12-15': { label: 'Ages 12–15', sub: 'Teen Makers & Gamers' },
-        '16-22': { label: 'Ages 16–22', sub: 'HS & Uni / Yr 1 DS' },
-        'adults': { label: 'Adults & Professionals', sub: 'Career & Builders' }
-      };
-
-      var LEVEL_META = {
-        'l1': { label: 'Level 1: No-Code', color: 'var(--lvl-1)' },
-        'l2': { label: 'Level 2: Hands-On', color: 'var(--lvl-2)' },
-        'l3': { label: 'Level 3: Code-First', color: 'var(--lvl-3)' }
-      };
-
-      var RESOURCE_DATA = {
-        '9-12': {
-          l1: [
-            {
-              title: 'Google Teachable Machine',
-              provider: 'Google',
-              duration: '~5 min',
-              freeNote: 'Free in browser',
-              desc: 'Train a real image, sound, or pose classifier right in your browser with zero code.',
-              url: 'https://teachablemachine.withgoogle.com/'
-            },
-            {
-              title: 'Code.org AI Lab',
-              provider: 'Code.org',
-              duration: '~1–2 hrs',
-              freeNote: 'Free',
-              desc: 'Explore visual, game-first lessons showing how AI models recognize patterns in data.',
-              url: 'https://code.org/educate/ai'
-            }
-          ],
-          l2: [
-            {
-              title: 'Code.org Game Lab',
-              provider: 'Code.org',
-              duration: '~2–4 hrs',
-              freeNote: 'Free',
-              desc: 'Wire trained AI models directly into simple playable mini-games using blocks and code.',
-              url: 'https://code.org/educate/ai'
-            },
-            {
-              title: 'CS50 Scratch / Intro Logic',
-              provider: 'Harvard',
-              duration: '~2–3 hrs',
-              freeNote: 'Free',
-              desc: 'Practice step-by-step computational thinking and problem solving before diving into Python.',
-              url: 'https://cs50.harvard.edu/python/'
-            }
-          ],
-          l3: [
-            {
-              title: 'Kaggle Learn: Python (with a parent/mentor)',
-              provider: 'Kaggle',
-              duration: '~5 hrs',
-              freeNote: 'Free · Certificate',
-              desc: 'Take a gentle, browser-based first jump into real Python scripts with zero local setup.',
-              url: 'https://www.kaggle.com/learn'
-            }
-          ]
+      var UI_DEFAULTS = {
+        en: {
+          dark: 'Dark mode', light: 'Light mode',
+          overview: 'Full overview', back: 'Back to picker', print: 'Print',
+          open: 'Open →', next: 'Next', restart: 'Start over',
+          showing: 'Showing', for: 'for', one: 'item', many: 'items',
+          empty: 'Nothing listed here yet.', details: 'Details'
         },
-        '12-15': {
-          l1: [
-            {
-              title: 'Elements of AI',
-              provider: 'Univ. of Helsinki',
-              duration: '~5–6 hrs',
-              freeNote: 'Free · Certificate',
-              desc: 'Build clear mental models of what AI can and cannot do with zero math prerequisites.',
-              url: 'https://www.elementsofai.com/'
-            },
-            {
-              title: 'Google Skills: Intro to Gen AI',
-              provider: 'Google',
-              duration: '~2 hrs',
-              freeNote: 'Free · Badge',
-              desc: 'Understand how generative AI models work and how to prompt them thoughtfully.',
-              url: 'https://developers.google.com/machine-learning/crash-course'
-            }
-          ],
-          l2: [
-            {
-              title: 'Kaggle Learn: Intro to Game AI & RL',
-              provider: 'Kaggle',
-              duration: '~4 hrs',
-              freeNote: 'Free · Certificate',
-              desc: 'Program your own Connect 4 bot in browser notebooks and test it on a live leaderboard.',
-              url: 'https://www.kaggle.com/learn'
-            },
-            {
-              title: '3Blue1Brown: Neural Networks',
-              provider: '3Blue1Brown',
-              duration: '~1 hr',
-              freeNote: 'Free on YouTube',
-              desc: 'See how neural networks actually learn through visual intuition that reads like a game engine.',
-              url: 'https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi'
-            },
-            {
-              title: 'UEFN & Verse Docs',
-              provider: 'Epic Games',
-              duration: 'Self-paced',
-              freeNote: 'Free',
-              desc: 'Write Verse scripts to build custom game mechanics, NPC behaviors, and interactive maps.',
-              url: 'https://dev.epicgames.com/documentation/en-us/uefn/'
-            }
-          ],
-          l3: [
-            {
-              title: 'Hugging Face Deep RL Course',
-              provider: 'Hugging Face',
-              duration: '~6–8 hrs (Units 1–3)',
-              freeNote: 'Free · Open Source',
-              desc: 'Train reinforcement learning agents to land a LunarLander and beat arcade-style tasks.',
-              url: 'https://huggingface.co/learn/deep-rl-course'
-            },
-            {
-              title: "CS50's Intro to Programming with Python",
-              provider: 'Harvard',
-              duration: 'Self-paced',
-              freeNote: 'Free to learn',
-              desc: 'Master core Python programming through clear storytelling and practical problem sets.',
-              url: 'https://cs50.harvard.edu/python/'
-            }
-          ]
-        },
-        '16-22': {
-          l1: [
-            {
-              title: 'AI for All: Essentials for Canadians',
-              provider: 'Gov. of Canada',
-              duration: 'Self-paced',
-              freeNote: 'Free · EN / FR',
-              desc: 'Understand and apply everyday AI tools confidently across study and work.',
-              url: 'https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-launches-free-course-to-help-canadians-understand-and-use-ai-with-confidence.html'
-            },
-            {
-              title: 'Anthropic AI Fluency for Students',
-              provider: 'Anthropic / Coursera',
-              duration: '~2–10 hrs',
-              freeNote: 'Free audit',
-              desc: 'Develop responsible AI literacy, critical verification habits, and structured prompting.',
-              url: 'https://www.coursera.org/courses?query=free&skills=Artificial%20Intelligence'
-            },
-            {
-              title: 'IBM SkillsBuild AI Foundations',
-              provider: 'IBM',
-              duration: '~10 hrs',
-              freeNote: 'Free · Credly Badge',
-              desc: 'Map out core AI, NLP, and ethics concepts for a complete conceptual baseline.',
-              url: 'https://www.datacamp.com/blog/best-free-ai-courses'
-            }
-          ],
-          l2: [
-            {
-              title: 'Kaggle Learn: Pandas, Viz & Intro to ML',
-              provider: 'Kaggle',
-              duration: '~10 hrs',
-              freeNote: 'Free · Badges',
-              desc: 'Master tabular data wrangling, visualization, and first ML models in interactive notebooks.',
-              url: 'https://www.kaggle.com/learn'
-            },
-            {
-              title: 'Google ML Crash Course',
-              provider: 'Google',
-              duration: '~15 hrs',
-              freeNote: 'Free · 12 Modules',
-              desc: 'Learn regression, classification, loss functions, overfitting, and embeddings interactively.',
-              url: 'https://developers.google.com/machine-learning/crash-course'
-            },
-            {
-              title: 'Microsoft ML for Beginners',
-              provider: 'Microsoft',
-              duration: '12 wks (modular)',
-              freeNote: 'Free · MIT License',
-              desc: 'Work through classical machine learning labs and quizzes using Python and scikit-learn.',
-              url: 'https://github.com/microsoft/ML-For-Beginners'
-            }
-          ],
-          l3: [
-            {
-              title: 'Harvard CS50 AI with Python',
-              provider: 'Harvard',
-              duration: 'Self-paced',
-              freeNote: 'Free audit · 7 Projects',
-              desc: 'Implement search, optimization, probability, and neural network algorithms in Python.',
-              url: 'https://aiweekly.co/learning-ai/artificial-intelligence/best-free-ai-courses-2026'
-            },
-            {
-              title: 'fast.ai: Practical Deep Learning',
-              provider: 'fast.ai',
-              duration: '~13.5 hrs (Part 1)',
-              freeNote: 'Free · PyTorch',
-              desc: 'Train a real vision model in Lesson 1 and peel back the PyTorch mechanics as you go.',
-              url: 'https://course.fast.ai/'
-            },
-            {
-              title: 'Andrej Karpathy: Zero to Hero',
-              provider: 'YouTube',
-              duration: '~14.5 hrs',
-              freeNote: 'Free',
-              desc: 'Build an autograd engine and a working GPT language model from scratch in Python.',
-              url: 'https://www.youtube.com/@AndrejKarpathy'
-            }
-          ]
-        },
-        'adults': {
-          l1: [
-            {
-              title: 'AI for Everyone',
-              provider: 'DeepLearning.AI',
-              duration: '~7 hrs',
-              freeNote: 'Free audit',
-              desc: 'Gain a clear strategic view of how AI fits into products, teams, and business workflows.',
-              url: 'https://www.datacamp.com/blog/best-free-ai-courses'
-            },
-            {
-              title: 'Microsoft AI Skills Navigator',
-              provider: 'Microsoft',
-              duration: 'Self-paced',
-              freeNote: 'Free catalog',
-              desc: 'Browse a personalized catalog of free AI training matched to your current role.',
-              url: 'https://www.datacamp.com/blog/best-free-ai-courses'
-            }
-          ],
-          l2: [
-            {
-              title: 'Anthropic Academy',
-              provider: 'Anthropic',
-              duration: 'Self-paced',
-              freeNote: 'Free · Certificates',
-              desc: 'Build practical workflows with the Claude API, Claude Code, and MCP integrations.',
-              url: 'https://aiweekly.co/learning-ai/artificial-intelligence/best-free-ai-courses-2026'
-            },
-            {
-              title: 'Hugging Face Agents Course',
-              provider: 'Hugging Face',
-              duration: 'Self-paced',
-              freeNote: 'Free · Certificate',
-              desc: 'Design and test tool-using AI agents that complete multi-step tasks autonomously.',
-              url: 'https://huggingface.co/learn/agents-course'
-            },
-            {
-              title: 'Microsoft Generative AI for Beginners',
-              provider: 'Microsoft',
-              duration: '21 lessons',
-              freeNote: 'Free · Open Source',
-              desc: 'Build end-to-end generative AI apps covering prompting, RAG, and deployment.',
-              url: 'https://aiweekly.co/learning-ai/artificial-intelligence/best-free-ai-courses-2026'
-            }
-          ],
-          l3: [
-            {
-              title: 'Hugging Face LLM Course',
-              provider: 'Hugging Face',
-              duration: '12 chapters',
-              freeNote: 'Free · Open Source',
-              desc: 'Understand Transformers, fine-tuning, and evaluation across modern LLM pipelines.',
-              url: 'https://huggingface.co/learn'
-            },
-            {
-              title: 'MIT 6.S191 (2026 Edition)',
-              provider: 'MIT',
-              duration: 'Self-paced',
-              freeNote: 'Free · Colab Labs',
-              desc: 'Follow MIT lecture videos and runnable Python labs from core networks to generative AI.',
-              url: 'http://introtodeeplearning.com/'
-            },
-            {
-              title: 'Dive into Deep Learning (d2l.ai)',
-              provider: 'd2l.ai',
-              duration: 'Reference textbook',
-              freeNote: 'Free · Open Source',
-              desc: 'Study deep learning theory alongside runnable PyTorch and JAX notebooks.',
-              url: 'https://d2l.ai/'
-            },
-            {
-              title: 'Stanford CS229',
-              provider: 'Stanford',
-              duration: 'Graduate level',
-              freeNote: 'Free lectures',
-              desc: 'Master the mathematical foundations of supervised, unsupervised, and statistical ML.',
-              url: 'https://www.datacamp.com/blog/best-free-ai-courses'
-            },
-            {
-              title: 'ML Zoomcamp',
-              provider: 'DataTalks.Club',
-              duration: 'Self-paced',
-              freeNote: 'Free · Open Source',
-              desc: 'Ship production machine learning services with FastAPI, Docker, and cloud deployment.',
-              url: 'https://datatalks.club/blog/free-machine-learning-courses.html'
-            }
-          ]
+        ar: {
+          dark: 'الوضع الداكن', light: 'الوضع الفاتح',
+          overview: 'النظرة الكاملة', back: 'العودة إلى الاختيار', print: 'طباعة',
+          open: 'افتح ←', next: 'التالي', restart: 'ابدأ من جديد',
+          showing: 'عرض', for: 'لـ', one: 'عنصر', many: 'عناصر',
+          empty: 'لا يوجد شيء هنا بعد.', details: 'تفاصيل'
         }
       };
+      var T = Object.assign({}, UI_DEFAULTS[G.lang === 'ar' ? 'ar' : 'en'], G.ui || {});
+      var ARROW = RTL ? ' ←' : ' →';
 
-      var rootEl = document.documentElement;
-      var themeToggle = document.getElementById('themeToggle');
-      var viewToggle = document.getElementById('viewToggle');
+      var STRIPES = ['sage', 'ochre', 'cobalt', 'terracotta'];
+      var axes = G.axes;
+      var stripeAxisId = G.stripeAxis || axes[axes.length - 1].id;
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function axisById(id) { for (var i = 0; i < axes.length; i++) if (axes[i].id === id) return axes[i]; return null; }
+      function optById(axis, id) { for (var i = 0; i < axis.options.length; i++) if (axis.options[i].id === id) return axis.options[i]; return null; }
+      function stripeOf(optId) {
+        var axis = axisById(stripeAxisId);
+        for (var i = 0; i < axis.options.length; i++) {
+          if (axis.options[i].id === optId) return 'var(--st-' + (axis.options[i].stripe || STRIPES[i % STRIPES.length]) + ')';
+        }
+        return 'var(--rule)';
+      }
+      function store(k, v) { try { localStorage.setItem(PREFIX + '-' + k, v); } catch (e) {} }
+      function load(k) { try { return localStorage.getItem(PREFIX + '-' + k); } catch (e) { return null; } }
+
+      /* ---- State: one selected option per axis, persisted ---- */
+      var sel = {};
+      axes.forEach(function (axis) {
+        var saved = load('axis-' + axis.id);
+        var fallback = (G['default'] && G['default'][axis.id]) || axis.options[0].id;
+        sel[axis.id] = saved && optById(axis, saved) ? saved : fallback;
+      });
+
+      function itemIn(item, axisId, optId) {
+        var v = item.at[axisId];
+        return Array.isArray(v) ? v.indexOf(optId) !== -1 : v === optId;
+      }
+      function itemsFor(selection) {
+        return G.items.filter(function (it) {
+          return axes.every(function (a) { return itemIn(it, a.id, selection[a.id]); });
+        });
+      }
+
+      /* ---- Theme ---- */
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeToggle');
+      function paintThemeBtn() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        themeBtn.textContent = dark ? T.light : T.dark;
+        themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      }
+      themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        store('theme', next);
+        paintThemeBtn();
+      });
+      paintThemeBtn();
+
+      /* ---- Overview toggle + print ---- */
       var pickerView = document.getElementById('pickerView');
-      var matrixView = document.getElementById('matrixView');
-      var matrixTable = document.getElementById('matrixTable');
-      var statusLine = document.getElementById('statusLine');
-      var cardsGrid = document.getElementById('cardsGrid');
-      var nextStepBtn = document.getElementById('nextStepBtn');
-      var ageBtns = document.querySelectorAll('[data-age]');
-      var levelBtns = document.querySelectorAll('[data-level]');
-
-      var activeAge = '12-15';
-      var activeLevel = 'l2';
-      var isMatrixOpen = false;
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+      var overview = document.getElementById('overview');
+      var viewBtn = document.getElementById('viewToggle');
+      var overviewOpen = load('view') === 'overview';
+      function paintView() {
+        pickerView.classList.toggle('is-hidden', overviewOpen);
+        overview.classList.toggle('is-hidden', !overviewOpen);
+        viewBtn.classList.toggle('is-active', overviewOpen);
+        viewBtn.setAttribute('aria-expanded', overviewOpen ? 'true' : 'false');
+        viewBtn.textContent = overviewOpen ? T.back : T.overview;
       }
+      viewBtn.addEventListener('click', function () {
+        overviewOpen = !overviewOpen;
+        store('view', overviewOpen ? 'overview' : 'picker');
+        paintView();
+      });
+      document.getElementById('printBtn').textContent = T.print;
+      document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
 
-      function applyTheme(mode) {
-        var next = mode === 'dark' ? 'dark' : 'light';
-        rootEl.setAttribute('data-theme', next);
-        themeToggle.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+      /* Drawers print expanded, then return to how the reader left them. */
+      var reopen = [];
+      window.addEventListener('beforeprint', function () {
+        reopen = [];
+        document.querySelectorAll('details.drawer:not([open])').forEach(function (d) { d.open = true; reopen.push(d); });
+      });
+      window.addEventListener('afterprint', function () { reopen.forEach(function (d) { d.open = false; }); });
+
+      /* ---- Picker ---- */
+      var pickerEl = document.getElementById('picker');
+      pickerEl.innerHTML = axes.map(function (axis) {
+        var btns = axis.options.map(function (o) {
+          return '<button type="button" class="seg-btn" role="tab" data-axis="' + esc(axis.id) + '" data-opt="' + esc(o.id) + '">' +
+            esc(o.label) + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</button>';
+        }).join('');
+        return '<div class="picker-row"><span class="picker-label" id="lbl-' + esc(axis.id) + '">' + esc(axis.label) + '</span>' +
+          '<div class="segmented" role="tablist" aria-labelledby="lbl-' + esc(axis.id) + '" style="--cols:' + Math.min(axis.options.length, 6) + '">' +
+          btns + '</div></div>';
+      }).join('');
+
+      function syncPicker() {
+        pickerEl.querySelectorAll('.seg-btn').forEach(function (b) {
+          var on = sel[b.getAttribute('data-axis')] === b.getAttribute('data-opt');
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+          b.tabIndex = on ? 0 : -1;
+        });
       }
-
-      try {
-        var savedTheme = localStorage.getItem(THEME_KEY);
-        if (savedTheme === 'dark' || savedTheme === 'light') {
-          applyTheme(savedTheme);
-        }
-        var savedAge = localStorage.getItem(AGE_KEY);
-        if (savedAge && AGE_META[savedAge]) {
-          activeAge = savedAge;
-        }
-        var savedLevel = localStorage.getItem(LEVEL_KEY);
-        if (savedLevel && LEVEL_META[savedLevel]) {
-          activeLevel = savedLevel;
-        }
-      } catch (e) {
-        // Ignore storage restrictions in private/offline mode
+      function choose(axisId, optId) {
+        sel[axisId] = optId;
+        store('axis-' + axisId, optId);
+        syncPicker();
+        renderCards();
       }
-
-      themeToggle.addEventListener('click', function () {
-        var next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      pickerEl.addEventListener('click', function (e) {
+        var b = e.target.closest('.seg-btn');
+        if (b) choose(b.getAttribute('data-axis'), b.getAttribute('data-opt'));
+      });
+      /* Arrow keys move within a segmented control (mirrored in RTL). */
+      pickerEl.addEventListener('keydown', function (e) {
+        var b = e.target.closest('.seg-btn');
+        if (!b || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+        var sibs = Array.prototype.slice.call(b.parentNode.children);
+        var step = (e.key === 'ArrowRight') !== RTL ? 1 : -1;
+        var nb = sibs[(sibs.indexOf(b) + step + sibs.length) % sibs.length];
+        choose(nb.getAttribute('data-axis'), nb.getAttribute('data-opt'));
+        nb.focus();
+        e.preventDefault();
       });
 
-      viewToggle.addEventListener('click', function () {
-        isMatrixOpen = !isMatrixOpen;
-        pickerView.classList.toggle('is-hidden', isMatrixOpen);
-        matrixView.classList.toggle('is-visible', isMatrixOpen);
-        viewToggle.classList.toggle('is-active', isMatrixOpen);
-        viewToggle.setAttribute('aria-expanded', isMatrixOpen ? 'true' : 'false');
-        viewToggle.textContent = isMatrixOpen ? 'Back to Picker View' : 'View Full 4×3 Matrix';
-      });
+      /* ---- Cards ---- */
+      var cardsEl = document.getElementById('cards');
+      var statusEl = document.getElementById('status');
+      var nextBtn = document.getElementById('nextBtn');
 
-      function syncPickers() {
-        ageBtns.forEach(function (btn) {
-          var match = btn.getAttribute('data-age') === activeAge;
-          btn.classList.toggle('is-active', match);
-          btn.setAttribute('aria-selected', match ? 'true' : 'false');
-        });
-        levelBtns.forEach(function (btn) {
-          var match = btn.getAttribute('data-level') === activeLevel;
-          btn.classList.toggle('is-active', match);
-          btn.setAttribute('aria-selected', match ? 'true' : 'false');
-        });
+      function detailsHtml(d) {
+        if (!d) return '';
+        var body = Array.isArray(d)
+          ? '<ul>' + d.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
+          : '<p>' + esc(d) + '</p>';
+        return '<details class="drawer"><summary>' + esc(T.details) + '</summary>' + body + '</details>';
+      }
+
+      function cardHtml(it, idx) {
+        var meta = (it.badge ? '<span class="badge">' + esc(it.badge) + '</span>' : '') +
+          (it.meta || []).map(function (m, i) {
+            return (i || it.badge ? '<span aria-hidden="true">·</span>' : '') + '<span>' + esc(m) + '</span>';
+          }).join('');
+        var num = G.numbered ? '<span class="card-num">' + String(idx + 1).padStart(2, '0') + '</span>' : '';
+        return '<article class="card" style="--stripe:' + stripeOf(sel[stripeAxisId]) + '">' + num +
+          '<div class="card-body">' +
+            (meta ? '<div class="card-meta">' + meta + '</div>' : '') +
+            '<h2 class="card-title">' + esc(it.title) + '</h2>' +
+            '<p class="card-why">' + esc(it.why) + '</p>' +
+            detailsHtml(it.details) +
+          '</div>' +
+          '<a class="btn-open" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.open || T.open) + '</a>' +
+        '</article>';
+      }
+
+      /* Next walks the grid like an odometer: last axis first, then carry. */
+      function nextSelection() {
+        var next = Object.assign({}, sel);
+        for (var i = axes.length - 1; i >= 0; i--) {
+          var opts = axes[i].options;
+          var k = opts.findIndex(function (o) { return o.id === sel[axes[i].id]; });
+          if (k < opts.length - 1) { next[axes[i].id] = opts[k + 1].id; return next; }
+          next[axes[i].id] = opts[0].id;
+        }
+        return null; /* wrapped all the way: restart */
       }
 
       function renderCards() {
-        var items = RESOURCE_DATA[activeAge][activeLevel];
-        var ageInfo = AGE_META[activeAge];
-        var levelInfo = LEVEL_META[activeLevel];
-        var countLabel = items.length + ' free resource' + (items.length === 1 ? '' : 's');
+        var items = itemsFor(sel);
+        var labels = axes.map(function (a) { return '<strong>' + esc(optById(a, sel[a.id]).label) + '</strong>'; }).join(' · ');
+        var noun = items.length === 1 ? (T.one) : (T.many);
+        statusEl.innerHTML = '<span class="dot" style="background:' + stripeOf(sel[stripeAxisId]) + '"></span><span>' +
+          esc(T.showing) + ' <strong>' + items.length + ' ' + esc(noun) + '</strong> ' + esc(T['for']) + ' ' + labels + '</span>';
+        cardsEl.innerHTML = items.length
+          ? items.map(cardHtml).join('')
+          : '<p class="mx-empty">' + esc(T.empty) + '</p>';
 
-        statusLine.innerHTML =
-          '<span>' +
-            '<span class="level-dot" style="background:' + levelInfo.color + ';"></span>' +
-            'Showing <strong>' + countLabel + '</strong> for <strong>' + escapeHtml(ageInfo.label) + '</strong> · <strong>' + escapeHtml(levelInfo.label) + '</strong>' +
-          '</span>';
-
-        cardsGrid.innerHTML = items.map(function (item) {
-          return (
-            '<article class="card" data-level="' + activeLevel + '">' +
-              '<div class="card-body">' +
-                '<div class="card-meta">' +
-                  '<span class="provider-badge">' + escapeHtml(item.provider) + '</span>' +
-                  '<span>' + escapeHtml(item.duration) + '</span>' +
-                  '<span>·</span>' +
-                  '<span>' + escapeHtml(item.freeNote) + '</span>' +
-                '</div>' +
-                '<h2 class="card-title">' + escapeHtml(item.title) + '</h2>' +
-                '<p class="card-desc">' + escapeHtml(item.desc) + '</p>' +
-              '</div>' +
-              '<a class="btn-open" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">Open →</a>' +
-            '</article>'
-          );
-        }).join('');
-
-        var lIdx = LEVEL_ORDER.indexOf(activeLevel);
-        var aIdx = AGE_ORDER.indexOf(activeAge);
-        if (lIdx < LEVEL_ORDER.length - 1) {
-          nextStepBtn.textContent = 'Next Step: ' + LEVEL_META[LEVEL_ORDER[lIdx + 1]].label + ' →';
-        } else if (aIdx < AGE_ORDER.length - 1) {
-          nextStepBtn.textContent = 'Next Age Band: ' + AGE_META[AGE_ORDER[aIdx + 1]].label + ' →';
+        var n = nextSelection();
+        if (n) {
+          var changed = axes.filter(function (a) { return n[a.id] !== sel[a.id]; });
+          var lead = changed[0];
+          nextBtn.textContent = T.next + ': ' + optById(lead, n[lead.id]).label + ARROW;
         } else {
-          nextStepBtn.textContent = 'Restart: Ages 9–12 · Level 1 →';
+          nextBtn.textContent = T.restart + ARROW;
         }
       }
-
-      function renderMatrix() {
-        var thead =
-          '<thead><tr>' +
-            '<th>Age Band</th>' +
-            '<th class="col-l1">Level 1: No-Code</th>' +
-            '<th class="col-l2">Level 2: Hands-On</th>' +
-            '<th class="col-l3">Level 3: Code-First</th>' +
-          '</tr></thead>';
-
-        var rows = AGE_ORDER.map(function (ageKey) {
-          var ageInfo = AGE_META[ageKey];
-          var cells = LEVEL_ORDER.map(function (lvlKey) {
-            var listHtml = RESOURCE_DATA[ageKey][lvlKey].map(function (item) {
-              return (
-                '<li>' +
-                  '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
-                    escapeHtml(item.title) +
-                  '</a>' +
-                  '<span class="matrix-meta">' + escapeHtml(item.provider) + ' · ' + escapeHtml(item.duration) + '</span>' +
-                '</li>'
-              );
-            }).join('');
-            return '<td><ul class="matrix-list">' + listHtml + '</ul></td>';
-          }).join('');
-
-          return (
-            '<tr>' +
-              '<td class="matrix-age">' + escapeHtml(ageInfo.label) + '<small>' + escapeHtml(ageInfo.sub) + '</small></td>' +
-              cells +
-            '</tr>'
-          );
-        }).join('');
-
-        matrixTable.innerHTML = thead + '<tbody>' + rows + '</tbody>';
-      }
-
-      ageBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeAge = btn.getAttribute('data-age');
-          try { localStorage.setItem(AGE_KEY, activeAge); } catch (e) {}
-          syncPickers();
-          renderCards();
-        });
-      });
-
-      levelBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeLevel = btn.getAttribute('data-level');
-          try { localStorage.setItem(LEVEL_KEY, activeLevel); } catch (e) {}
-          syncPickers();
-          renderCards();
-        });
-      });
-
-      nextStepBtn.addEventListener('click', function () {
-        var lIdx = LEVEL_ORDER.indexOf(activeLevel);
-        var aIdx = AGE_ORDER.indexOf(activeAge);
-        if (lIdx < LEVEL_ORDER.length - 1) {
-          activeLevel = LEVEL_ORDER[lIdx + 1];
-        } else if (aIdx < AGE_ORDER.length - 1) {
-          activeAge = AGE_ORDER[aIdx + 1];
-          activeLevel = 'l1';
-        } else {
-          activeAge = '9-12';
-          activeLevel = 'l1';
-        }
-        try {
-          localStorage.setItem(AGE_KEY, activeAge);
-          localStorage.setItem(LEVEL_KEY, activeLevel);
-        } catch (e) {}
-        syncPickers();
+      nextBtn.addEventListener('click', function () {
+        var n = nextSelection();
+        if (!n) { n = {}; axes.forEach(function (a) { n[a.id] = a.options[0].id; }); }
+        axes.forEach(function (a) { sel[a.id] = n[a.id]; store('axis-' + a.id, n[a.id]); });
+        syncPicker();
         renderCards();
+        pickerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
-      // Initialize
-      syncPickers();
+      /* ---- Overview matrix ---- */
+      function cellHtml(selection) {
+        var items = itemsFor(selection);
+        if (!items.length) return '<span class="mx-empty">—</span>';
+        return '<ul class="mx-list">' + items.map(function (it) {
+          var meta = [it.badge].concat(it.meta || []).filter(Boolean).slice(0, 2).join(' · ');
+          return '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a>' +
+            (meta ? '<span class="mx-meta">' + esc(meta) + '</span>' : '') + '</li>';
+        }).join('') + '</ul>';
+      }
+      function stripeStyle(axis, opt) {
+        return axis.id === stripeAxisId ? ' style="--stripe:' + stripeOf(opt.id) + '"' : '';
+      }
+      function renderMatrix() {
+        var table = document.getElementById('matrix');
+        var rowsAxis = axes[0];
+        var colsAxis = axes[1];
+        document.getElementById('overviewHeading').textContent = G.overviewTitle ||
+          (colsAxis ? T.overview + ' — ' + rowsAxis.label + ' × ' + colsAxis.label : T.overview);
+        var head, body;
+        if (colsAxis) {
+          table.classList.add('is-wide');
+          head = '<thead><tr><th scope="col">' + esc(rowsAxis.label) + '</th>' + colsAxis.options.map(function (c) {
+            return '<th scope="col"' + stripeStyle(colsAxis, c) + '>' + esc(c.label) + '</th>';
+          }).join('') + '</tr></thead>';
+          body = rowsAxis.options.map(function (r) {
+            return '<tr><th scope="row" class="row-head"' + stripeStyle(rowsAxis, r) + '>' + esc(r.label) +
+              (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') + '</th>' +
+              colsAxis.options.map(function (c) {
+                var s = {}; s[rowsAxis.id] = r.id; s[colsAxis.id] = c.id;
+                return '<td>' + cellHtml(s) + '</td>';
+              }).join('') + '</tr>';
+          }).join('');
+        } else {
+          head = '<thead><tr><th scope="col">' + esc(rowsAxis.label) + '</th><th scope="col">' + esc(T.many) + '</th></tr></thead>';
+          body = rowsAxis.options.map(function (r) {
+            var s = {}; s[rowsAxis.id] = r.id;
+            return '<tr><th scope="row" class="row-head"' + stripeStyle(rowsAxis, r) + '>' + esc(r.label) +
+              (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') + '</th><td>' + cellHtml(s) + '</td></tr>';
+          }).join('');
+        }
+        table.innerHTML = head + '<tbody>' + body + '</tbody>';
+      }
+
+      /* ---- Secondary notes, folded away ---- */
+      function renderNotes() {
+        if (!G.notes || !G.notes.length) return;
+        var el = document.getElementById('notes');
+        el.classList.remove('is-hidden');
+        el.innerHTML = G.notes.map(function (n) {
+          var paras = Array.isArray(n.body) ? n.body : [n.body];
+          return '<details class="drawer"><summary>' + esc(n.title) + '</summary>' +
+            paras.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</details>';
+        }).join('');
+      }
+
+      syncPicker();
       renderCards();
       renderMatrix();
+      renderNotes();
+      paintView();
     })();
   </script>
 </body>
