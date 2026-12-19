@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محطات الحفظ العشر — من الصفر إلى الإتقان</title>
+<meta name="description" content="عشر عادات من المحاظر الشنقيطية لحفظ القرآن الكريم وتثبيته، لكل منها خطوة تطبّقها الليلة وشرح مختصر لسبب نجاحها.">
+<link rel="icon" type="image/png" href="../../assets/ibrahim-image-circle.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  // Apply the saved theme before first paint, so dark mode never flashes light
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('quran_mem_theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<style>
+  :root {
+    --paper: #f8f3e7;
+    --paper-2: #f1e9d6;
+    --card: #fffcf5;
+    --ink: #2a2116;
+    --muted: #625340;
+    --line: #e2d5b8;
+    --green: #0f4c3a;
+    --green-soft: #e8f0ea;
+    --on-green: #fffcf5;
+    --gold: #b48c3c;
+    --gold-ink: #7a5c1c;
+    --wood: #6b4a2b;
+    --erased: #e6d8b9;
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --paper: #111614;
+    --paper-2: #18201c;
+    --card: #1a2320;
+    --ink: #ece4d1;
+    --muted: #b4a88f;
+    --line: #2f3c36;
+    --green: #82c7a5;
+    --green-soft: #1e2e27;
+    --on-green: #0e1a15;
+    --gold: #c9a75a;
+    --gold-ink: #dcbf7a;
+    --wood: #8d6c49;
+    --erased: #2b3631;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+  h1, h2, h3 { font-family: 'Amiri', 'Noto Naskh Arabic', 'Times New Roman', serif; font-weight: 700; line-height: 1.4; margin: 0; }
+  p { margin: 0; }
+  a { color: var(--green); }
+  .quran { font-family: 'Amiri Quran', 'Amiri', serif; }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  .muted { color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Buttons */
+  .btn {
+    font: inherit; font-weight: 700; font-size: 1rem;
+    min-height: 44px; padding: .5rem 1.1rem;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink);
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--gold); }
+  .btn-primary { background: var(--green); color: var(--on-green); border-color: var(--green); }
+  .btn-primary:hover { border-color: var(--green); opacity: .92; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible, .w:focus-visible {
+    outline: 3px solid var(--gold); outline-offset: 2px;
+  }
+
+  /* Top bar */
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; gap: .75rem; height: 3.5rem; }
+  .back { text-decoration: none; font-weight: 700; font-size: .95rem; white-space: nowrap; }
+  .topbar .name { flex: 1; font-family: 'Amiri', serif; font-weight: 700; font-size: 1.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .count { font-size: .95rem; font-weight: 700; color: var(--green); white-space: nowrap; }
+  .theme-btn { min-height: 40px; min-width: 40px; padding: 0 .6rem; font-size: 1.1rem; }
+
+  /* Hero */
+  .hero { padding: 2.75rem 0 1.5rem; }
+  .kicker { color: var(--gold-ink); font-weight: 700; font-size: .95rem; }
+  .hero h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); margin: .5rem 0 .9rem; color: var(--green); }
+  .hero .lede { font-size: 1.15rem; color: var(--muted); }
+  .rule { width: 3rem; height: 2px; background: var(--gold); margin-top: 1.5rem; border: 0; }
+
+  /* Start here */
+  .start { background: var(--card); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: 12px; padding: 1.4rem 1.5rem; margin: 1rem 0 1.5rem; }
+  .start h2 { font-size: 1.5rem; margin-bottom: .5rem; }
+  .start ol { margin: 0 0 1.1rem; padding-inline-start: 1.4rem; }
+  .start li { margin: .3rem 0; }
+  .start .row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+  .start .note { font-size: .9rem; }
+
+  /* Progress rail */
+  .rail { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+  .rail a {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--card);
+    color: var(--ink); text-decoration: none; font-weight: 700;
+  }
+  .rail a.done { background: var(--green); border-color: var(--green); color: var(--on-green); }
+  .rail a.next { border: 2px solid var(--gold); }
+
+  /* Stations */
+  .stations { list-style: none; margin: 0; padding: 0; }
+  .station {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 1.5rem; margin-bottom: 1.25rem; scroll-margin-top: 4.5rem;
+  }
+  .station.is-done { border-inline-start: 3px solid var(--green); }
+  .st-head { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
+  .st-num {
+    flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%;
+    border: 1.5px solid var(--gold); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Amiri', serif; font-weight: 700; font-size: 1.45rem; line-height: 1;
+  }
+  .station.is-done .st-num { background: var(--green); border-color: var(--green); color: var(--on-green); }
+  .st-kicker { font-size: .85rem; color: var(--muted); }
+  .station h3 { font-size: 1.65rem; color: var(--ink); }
+  .st-tag { color: var(--muted); }
+
+  .tonight { background: var(--green-soft); border-radius: 10px; padding: 1rem 1.15rem; }
+  .label { font-size: .85rem; font-weight: 700; color: var(--green); margin-bottom: .2rem; }
+  .tonight p:last-child { font-size: 1.12rem; }
+
+  details { border-top: 1px solid var(--line); margin-top: 1rem; }
+  summary {
+    list-style: none; cursor: pointer; font-weight: 700; color: var(--green);
+    padding: .75rem 0 .5rem; display: flex; align-items: center; gap: .5rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '+'; width: 1.1rem; text-align: center; font-size: 1.2rem; line-height: 1; }
+  details[open] > summary::before { content: '−'; }
+  .why h4 { margin: .5rem 0 .15rem; font-size: .95rem; color: var(--gold-ink); }
+  .why p { margin-bottom: .5rem; }
+
+  .st-foot { display: flex; justify-content: flex-end; margin-top: 1rem; }
+  .done-btn[aria-pressed="true"] { background: var(--green); color: var(--on-green); border-color: var(--green); }
+
+  /* Tool: erase board */
+  .tool { padding-bottom: .5rem; }
+  .tool .hint { font-size: .95rem; color: var(--muted); margin-bottom: .75rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+  .chips .btn { min-height: 38px; padding: .3rem .85rem; font-size: .95rem; }
+  .chips .btn.on { background: var(--green); color: var(--on-green); border-color: var(--green); }
+  .custom { display: flex; gap: .5rem; margin-bottom: 1rem; }
+  input[type="text"], select {
+    font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--line); border-radius: 10px; padding: .55rem .8rem; min-height: 44px; width: 100%;
+  }
+  .custom input { flex: 1; min-width: 0; }
+  .board {
+    background: var(--paper-2); border: 2px solid var(--wood); border-radius: 12px;
+    padding: 1.5rem 1.1rem; text-align: center; color: var(--ink);
+    font-size: clamp(1.45rem, 4.6vw, 2rem); line-height: 2.4; margin-bottom: 1rem;
+  }
+  .w { padding: 0 .15rem; border-radius: 6px; cursor: pointer; position: relative; }
+  .w:hover { background: rgba(127, 100, 50, .1); }
+  .w.erased { color: transparent; background: var(--erased); user-select: none; }
+  .w.erased::after {
+    content: '؟'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-family: 'Tajawal', sans-serif; font-size: 1rem; font-weight: 700;
+  }
+  .mark { color: var(--gold-ink); font-size: .85em; cursor: default; }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+
+  /* Tool: word splitter */
+  .split-word { text-align: center; font-size: clamp(2rem, 7vw, 2.6rem); color: var(--green); margin: .5rem 0 0; }
+  .split-ref { text-align: center; font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
+  .fingers { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-bottom: .75rem; }
+  .finger { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .6rem .3rem; }
+  .finger .n { font-size: .8rem; color: var(--muted); font-weight: 700; }
+  .finger .t { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.6rem; font-weight: 400; line-height: 1.9; }
+  .finger.on { background: var(--green); border-color: var(--green); color: var(--on-green); }
+  .finger.on .n { color: var(--on-green); }
+  .finger-note { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem; min-height: 3.2rem; }
+
+  /* Tool: 7-day review */
+  .days { list-style: none; margin: 0 0 .5rem; padding: 0; }
+  .days li { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+  .days li:last-child { border-bottom: 0; }
+  .days .d { font-weight: 700; min-width: 5.5rem; }
+  .chip { font-size: .85rem; font-weight: 700; padding: .1rem .6rem; border-radius: 999px; border: 1px solid var(--line); line-height: 1.8; }
+  .chip.new { background: var(--green); color: var(--on-green); border-color: var(--green); }
+  .chip.sat { border: 1.5px solid var(--gold); color: var(--gold-ink); }
+
+  /* Tool: fami bi-shawq */
+  table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  th, td { text-align: start; padding: .55rem .4rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: .85rem; color: var(--muted); font-weight: 700; }
+  td.l { font-family: 'Amiri', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold-ink); text-align: center; width: 2.5rem; }
+  tr.today td { background: var(--green-soft); }
+  .today-tag { display: inline-block; margin-inline-start: .35rem; font-size: .75rem; font-weight: 700; padding: 0 .5rem; border-radius: 999px; background: var(--green); color: var(--on-green); }
+
+  /* Commitment card */
+  .section-title { font-size: 1.6rem; margin: 2.25rem 0 .4rem; }
+  .pledge { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; }
+  .field { margin-bottom: .9rem; }
+  .field label { display: block; font-weight: 700; font-size: .95rem; margin-bottom: .3rem; }
+  .pledge-preview {
+    border-inline-start: 3px solid var(--gold); background: var(--paper); border-radius: 8px;
+    padding: 1rem 1.15rem; font-family: 'Amiri', serif; font-size: 1.3rem; line-height: 1.9; margin-bottom: 1rem;
+  }
+  .pledge-preview b { color: var(--green); }
+
+  .sources { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 1.5rem; margin-top: 1.25rem; }
+  .sources details { border-top: 0; margin: 0; }
+  .sources ul { margin: .25rem 0 1rem; padding-inline-start: 1.2rem; font-size: .92rem; }
+  .sources li { margin: .3rem 0; }
+  .sources .ltr { direction: ltr; text-align: left; padding-left: 1.2rem; padding-right: 0; }
+
+  footer { margin: 2.5rem 0 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; font-size: .92rem; }
+  .reset { background: none; border: 0; padding: .4rem 0; font: inherit; font-size: .92rem; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .reset.confirm { color: #b3261e; font-weight: 700; }
+  [data-theme="dark"] .reset.confirm { color: #f2b8b5; }
+
+  .toast {
+    position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 30;
+    background: var(--ink); color: var(--paper); padding: .6rem 1.2rem; border-radius: 999px;
+    font-weight: 700; font-size: .95rem; max-width: calc(100% - 2rem); text-align: center;
+  }
+  .toast[hidden] { display: none; }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 0 1rem; }
+    .station, .pledge { padding: 1.15rem; }
+    .station h3 { font-size: 1.45rem; }
+    .fingers { grid-template-columns: repeat(2, 1fr); }
+    .topbar .name { display: none; }
+    .topbar .wrap { justify-content: space-between; }
+  }
+
+  @media print {
+    .topbar, .rail, .start .row, .tool-details, .st-foot, .pledge, footer, .toast { display: none !important; }
+    body { background: #fff; color: #000; font-size: 12pt; }
+    .station { break-inside: avoid; border: 1px solid #999; }
+    .tonight { background: #f2f2f2; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN OVERLAY (do not modify — shared site-wide access gate, see CLAUDE.md) -->
+<div id="loginView" style="position:fixed;inset:0;z-index:9999;background:#030712;display:flex;align-items:center;justify-content:center;padding:1rem">
+  <div style="width:100%;max-width:360px;background:rgba(15,23,42,0.95);border:1px solid rgba(255,255,255,0.08);border-radius:1.25rem;padding:2rem;box-shadow:0 25px 50px -12px rgba(0,0,0,0.8)">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="width:3.5rem;height:3.5rem;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem">🔒</div>
+      <h2 style="color:white;font-size:1.25rem;font-weight:700;margin:0 0 0.25rem">Secure Access</h2>
+      <p style="color:#64748b;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;margin:0">Private App</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div>
+        <label style="display:block;color:#94a3b8;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem">Username</label>
+        <input type="text" id="loginUsername" placeholder="Enter username" autocomplete="username"
+          style="width:100%;background:#1e293b;border:1px solid #334155;color:white;border-radius:0.75rem;padding:0.75rem 1rem;font-size:0.875rem;outline:none;box-sizing:border-box;transition:border-color 0.2s"
+          onfocus="this.style.borderColor='#10b981'" onblur="this.style.borderColor='#334155'">
+      </div>
+      <div>
+        <label style="display:block;color:#94a3b8;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password"
+          style="width:100%;background:#1e293b;border:1px solid #334155;color:white;border-radius:0.75rem;padding:0.75rem 1rem;font-size:0.875rem;outline:none;box-sizing:border-box;transition:border-color 0.2s"
+          onfocus="this.style.borderColor='#10b981'" onblur="this.style.borderColor='#334155'"
+          onkeydown="if(event.key==='Enter')_login()">
+      </div>
+      <button onclick="_login()"
+        style="width:100%;background:#059669;color:white;font-weight:700;padding:0.75rem 1rem;border-radius:0.75rem;border:none;cursor:pointer;font-size:0.875rem;transition:background 0.2s;margin-top:0.25rem"
+        onmouseover="this.style.background='#10b981'" onmouseout="this.style.background='#059669'">
+        Unlock
+      </button>
+      <p id="loginError" style="display:none;text-align:center;color:#f87171;font-size:0.75rem;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:0.5rem;padding:0.5rem;margin:0">
+        Incorrect credentials. Try again.
+      </p>
+    </div>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="../../links/">→ التطبيقات</a>
+    <span class="name">محطات الحفظ العشر</span>
+    <span class="count" id="count" aria-live="polite"></span>
+    <button type="button" class="btn theme-btn" id="theme-btn" aria-label="تبديل الوضع الليلي">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">من منهج المحاظر الشنقيطية · مع ما يقوله علم الذاكرة</p>
+    <h1>كيف تحفظ أمٌّ في خيمةٍ بلا إنترنت القرآنَ كاملاً؟</h1>
+    <p class="lede">في محاظر موريتانيا يحفظ الطلاب القرآن على ألواح خشبية، بعادات بسيطة توارثوها قروناً. هذه عشر منها، لكلٍّ خطوة واحدة تطبّقها الليلة، وشرح قصير لسبب نجاحها.</p>
+    <hr class="rule">
+  </section>
+
+  <section class="start" aria-labelledby="start-title">
+    <h2 id="start-title">ابدأ من هنا</h2>
+    <ol>
+      <li>اقرأ المحطة التالية، وطبّق «ما تفعله الليلة» فقط: خطوة واحدة لا أكثر.</li>
+      <li>كرّرها أياماً حتى تصير عادة، ثم اضغط «طبّقتُها».</li>
+      <li>لا تستعجل: محطة جديدة كل أسبوع تكفي.</li>
+    </ol>
+    <div class="row">
+      <a class="btn btn-primary" id="continue-btn" href="#s1" style="text-decoration:none;display:inline-flex;align-items:center">ابدأ بالمحطة ١</a>
+      <span class="note muted">تقدّمك محفوظ على هذا الجهاز فقط.</span>
+    </div>
+  </section>
+
+  <nav aria-label="المحطات العشر">
+    <ol class="rail" id="rail"></ol>
+  </nav>
+
+  <ol class="stations" id="stations"></ol>
+
+  <h2 class="section-title" id="pledge-title">التزام الليلة</h2>
+  <p class="muted" style="margin-bottom:1rem">اختر المحطة والسورة، وانسخ الرسالة لتشاركها مع من يعينك عليها.</p>
+  <section class="pledge" aria-labelledby="pledge-title">
+    <div class="field">
+      <label for="p-station">المحطة التي سأطبّقها</label>
+      <select id="p-station"></select>
+    </div>
+    <div class="field">
+      <label for="p-surah">السورة</label>
+      <input type="text" id="p-surah" value="سورة الكهف" maxlength="60">
+    </div>
+    <p class="pledge-preview" id="p-preview"></p>
+    <button type="button" class="btn btn-primary" id="p-copy">انسخ الرسالة</button>
+  </section>
+
+  <section class="sources">
+    <details>
+      <summary>عن المصادر وحدود الشرح</summary>
+      <p>العادات العشر مأخوذة من وصف طريقة المحاظر الشنقيطية في الحفظ. أما الشروح العلمية فتقريب مبسّط لأفكار معروفة في علم النفس المعرفي، وليست دراسات أُجريت على المحاظر نفسها. ومن أصول هذه الأفكار:</p>
+      <ul class="ltr">
+        <li>Sparrow, B., Liu, J., &amp; Wegner, D. M. (2011). Google effects on memory. <i>Science</i>, 333(6043), 776–778.</li>
+        <li>Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. In <i>Metacognition: Knowing about Knowing</i>. MIT Press.</li>
+        <li>Roediger, H. L., &amp; Karpicke, J. D. (2006). Test-enhanced learning. <i>Psychological Science</i>, 17(3), 249–255.</li>
+        <li>Koriat, A., &amp; Bjork, R. A. (2005). Illusions of competence in monitoring one's knowledge during study. <i>JEP: Learning, Memory, and Cognition</i>, 31(2), 187–194.</li>
+        <li>Ebbinghaus, H. (1885). <i>Über das Gedächtnis</i> (the forgetting curve).</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer>
+    <span class="muted">محطات الحفظ العشر · من الصفر إلى الإتقان</span>
+    <button type="button" class="reset" id="reset-btn">مسح التقدم</button>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Practice tools: moved into their stations at load -->
+<div hidden>
+  <div class="tool" id="tool-eraser">
+    <p class="hint">اختر سورة أو اكتب وِردك، ثم امسح كلمة كلمة وأنت تسمّع. اضغط أي كلمة لإخفائها أو إظهارها.</p>
+    <div class="chips" id="verse-chips">
+      <button type="button" class="btn on" data-verse="inshirah">الشرح</button>
+      <button type="button" class="btn" data-verse="ikhlas">الإخلاص</button>
+      <button type="button" class="btn" data-verse="asr">العصر</button>
+    </div>
+    <div class="custom">
+      <label for="custom-text" class="sr-only">نص مخصص</label>
+      <input type="text" id="custom-text" placeholder="أو الصق آيات وِردك هنا">
+      <button type="button" class="btn" id="btn-load">اعرض</button>
+    </div>
+    <div class="board quran" id="board" aria-label="لوح الحفظ"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btn-erase-one">امسح كلمة</button>
+      <button type="button" class="btn" id="btn-erase-all">امسح الكل</button>
+      <button type="button" class="btn" id="btn-restore">أظهر الكل</button>
+    </div>
+  </div>
+
+  <div class="tool" id="tool-splitter">
+    <p class="hint">اختر كلمة، ثم اضغط الأصابع بالترتيب لترى كل مقطع وطريقة نطقه.</p>
+    <div class="chips" id="split-chips"></div>
+    <p class="split-word quran" id="split-word"></p>
+    <p class="split-ref" id="split-ref"></p>
+    <div class="fingers" id="fingers"></div>
+    <p class="finger-note" id="finger-note" aria-live="polite"></p>
+  </div>
+
+  <div class="tool" id="tool-snowball">
+    <p class="hint">كل يوم: صفحة جديدة، وقبلها مراجعة ما حفظته منذ السبت. تتبّع صفحة السبت (بالإطار الذهبي): ترافقك حتى الجمعة.</p>
+    <ol class="days" id="days"></ol>
+  </div>
+
+  <div class="tool" id="tool-fami">
+    <p class="hint">بداية كل حزب أول حرف من «فَمِي بِشَوْقٍ». الصف المظلّل هو حزب اليوم.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>الحرف</th><th>اليوم</th><th>يبدأ من</th><th>إلى</th></tr></thead>
+        <tbody id="fami-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- Data ----------
+  const stationsData = [
+    {
+      id: 1, title: 'اللوح الخشبي', tag: 'وِرد واحد أمامك، وكل شيء آخر بعيد',
+      tonight: 'اكتب وِرد الليلة (من ٥ إلى ١٠ آيات) على ورقة مستقلة أو سبورة صغيرة، ثم أغلق المصحف وضع الهاتف في غرفة أخرى حتى تنتهي.',
+      heritage: 'في المحضرة الشنقيطية لا يُحفظ القرآن من مصحف مفتوح بكل صفحاته، بل يُعزل وِرد اليوم فقط على لوح خشبي واحد يعيش معه الطالب طوال يومه.',
+      science: 'وجدت بيتسي سبارو وزملاؤها (٢٠١١) أن الناس حين يتوقعون بقاء المعلومة متاحة لهم يتذكرون مكانها أكثر مما يتذكرون مضمونها. وحين يكون أمامك وِرد اليوم وحده، بلا مصدر سهل ترجع إليه، يلزمك أن تحفظه هو.'
+    },
+    {
+      id: 2, title: 'الغسل والمحو', tag: 'امسح وأنت تسمّع', tool: 'eraser', toolLabel: 'جرّب لوح المحو',
+      tonight: 'بعد أن تقرأ الوِرد مرات، امسح كلمة واحدة وسمّع الآية كاملة، ثم امسح الثانية وسمّع، حتى تسمّع اللوح كله ممسوحاً.',
+      heritage: 'قبل الانتقال إلى لوح جديد يبدأ الطالب بمسح الآيات تدريجياً بالماء والطين الأبيض وهو يسمّعها غيباً، حتى ترسخ صورتها في ذاكرته.',
+      science: 'يسمّي عالم النفس روبرت بيورك هذا «الصعوبة المرغوبة»: الاسترجاع الذي يكلّفك جهداً، كاستدعاء كلمة لم تعد تراها، يثبّت الحفظ أكثر من إعادة القراءة المريحة.'
+    },
+    {
+      id: 3, title: 'التهجئة على الأصابع', tag: 'لا تخمّن الكلمة الطويلة', tool: 'splitter', toolLabel: 'جرّب تقطيع كلمة',
+      tonight: 'حين تمرّ بكلمة طويلة مثل «فَأَسْقَيْنَاكُمُوهُ»، قسّمها على أصابعك مقطعاً مقطعاً، وانطق كل مقطع بوضوح قبل أن تصل الكلمة.',
+      heritage: 'لا يقرأ طلاب المحضرة الكلمات الطويلة بالتخمين السريع، بل يفككونها حرفاً حرفاً ومقطعاً مقطعاً على الأصابع حتى تُنطق بدقة تامة.',
+      science: 'القارئ المستعجل يتعرّف الكلمة من شكلها العام ويخمّن باقيها، فتمرّ الأخطاء الصغيرة في الحروف والحركات دون أن يلحظها. تقطيع الكلمة يبطئ القراءة عمداً ويجعل كل حرف مقصوداً.'
+    },
+    {
+      id: 4, title: 'العقدة والمسمار', tag: 'صِل نهاية الآية ببداية التي تليها',
+      tonight: 'اربط آخر ثلاث كلمات من كل آية بأول ثلاث كلمات من الآية التي بعدها، وردّدها في نَفَس واحد خمس مرات.',
+      heritage: 'لمنع التوقف عند رؤوس الآيات، يربط الشناقطة آخر الآية («العقدة») بأول الآية التالية («المسمار») في نَفَس واحد.',
+      science: 'كل جزء تحفظه يصير إشارة تستدعي ما بعده، وهذا ما يسمّيه علماء النفس «التعلّم التسلسلي». والموضع الذي لم تُربط فيه النهاية بالبداية هو غالباً حيث تتوقف وتتردد.'
+    },
+    {
+      id: 5, title: 'قاعدة البرودة', tag: 'اختبر حفظك بعد أن يبرد',
+      tonight: 'بعد أن تحفظ، اترك الوِرد ساعتين أو ثلاثاً دون أن تنظر إليه، ثم سمّعه غيباً. ما يصمد بعد هذا الفاصل هو المحفوظ فعلاً.',
+      heritage: 'الحفظ فور الانتهاء منه يُسمّى «حفظاً حاراً» وهو مخادع؛ أما الاختبار الحقيقي فهو «الحفظ البارد» بعد مرور ساعات.',
+      science: 'التسميع بعد الحفظ مباشرة يقيس ما بقي في الذاكرة القريبة، فيمنحك ثقة زائدة. الاختبار بعد فاصل زمني يكشف ما ثبت حقاً، والاسترجاع المتباعد نفسه يقوّي التثبيت.'
+    },
+    {
+      id: 6, title: 'نظام الإمحاح', tag: 'راجع القريب قبل الجديد', tool: 'snowball', toolLabel: 'شاهد أسبوع المراجعة',
+      tonight: 'قبل أن تحفظ جديداً، سمّع محفوظ الأيام السبعة الماضية متصلاً، ثم ابدأ وِرد اليوم.',
+      heritage: 'الإمحاح هو سحب محفوظ الأيام السبعة السابقة يومياً متصلاً، ككرة الثلج، قبل الشروع في أي حفظ جديد.',
+      science: 'يهبط منحنى النسيان، كما رسمه إبنغهاوس، بسرعة في الأيام الأولى بعد الحفظ. المراجعة اليومية للمحفوظ القريب تعترضه قبل أن يهبط، فإذا مرّ الأسبوع صار المحفوظ أثبت.'
+    },
+    {
+      id: 7, title: 'الميزان الصوتي', tag: 'إيقاع ثابت يكشف الخطأ',
+      tonight: 'اختر لتلاوتك نغمة وإيقاعاً ثابتين في المد والغنة، والتزمهما في كل مرة، خصوصاً في الآيات المتشابهة.',
+      heritage: 'يُضبط المحفوظ في المحضرة بنبرة موزونة وميزان ثابت للمد والغنة والنبر، فلا تسقط كلمة ولا تُزاد.',
+      science: 'الإيقاع الثابت يجعل التلاوة نمطاً متوقعاً؛ فإذا سقطت كلمة أو زيدت اختلّ الوزن، وأحسست بالخلل قبل أن تعرف موضعه. ولهذا يحفظ الناس الكلام الموزون أسهل من النثر.'
+    },
+    {
+      id: 8, title: 'التحزيب السباعي «فمي بشوق»', tag: 'قسّم المراجعة بسور كاملة', tool: 'fami', toolLabel: 'جدول الأحزاب السبعة',
+      tonight: 'حين يكبر محفوظك، وزّع مراجعته على سبعة أيام بسور كاملة لا بعدد الصفحات. كلمة «فمي بشوق» تحفظ لك بدايات الأحزاب السبعة.',
+      heritage: 'رُوي أن الصحابة كانوا يحزّبون القرآن في سبعة أيام بسور كاملة، وتجمع بدايات أحزابهم كلمة «فمي بشوق»: الفاتحة، المائدة، يونس، بنو إسرائيل (الإسراء)، الشعراء، الصافات، ق.',
+      science: 'تقسيم المادة إلى وحدات ذات معنى يحفظ سياقها ويسهّل استرجاعها، أما التقسيم بعدد الصفحات فقد يقطع القصة أو الحجة في منتصفها.'
+    },
+    {
+      id: 9, title: 'العرض والمدارسة', tag: 'اسمع من غيرك ما لا تسمعه من نفسك',
+      tonight: 'سمّع وِردك لقرين أو قريب، أو سجّل صوتك ثم استمع إليه والمصحف مفتوح، وضع علامة بالقلم الرصاص عند كل خطأ أو تردد.',
+      heritage: 'لا يُعدّ اللوح محفوظاً حتى يُعرض على شيخ أو قرين يصحّح ما قد يغفل عنه الحافظ وهو يقرأ لنفسه.',
+      science: 'ألفة العين بالنص وسرعة التلاوة توهمانك بالإتقان، وهذا ما يسمّيه الباحثون «وهم الكفاءة». المستمع الخارجي، أو التسجيل، يلتقط ما تغفل عنه حين تقرأ لنفسك.'
+    },
+    {
+      id: 10, title: 'يوم السرد الكبير', tag: 'يوم في الأسبوع بلا جديد',
+      tonight: 'خصّص يوماً في الأسبوع بلا أي حفظ جديد، وسمّع فيه السورة أو الجزء كاملاً دفعة واحدة.',
+      heritage: 'تخصص المحاظر يوماً في الأسبوع بلا حفظ جديد لسرد المحفوظ كاملاً، وتلحيم أجزائه في بناء واحد.',
+      science: 'السرد المتصل يربط المقاطع اليومية بعضها ببعض، ويكشف المواضع الضعيفة التي لا تظهر حين تراجع كل مقطع وحده.'
+    }
+  ];
+
+  const splitterExamples = [
+    {
+      word: 'فَأَسْقَيْنَاكُمُوهُ', ref: 'سورة الحجر، الآية ٢٢',
+      parts: [
+        { text: 'فَأَسْقَيْنَا', note: 'الفاء للعطف + الفعل الماضي (أَسْقَيْنَا) بنبرة واضحة.' },
+        { text: 'كُمُ', note: 'ضمير المخاطبين (كُمُ) بضم الميم للوصل.' },
+        { text: 'و', note: 'واو الإشباع المتولدة عن ضمة الميم، وتُمدّ حركتين.' },
+        { text: 'هُ', note: 'هاء الضمير المضمومة (هُ) لتُكمل الكلمة بلا خطف.' }
+      ]
+    },
+    {
+      word: 'أَنُلْزِمُكُمُوهَا', ref: 'سورة هود، الآية ٢٨',
+      parts: [
+        { text: 'أَنُلْزِمُ', note: 'همزة الاستفهام + الفعل المضارع (نُلْزِمُ) بضم الميم.' },
+        { text: 'كُمُ', note: 'ضمير المخاطبين (كُمُ) مع تحقيق ضمة الميم.' },
+        { text: 'و', note: 'واو الإشباع، وتُمدّ مدّاً طبيعياً حركتين.' },
+        { text: 'هَا', note: 'ضمير الغائبة (هَا) مع إثبات ألف المد.' }
+      ]
+    },
+    {
+      word: 'فَسَيَكْفِيكَهُمُ', ref: 'سورة البقرة، الآية ١٣٧',
+      parts: [
+        { text: 'فَسَ', note: 'الفاء للعطف + سين الاستقبال، مفتوحتان.' },
+        { text: 'يَكْفِي', note: 'الفعل المضارع (يَكْفِي) مع مد الياء حركتين.' },
+        { text: 'كَ', note: 'كاف الخطاب المفتوحة (كَ).' },
+        { text: 'هُمُ', note: 'ضمير الغائبين (هُمُ) بضم الهاء والميم عند الوصل.' }
+      ]
+    }
+  ];
+
+  const famiData = [
+    { day: 'السبت', letter: 'ف', from: 'الفاتحة', to: 'نهاية النساء (٤ سور)' },
+    { day: 'الأحد', letter: 'م', from: 'المائدة', to: 'نهاية التوبة (٥ سور)' },
+    { day: 'الاثنين', letter: 'ي', from: 'يونس', to: 'نهاية النحل (٧ سور)' },
+    { day: 'الثلاثاء', letter: 'ب', from: 'بني إسرائيل (الإسراء)', to: 'نهاية الفرقان (٩ سور)' },
+    { day: 'الأربعاء', letter: 'ش', from: 'الشعراء', to: 'نهاية يس (١١ سورة)' },
+    { day: 'الخميس', letter: 'و', from: 'الصافات', to: 'نهاية الحجرات (١٣ سورة)' },
+    { day: 'الجمعة', letter: 'ق', from: 'ق', to: 'نهاية الناس (المفصّل، ٦٥ سورة)' }
+  ];
+
+  // Complete surahs, Uthmani text from apps/quran-map/data.json (one string per ayah)
+  const sampleVerses = {"inshirah": ["أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ", "وَوَضَعْنَا عَنكَ وِزْرَكَ", "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ", "وَرَفَعْنَا لَكَ ذِكْرَكَ", "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا", "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًۭا", "فَإِذَا فَرَغْتَ فَٱنصَبْ", "وَإِلَىٰ رَبِّكَ فَٱرْغَب"], "ikhlas": ["قُلْ هُوَ ٱللَّهُ أَحَدٌ", "ٱللَّهُ ٱلصَّمَدُ", "لَمْ يَلِدْ وَلَمْ يُولَدْ", "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"], "asr": ["وَٱلْعَصْرِ", "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ", "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ"]};
+
+  const weekDays = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+
+  // ---------- Helpers ----------
+  const $ = id => document.getElementById(id);
+  const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  const toArabicNum = n => String(n).replace(/\d/g, d => AR_DIGITS[d]);
+  const isMarker = w => w === '۝' || /^﴿.*﴾$/.test(w);
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
+  }
+
+  // ---------- Theme ----------
+  $('theme-btn').addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('quran_mem_theme', next); } catch (e) {}
+  });
+
+  // ---------- Progress ----------
+  const STORAGE_KEY = 'chinguetti_mastery_v1';
+  let completed = [];
+  try {
+    completed = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    if (!Array.isArray(completed)) completed = [];
+    completed = completed.filter(id => stationsData.some(s => s.id === id));
+  } catch (e) { completed = []; }
+
+  const isDone = id => completed.includes(id);
+  const nextStation = () => stationsData.find(s => !isDone(s.id)) || null;
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(completed)); } catch (e) {}
+  }
+
+  function toggleDone(id) {
+    const i = completed.indexOf(id);
+    if (i > -1) {
+      completed.splice(i, 1);
+    } else {
+      completed.push(id);
+      const n = nextStation();
+      showToast(n ? `أحسنت. المحطة التالية: ${n.title}` : 'أتممت المحطات العشر، بارك الله في حفظك');
+    }
+    save();
+    refreshProgress();
+  }
+
+  function refreshProgress() {
+    $('count').textContent = `${toArabicNum(completed.length)} من ١٠`;
+    const n = nextStation();
+    stationsData.forEach(s => {
+      const art = $(`s${s.id}`);
+      art.classList.toggle('is-done', isDone(s.id));
+      const btn = art.querySelector('.done-btn');
+      btn.setAttribute('aria-pressed', String(isDone(s.id)));
+      btn.textContent = isDone(s.id) ? '✓ طبّقتُها' : 'طبّقتُها';
+      const dot = $(`dot${s.id}`);
+      dot.classList.toggle('done', isDone(s.id));
+      dot.classList.toggle('next', n !== null && n.id === s.id);
+      dot.setAttribute('aria-label', `المحطة ${toArabicNum(s.id)}: ${s.title}${isDone(s.id) ? ' (طُبّقت)' : ''}`);
+    });
+    const cont = $('continue-btn');
+    if (!n) {
+      cont.textContent = 'أتممتها كلها: راجع من الأولى';
+      cont.href = '#s1';
+    } else if (completed.length === 0) {
+      cont.textContent = 'ابدأ بالمحطة ١';
+      cont.href = '#s1';
+    } else {
+      cont.textContent = `تابع: المحطة ${toArabicNum(n.id)}، ${n.title}`;
+      cont.href = `#s${n.id}`;
+    }
+  }
+
+  // ---------- Render stations ----------
+  function renderStations() {
+    const list = $('stations');
+    const rail = $('rail');
+    stationsData.forEach(s => {
+      const li = el('li');
+      const art = el('article', 'station');
+      art.id = `s${s.id}`;
+
+      const head = el('div', 'st-head');
+      head.appendChild(el('span', 'st-num', toArabicNum(s.id))).setAttribute('aria-hidden', 'true');
+      const hText = el('div');
+      hText.appendChild(el('p', 'st-kicker', `المحطة ${toArabicNum(s.id)} من ١٠`));
+      hText.appendChild(el('h3', null, s.title));
+      hText.appendChild(el('p', 'st-tag', s.tag));
+      head.appendChild(hText);
+      art.appendChild(head);
+
+      const tonight = el('div', 'tonight');
+      tonight.appendChild(el('p', 'label', 'ما تفعله الليلة'));
+      tonight.appendChild(el('p', null, s.tonight));
+      art.appendChild(tonight);
+
+      if (s.tool) {
+        const d = el('details', 'tool-details');
+        d.appendChild(el('summary', null, s.toolLabel));
+        d.appendChild($(`tool-${s.tool}`));
+        art.appendChild(d);
+      }
+
+      const why = el('details', 'why');
+      why.appendChild(el('summary', null, 'لماذا ينجح؟'));
+      why.appendChild(el('h4', null, 'من المحضرة'));
+      why.appendChild(el('p', null, s.heritage));
+      why.appendChild(el('h4', null, 'ما يقوله علم الذاكرة'));
+      why.appendChild(el('p', null, s.science));
+      art.appendChild(why);
+
+      const foot = el('div', 'st-foot');
+      const btn = el('button', 'btn done-btn', 'طبّقتُها');
+      btn.type = 'button';
+      btn.addEventListener('click', () => toggleDone(s.id));
+      foot.appendChild(btn);
+      art.appendChild(foot);
+
+      li.appendChild(art);
+      list.appendChild(li);
+
+      const rli = el('li');
+      const a = el('a', null, toArabicNum(s.id));
+      a.href = `#s${s.id}`;
+      a.id = `dot${s.id}`;
+      rli.appendChild(a);
+      rail.appendChild(rli);
+    });
+  }
+
+  // ---------- Tool: erase board ----------
+  function setupEraser() {
+    const board = $('board');
+    let words = [];
+
+    function renderBoard(source) {
+      // An array is a list of ayat: end each with its number, e.g. ﴿١﴾
+      const text = Array.isArray(source)
+        ? source.map((ayah, i) => `${ayah} ﴿${toArabicNum(i + 1)}﴾`).join(' ')
+        : source;
+      words = text.trim().split(/\s+/).filter(Boolean);
+      board.textContent = '';
+      words.forEach((w, i) => {
+        if (i) board.appendChild(document.createTextNode(' '));
+        if (isMarker(w)) {
+          board.appendChild(el('span', 'mark', w));
+          return;
+        }
+        const span = el('span', 'w', w);
+        span.dataset.i = i;
+        span.tabIndex = 0;
+        span.setAttribute('role', 'button');
+        span.addEventListener('click', () => span.classList.toggle('erased'));
+        span.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); span.classList.toggle('erased'); }
+        });
+        board.appendChild(span);
+      });
+    }
+
+    const chips = $('verse-chips');
+    chips.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        chips.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        renderBoard(sampleVerses[b.dataset.verse]);
+      });
+    });
+
+    $('btn-load').addEventListener('click', () => {
+      const val = $('custom-text').value.trim();
+      if (!val) { showToast('اكتب نصاً أولاً'); return; }
+      chips.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+      renderBoard(val);
+    });
+    $('custom-text').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-load').click(); });
+
+    $('btn-erase-one').addEventListener('click', () => {
+      const next = board.querySelector('.w:not(.erased)');
+      if (!next) { showToast('مُسح اللوح كله. سمّعه الآن غيباً'); return; }
+      next.classList.add('erased');
+    });
+    $('btn-erase-all').addEventListener('click', () => {
+      board.querySelectorAll('.w').forEach(w => w.classList.add('erased'));
+    });
+    $('btn-restore').addEventListener('click', () => {
+      board.querySelectorAll('.w').forEach(w => w.classList.remove('erased'));
+    });
+
+    renderBoard(sampleVerses.inshirah);
+  }
+
+  // ---------- Tool: word splitter ----------
+  function setupSplitter() {
+    const chips = $('split-chips');
+    const fingers = $('fingers');
+    const note = $('finger-note');
+    const defaultNote = 'اضغط الإصبع الأول.';
+
+    function show(idx) {
+      const ex = splitterExamples[idx];
+      $('split-word').textContent = ex.word;
+      $('split-ref').textContent = ex.ref;
+      note.textContent = defaultNote;
+      chips.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === idx));
+      fingers.textContent = '';
+      ex.parts.forEach((p, i) => {
+        const b = el('button', 'btn finger');
+        b.type = 'button';
+        b.appendChild(el('span', 'n', `الإصبع ${toArabicNum(i + 1)}`));
+        b.appendChild(el('span', 't', p.text));
+        b.addEventListener('click', () => {
+          fingers.querySelectorAll('.finger').forEach(f => f.classList.remove('on'));
+          b.classList.add('on');
+          note.textContent = p.note;
+        });
+        fingers.appendChild(b);
+      });
+    }
+
+    splitterExamples.forEach((ex, idx) => {
+      const b = el('button', 'btn quran', ex.word);
+      b.type = 'button';
+      b.style.fontSize = '1.2rem';
+      b.addEventListener('click', () => show(idx));
+      chips.appendChild(b);
+    });
+    show(0);
+  }
+
+  // ---------- Tool: 7-day review ----------
+  function setupSnowball() {
+    const days = $('days');
+    weekDays.forEach((day, idx) => {
+      const li = el('li');
+      li.appendChild(el('span', 'd', day));
+      li.appendChild(el('span', 'chip new', `جديد: صفحة ${day}`));
+      for (let p = 0; p < idx; p++) {
+        li.appendChild(el('span', p === 0 ? 'chip sat' : 'chip', `مراجعة ${weekDays[p]}`));
+      }
+      days.appendChild(li);
+    });
+  }
+
+  // ---------- Tool: fami bi-shawq ----------
+  function setupFami() {
+    const body = $('fami-body');
+    // JS getDay(): Sunday = 0 … Saturday = 6; the table starts on Saturday
+    const todayIdx = (new Date().getDay() + 1) % 7;
+    famiData.forEach((r, i) => {
+      const tr = el('tr', i === todayIdx ? 'today' : null);
+      tr.appendChild(el('td', 'l', r.letter));
+      const dayTd = el('td', null, r.day);
+      if (i === todayIdx) dayTd.appendChild(el('span', 'today-tag', 'اليوم'));
+      tr.appendChild(dayTd);
+      tr.appendChild(el('td', null, r.from));
+      tr.appendChild(el('td', 'muted', r.to));
+      body.appendChild(tr);
+    });
+  }
+
+  // ---------- Tonight's pledge ----------
+  function setupPledge() {
+    const select = $('p-station');
+    const surah = $('p-surah');
+    const preview = $('p-preview');
+
+    stationsData.forEach(s => {
+      const o = el('option', null, `${toArabicNum(s.id)}. ${s.title}`);
+      o.value = String(s.id);
+      select.appendChild(o);
+    });
+    const n = nextStation();
+    if (n) select.value = String(n.id);
+
+    const stationTitle = () => stationsData.find(s => String(s.id) === select.value).title;
+    const surahName = () => surah.value.trim() || 'سورة الكهف';
+
+    function update() {
+      preview.textContent = '';
+      preview.append('بإذن الله سأطبّق الليلة ');
+      preview.appendChild(el('b', null, `«${stationTitle()}»`));
+      preview.append(' في حفظ ومراجعة ');
+      preview.appendChild(el('b', null, surahName()));
+      preview.append('.');
+    }
+    select.addEventListener('change', update);
+    surah.addEventListener('input', update);
+    update();
+
+    $('p-copy').addEventListener('click', async () => {
+      const text = `بإذن الله سأطبّق الليلة «${stationTitle()}» في حفظ ومراجعة ${surahName()}.\n\n#محطات_الحفظ`;
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch (e) {
+        // Fallback for browsers without the async clipboard (e.g. plain http)
+        const ta = el('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+        ta.remove();
+      }
+      showToast(ok ? 'نُسخت الرسالة' : 'تعذّر النسخ، انسخ النص يدوياً');
+    });
+  }
+
+  // ---------- Reset (two taps, no pop-up) ----------
+  function setupReset() {
+    const btn = $('reset-btn');
+    let armed = null;
+    btn.addEventListener('click', () => {
+      if (armed) {
+        clearTimeout(armed);
+        armed = null;
+        completed = [];
+        save();
+        refreshProgress();
+        btn.textContent = 'مسح التقدم';
+        btn.classList.remove('confirm');
+        showToast('مُسح التقدم');
+        return;
+      }
+      btn.textContent = 'اضغط مرة أخرى للتأكيد';
+      btn.classList.add('confirm');
+      armed = setTimeout(() => {
+        armed = null;
+        btn.textContent = 'مسح التقدم';
+        btn.classList.remove('confirm');
+      }, 4000);
+    });
+  }
+
+  // ---------- Init ----------
+  renderStations();
+  setupEraser();
+  setupSplitter();
+  setupSnowball();
+  setupFami();
+  setupPledge();
+  setupReset();
+  refreshProgress();
+
+  // Stations are built by script, so a #sN link in the URL is honoured only now
+  if (location.hash && /^#s\d+$/.test(location.hash)) {
+    const target = document.querySelector(location.hash);
+    if (target) target.scrollIntoView();
+  }
+})();
+</script>
+<script>
+// Shared login gate — do not modify.
+function _login() {
+  var u = document.getElementById('loginUsername').value;
+  var p = document.getElementById('loginPassword').value;
+  if (u.toLowerCase() === 'ibrahim' && p === 'ibrahimwin') {
+    document.getElementById('loginView').style.display = 'none';
+  } else {
+    var err = document.getElementById('loginError');
+    err.style.display = 'block';
+    var inputs = [document.getElementById('loginUsername'), document.getElementById('loginPassword')];
+    inputs.forEach(function(el) {
+      el.style.borderColor = '#ef4444';
+      setTimeout(function() { el.style.borderColor = '#334155'; }, 1000);
+    });
+  }
+}
+document.getElementById('loginUsername').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') _login();
+});
+</script>
+</body>
+</html>

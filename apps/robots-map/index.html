@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free courses, simulators, and build projects matched to your age and experience. Pick both, then start with card 01." />
+  <title>Robots Map</title>
+  <link rel="icon" type="image/png" href="../../assets/ibrahim-image-circle.png" />
+  <script>
+    /* Apply the saved theme before first paint so dark mode never flashes light. */
+    (function () {
+      try {
+        var t = localStorage.getItem('fg-robots-map-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* =====================================================================
+       Swiss Editorial Field Guide — design tokens
+       Zero external dependencies · optical sharpness · single-accent discipline
+       ===================================================================== */
+    :root {
+      /* Light — Archival Paper (default) */
+      --bg: #f6f3ed;
+      --surface: #fffdf9;
+      --ink: #141413;
+      --ink-muted: #4b4945;
+      --rule: #d9d4c7;
+      --rule-soft: #e7e2d7;
+
+      /* The single accent IS the ink: every button, link and action */
+      --accent: #141413;
+      --accent-ink: #fffdf9;
+      --accent-hover: #2d2c29;
+
+      /* Print accents — ONLY for 3px index stripes and step numerals */
+      --st-terracotta: #a44a3f;
+      --st-sage: #3d6b52;
+      --st-ochre: #9e6b24;
+      --st-cobalt: #2e4c73;
+
+      --font-serif: Charter, "Iowan Old Style", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, Arial, sans-serif;
+      --body-size: 16px;
+      --body-leading: 1.58;
+    }
+
+    html[data-theme="dark"] {
+      /* Dark — Warm Espresso Charcoal */
+      --bg: #171513;
+      --surface: #211e1b;
+      --ink: #f4f2ec;
+      --ink-muted: #b4b0a7;
+      --rule: #38342e;
+      --rule-soft: #2b2723;
+
+      --accent: #f4f2ec;
+      --accent-ink: #171513;
+      --accent-hover: #dfd9cd;
+
+      /* Same four accents, lifted just enough to read on a dark ground */
+      --st-terracotta: #c8705f;
+      --st-sage: #5a9675;
+      --st-ochre: #c99446;
+      --st-cobalt: #5b82b0;
+    }
+
+    html[dir="rtl"] {
+      --font-serif: "Noto Naskh Arabic", "Geeza Pro", "Times New Roman", serif;
+      --font-sans: "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Tahoma, system-ui, sans-serif;
+      --body-size: 17.5px;
+      --body-leading: 1.8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { background-color: var(--bg); color: var(--ink); }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--body-size);
+      line-height: var(--body-leading);
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    a { color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+    /* ---- Masthead ------------------------------------------------------ */
+    .backlink {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      margin-bottom: 1.1rem;
+    }
+    .backlink:hover { color: var(--ink); }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .masthead-copy { max-width: 620px; }
+    .kicker {
+      margin: 0 0 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    html[dir="rtl"] .kicker { letter-spacing: 0; }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.2vw, 2.65rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.45rem;
+    }
+    html[dir="rtl"] h1 { letter-spacing: 0; line-height: 1.35; }
+    .subtitle { margin: 0; color: var(--ink-muted); line-height: 1.5; }
+    html[dir="rtl"] .subtitle { line-height: 1.8; }
+
+    .controls { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+
+    .btn-subtle {
+      appearance: none;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 0.48rem 0.85rem;
+      font: 600 0.8rem/1.2 var(--font-sans);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-subtle:hover { border-color: var(--ink); background-color: var(--surface); }
+    .btn-subtle.is-active { background-color: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    /* ---- Picker -------------------------------------------------------- */
+    .picker { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.4rem; }
+    .picker-row { display: flex; flex-direction: column; gap: 0.4rem; }
+    .picker-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    html[dir="rtl"] .picker-label { letter-spacing: 0; font-size: 0.8rem; }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 3), 1fr);
+      gap: 0.35rem;
+      padding: 0.3rem;
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+    }
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font: 600 0.84rem/1.25 var(--font-sans);
+      padding: 0.6rem 0.55rem;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .seg-btn small { display: block; font-weight: 400; font-size: 0.72rem; opacity: 0.85; margin-top: 0.1rem; }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.is-active { background-color: var(--accent); color: var(--accent-ink); }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    .status strong { color: var(--ink); font-weight: 600; }
+    .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+
+    /* ---- Cards (3-second scan) ---------------------------------------- */
+    .is-hidden { display: none !important; }
+    .cards { display: grid; gap: 0.9rem; }
+
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      border-inline-start: 3px solid var(--stripe, var(--rule));
+      border-radius: 6px;
+      padding: 1.15rem 1.35rem;
+    }
+    .card-num {
+      flex: none;
+      align-self: flex-start;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--stripe, var(--ink-muted));
+      min-width: 2.1rem;
+    }
+    .card-body { flex: 1; min-width: 0; }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.3rem;
+    }
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.12rem 0.46rem;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      color: var(--ink);
+      background-color: var(--bg);
+    }
+    html[dir="rtl"] .badge { letter-spacing: 0; text-transform: none; font-size: 0.78rem; }
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 0.3rem;
+    }
+    html[dir="rtl"] .card-title { font-size: 1.3rem; line-height: 1.5; }
+    .card-why { margin: 0; font-size: 0.94rem; color: var(--ink-muted); line-height: 1.5; }
+    html[dir="rtl"] .card-why { line-height: 1.8; }
+
+    .btn-open {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.6rem 1.05rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+    .btn-open:hover { background-color: var(--accent-hover); }
+
+    /* ---- Disclosure drawers ------------------------------------------- */
+    details.drawer { margin-top: 0.55rem; font-size: 0.86rem; color: var(--ink-muted); }
+    details.drawer > summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    details.drawer > summary::-webkit-details-marker { display: none; }
+    details.drawer > summary::before { content: "+"; font-family: var(--font-serif); width: 0.8rem; }
+    details.drawer[open] > summary::before { content: "\2212"; }
+    details.drawer ul { margin: 0.45rem 0 0; padding-inline-start: 1.1rem; }
+    details.drawer p { margin: 0.45rem 0 0; }
+
+    .footer-row { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
+
+    .notes { margin-top: 2.5rem; border-top: 1px solid var(--rule); }
+    .notes details.drawer {
+      margin: 0;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--rule-soft);
+      font-size: 0.92rem;
+    }
+    .notes details.drawer > summary { font-family: var(--font-serif); font-size: 1.05rem; }
+
+    /* ---- Full overview matrix ----------------------------------------- */
+    .overview-heading {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 0.85rem;
+    }
+    .matrix-wrap {
+      overflow-x: auto;
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+    }
+    table.matrix { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.matrix.is-wide { min-width: 720px; }
+    .matrix th, .matrix td {
+      padding: 0.9rem;
+      text-align: start;
+      vertical-align: top;
+      border-bottom: 1px solid var(--rule-soft);
+      border-inline-end: 1px solid var(--rule-soft);
+    }
+    .matrix th:last-child, .matrix td:last-child { border-inline-end: none; }
+    .matrix tbody tr:last-child > * { border-bottom: none; }
+    .matrix thead th {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      border-top: 3px solid var(--stripe, transparent);
+    }
+    html[dir="rtl"] .matrix thead th { letter-spacing: 0; text-transform: none; font-size: 0.85rem; }
+    .matrix th.row-head {
+      width: 175px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-inline-start: 3px solid var(--stripe, transparent);
+    }
+    .matrix th.row-head small {
+      display: block;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+    .mx-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .mx-list a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    .mx-list a:hover { opacity: 0.72; }
+    .mx-meta { display: block; font-size: 0.74rem; color: var(--ink-muted); margin-top: 0.12rem; }
+    .mx-empty { color: var(--ink-muted); }
+
+    /* ---- Responsive --------------------------------------------------- */
+    @media (max-width: 760px) {
+      .container { padding: 1.4rem 1rem 3rem; }
+      .segmented { grid-template-columns: repeat(min(var(--cols, 3), 2), 1fr); }
+      .card { flex-direction: column; align-items: stretch; gap: 0.85rem; }
+      .card-num { align-self: auto; }
+      .btn-open { width: 100%; }
+    }
+
+    /* ---- Print: light archival paper, full overview, drawers open ----- */
+    @media print {
+      @page { margin: 12mm; }
+      html, body, html[data-theme="dark"] {
+        --bg: #f6f3ed;
+        --surface: #ffffff;
+        --ink: #141413;
+        --ink-muted: #4b4945;
+        --rule: #d9d4c7;
+        --rule-soft: #e7e2d7;
+        --accent: #141413;
+        --accent-ink: #ffffff;
+        --st-terracotta: #a44a3f;
+        --st-sage: #3d6b52;
+        --st-ochre: #9e6b24;
+        --st-cobalt: #2e4c73;
+        background: #ffffff !important;
+        color: #141413 !important;
+      }
+      .container { max-width: 100%; padding: 0; }
+      .controls, .backlink, #pickerView { display: none !important; }
+      #overview { display: block !important; }
+      .matrix-wrap { overflow: visible; }
+      table.matrix, table.matrix.is-wide { min-width: 0; font-size: 0.78rem; }
+      .matrix tr { break-inside: avoid; }
+      .mx-list a { text-decoration: none; color: #141413; }
+      .notes details.drawer { break-inside: avoid; }
+      details.drawer > summary::before { content: ""; width: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN OVERLAY (do not modify — shared site-wide access gate, see CLAUDE.md) -->
+<div id="loginView" style="position:fixed;inset:0;z-index:9999;background:#030712;display:flex;align-items:center;justify-content:center;padding:1rem">
+  <div style="width:100%;max-width:360px;background:rgba(15,23,42,0.95);border:1px solid rgba(255,255,255,0.08);border-radius:1.25rem;padding:2rem;box-shadow:0 25px 50px -12px rgba(0,0,0,0.8)">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="width:3.5rem;height:3.5rem;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem">🔒</div>
+      <h2 style="color:white;font-size:1.25rem;font-weight:700;margin:0 0 0.25rem">Secure Access</h2>
+      <p style="color:#64748b;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;margin:0">Private App</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div>
+        <label style="display:block;color:#94a3b8;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem">Username</label>
+        <input type="text" id="loginUsername" placeholder="Enter username" autocomplete="username"
+          style="width:100%;background:#1e293b;border:1px solid #334155;color:white;border-radius:0.75rem;padding:0.75rem 1rem;font-size:0.875rem;outline:none;box-sizing:border-box;transition:border-color 0.2s"
+          onfocus="this.style.borderColor='#10b981'" onblur="this.style.borderColor='#334155'">
+      </div>
+      <div>
+        <label style="display:block;color:#94a3b8;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password"
+          style="width:100%;background:#1e293b;border:1px solid #334155;color:white;border-radius:0.75rem;padding:0.75rem 1rem;font-size:0.875rem;outline:none;box-sizing:border-box;transition:border-color 0.2s"
+          onfocus="this.style.borderColor='#10b981'" onblur="this.style.borderColor='#334155'"
+          onkeydown="if(event.key==='Enter')_login()">
+      </div>
+      <button onclick="_login()"
+        style="width:100%;background:#059669;color:white;font-weight:700;padding:0.75rem 1rem;border-radius:0.75rem;border:none;cursor:pointer;font-size:0.875rem;transition:background 0.2s;margin-top:0.25rem"
+        onmouseover="this.style.background='#10b981'" onmouseout="this.style.background='#059669'">
+        Unlock
+      </button>
+      <p id="loginError" style="display:none;text-align:center;color:#f87171;font-size:0.75rem;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:0.5rem;padding:0.5rem;margin:0">
+        Incorrect credentials. Try again.
+      </p>
+    </div>
+  </div>
+</div>
+  <main class="container">
+    <a class="backlink" href="../../links/">← Apps</a>
+    <header class="masthead">
+      <div class="masthead-copy">
+        
+        <h1>Robots Map: Where to Start with Robotics &amp; Physical AI</h1>
+        <p class="subtitle">Free courses, simulators, and build projects matched to your age and experience. Pick both, then start with card 01.</p>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn-subtle" id="themeToggle"></button>
+        <button type="button" class="btn-subtle" id="viewToggle" aria-expanded="false" aria-controls="overview"></button>
+        <button type="button" class="btn-subtle" id="printBtn"></button>
+      </div>
+    </header>
+
+    <section id="pickerView">
+      <div class="picker" id="picker"></div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="cards" id="cards" style="margin-top: 1rem;"></div>
+      <div class="footer-row"><button type="button" class="btn-subtle" id="nextBtn"></button></div>
+    </section>
+
+    <section id="overview" class="is-hidden" aria-labelledby="overviewHeading">
+      <h2 class="overview-heading" id="overviewHeading"></h2>
+      <div class="matrix-wrap"><table class="matrix" id="matrix"></table></div>
+    </section>
+
+    <section class="notes is-hidden" id="notes"></section>
+  </main>
+
+  <!-- All content lives in this JSON block. Edit it (or re-render from guide.json); the engine below never changes. -->
+  <script type="application/json" id="guide-data">{
+ "slug": "robots-map",
+ "lang": "en",
+ "title": "Robots Map",
+ "headline": "Robots Map: Where to Start with Robotics & Physical AI",
+ "subtitle": "Free courses, simulators, and build projects matched to your age and experience. Pick both, then start with card 01.",
+ "numbered": true,
+ "ui": {
+  "one": "free resource",
+  "many": "free resources"
+ },
+ "axes": [
+  {
+   "id": "age",
+   "label": "Who is learning?",
+   "options": [
+    {
+     "id": "9-12",
+     "label": "Ages 9–12",
+     "sub": "Explorers"
+    },
+    {
+     "id": "12-15",
+     "label": "Ages 12–15",
+     "sub": "Teen makers & gamers"
+    },
+    {
+     "id": "16-22",
+     "label": "Ages 16–22",
+     "sub": "High school & university"
+    },
+    {
+     "id": "adults",
+     "label": "Adults",
+     "sub": "Professionals & career changers"
+    }
+   ]
+  },
+  {
+   "id": "level",
+   "label": "Where are you now?",
+   "options": [
+    {
+     "id": "l1",
+     "label": "Level 1: No-Code",
+     "sub": "Simulate & understand robots",
+     "stripe": "sage"
+    },
+    {
+     "id": "l2",
+     "label": "Level 2: Hands-On",
+     "sub": "Build & wire real robots",
+     "stripe": "ochre"
+    },
+    {
+     "id": "l3",
+     "label": "Level 3: Code-First",
+     "sub": "Program, control & train them",
+     "stripe": "cobalt"
+    }
+   ]
+  }
+ ],
+ "stripeAxis": "level",
+ "default": {
+  "age": "adults",
+  "level": "l1"
+ },
+ "items": [
+  {
+   "at": {
+    "age": [
+     "9-12",
+     "12-15"
+    ],
+    "level": "l1"
+   },
+   "title": "VEXcode VR",
+   "badge": "VEX Robotics",
+   "meta": [
+    "Browser",
+    "Free blocks · no account needed"
+   ],
+   "why": "Drive a virtual robot through mazes and challenges with block code, using real sensors like distance and colour.",
+   "url": "https://vr.vex.com/",
+   "details": [
+    "Free for everyone: block coding and the standard playgrounds. Python needs a paid school licence.",
+    "You'll finish with: the sense-think-act loop every robot runs on.",
+    "Runs on Chromebooks, laptops, and tablets."
+   ]
+  },
+  {
+   "at": {
+    "age": "9-12",
+    "level": "l1"
+   },
+   "title": "Robotic Arm Challenge",
+   "badge": "NASA JPL",
+   "meta": [
+    "30–60 min",
+    "Free · craft materials"
+   ],
+   "why": "Build a working robotic arm from craft sticks and string, like the arms NASA sends to Mars.",
+   "url": "https://www.jpl.nasa.gov/edu/resources/lesson-plan/robotic-arm-challenge/",
+   "details": [
+    "You need: craft sticks, string, paper clips, and rubber bands. No screens at all.",
+    "Written for grades K–8, with a timed challenge to make it a game.",
+    "You'll finish with: an intuition for joints, grippers, and why robot arms are hard to design."
+   ]
+  },
+  {
+   "at": {
+    "age": "9-12",
+    "level": "l2"
+   },
+   "title": "MakeCode micro:bit Robot Toys",
+   "badge": "micro:bit / Microsoft",
+   "meta": [
+    "Project-based",
+    "Free · simulator built in"
+   ],
+   "why": "Build moving toys like an inchworm and a robot unicorn, coded with blocks on a pocket-sized board.",
+   "url": "https://makecode.microbit.org/projects/toys",
+   "details": [
+    "Code runs in the on-screen simulator first, so you can start before buying anything.",
+    "For the real build: a BBC micro:bit, a small servo motor, and cardboard.",
+    "Tip: the Robot Unicorn project is designed for total beginners."
+   ]
+  },
+  {
+   "at": {
+    "age": "9-12",
+    "level": "l2"
+   },
+   "title": "Open Roberta Lab",
+   "badge": "Fraunhofer IAIS",
+   "meta": [
+    "Browser",
+    "Free · no account needed"
+   ],
+   "why": "Program a simulated robot's motors and sensors with blocks, then run the same code on a real robot kit.",
+   "url": "https://lab.open-roberta.org/",
+   "details": [
+    "The built-in simulator means you don't need a robot to start.",
+    "Supports real kits like LEGO EV3, Calliope mini, and Arduino-based robots when you're ready.",
+    "Open source, run by Germany's \"Roberta: Learning with Robots\" initiative."
+   ]
+  },
+  {
+   "at": {
+    "age": "9-12",
+    "level": "l3"
+   },
+   "title": "micro:bit Python Editor",
+   "badge": "Micro:bit Educational Foundation",
+   "meta": [
+    "Browser",
+    "Free · simulator built in"
+   ],
+   "why": "Write your first real Python for hardware and test it on a simulated board with buttons, sensors, and lights.",
+   "url": "https://python.microbit.org/",
+   "details": [
+    "The simulator covers buttons, gestures, light, temperature, compass, sound, and radio.",
+    "The Ideas tab has ready-made projects to drag into the editor.",
+    "Next step: the same code runs on a real micro:bit when you plug one in."
+   ]
+  },
+  {
+   "at": {
+    "age": [
+     "9-12",
+     "12-15"
+    ],
+    "level": "l3"
+   },
+   "title": "Build a Robot Buggy",
+   "badge": "Raspberry Pi Foundation",
+   "meta": [
+    "Step-by-step project",
+    "Free guide"
+   ],
+   "why": "Wire two motors to a Raspberry Pi and drive your own robot with a few lines of Python.",
+   "url": "https://projects.raspberrypi.org/en/projects/build-a-buggy",
+   "details": [
+    "You need: a Raspberry Pi, a motor controller board, two motors with wheels, a chassis, and batteries.",
+    "Under 12? Do it with an adult. Wiring motors and batteries needs care.",
+    "Uses the GPIO Zero library, which has a ready-made Robot class for exactly this."
+   ]
+  },
+  {
+   "at": {
+    "age": "12-15",
+    "level": "l1"
+   },
+   "title": "Open Roberta Lab",
+   "badge": "Fraunhofer IAIS",
+   "meta": [
+    "Browser",
+    "Free · no account needed"
+   ],
+   "why": "Program a simulated robot with blocks and watch how distance, touch, and colour sensors change what it does.",
+   "url": "https://lab.open-roberta.org/",
+   "details": [
+    "Good for testing ideas like line following or obstacle avoidance before touching hardware.",
+    "It can also program simple neural networks, a first look at robots that learn."
+   ]
+  },
+  {
+   "at": {
+    "age": [
+     "12-15",
+     "16-22",
+     "adults"
+    ],
+    "level": "l2"
+   },
+   "title": "Wokwi",
+   "badge": "Wokwi",
+   "meta": [
+    "Browser simulator",
+    "Free for personal use"
+   ],
+   "why": "Wire up Arduino, ESP32, and Raspberry Pi Pico circuits with motors and sensors, and run your code without buying parts.",
+   "url": "https://wokwi.com/",
+   "details": [
+    "No account needed to simulate. Sign in only to save projects to the cloud.",
+    "Write Arduino C++ or MicroPython, then flash the same code to real hardware.",
+    "Tip: a mistake that burns nothing in Wokwi might burn a part on your desk."
+   ]
+  },
+  {
+   "at": {
+    "age": [
+     "12-15",
+     "16-22"
+    ],
+    "level": "l2"
+   },
+   "title": "Tinkercad Circuits",
+   "badge": "Autodesk",
+   "meta": [
+    "Browser simulator",
+    "Free · account needed"
+   ],
+   "why": "Build and simulate Arduino and micro:bit circuits with blocks or code, with friendly drag-and-drop parts.",
+   "url": "https://www.tinkercad.com/circuits",
+   "details": [
+    "Accounts are for ages 13+. Younger students can join through a teacher's class code.",
+    "The same account gives you Tinkercad 3D design for printing robot parts."
+   ]
+  },
+  {
+   "at": {
+    "age": [
+     "12-15",
+     "16-22",
+     "adults"
+    ],
+    "level": "l2"
+   },
+   "title": "Getting Started with Arduino",
+   "badge": "Arduino",
+   "meta": [
+    "Official docs",
+    "Free"
+   ],
+   "why": "The official route to programming real boards that read sensors and drive motors, which most hobby robots run on.",
+   "url": "https://docs.arduino.cc/learn/starting-guide/getting-started-arduino/",
+   "details": [
+    "You need: an Arduino Uno or compatible board and a USB cable. Sensor starter kits are cheap and widely sold.",
+    "Prototype in Wokwi first, then move the same sketch to the real board."
+   ]
+  },
+  {
+   "at": {
+    "age": "12-15",
+    "level": "l2"
+   },
+   "title": "Robotics: Making a Self-Driving Rover",
+   "badge": "NASA JPL",
+   "meta": [
+    "2+ hours",
+    "Free lesson"
+   ],
+   "why": "Design, build, and program a rover that navigates on its own, the way NASA engineers think about Mars rovers.",
+   "url": "https://www.jpl.nasa.gov/edu/resources/lesson-plan/robotics-making-a-self-driving-rover/",
+   "details": [
+    "Written for grades 6–9, ideal for a club, a class, or a long weekend project.",
+    "You need: a programmable robot such as VEX or LEGO, or VEXcode VR (card 01 at Level 1) if you don't have one.",
+    "Students plan a route around Mars craters, work out wheel rotations, then test and refine."
+   ]
+  },
+  {
+   "at": {
+    "age": "12-15",
+    "level": "l3"
+   },
+   "title": "Robotics Simulation Labs with Webots",
+   "badge": "Webots",
+   "meta": [
+    "Lab series",
+    "Free · open source"
+   ],
+   "why": "Code real robotics algorithms in Python, from line following to PID control and odometry, in a 3D simulator.",
+   "url": "https://felipenmartins.github.io/Robotics-Simulation-Labs/",
+   "details": [
+    "Webots is a free, professional-grade robot simulator for Windows, macOS, and Linux.",
+    "You need: basic Python, and a computer that can run a 3D simulator.",
+    "Ends with a robot soccer challenge."
+   ]
+  },
+  {
+   "at": {
+    "age": [
+     "16-22",
+     "adults"
+    ],
+    "level": "l1"
+   },
+   "title": "Robot Academy",
+   "badge": "QUT · Peter Corke",
+   "meta": [
+    "200+ videos under 10 min",
+    "Free · captions"
+   ],
+   "why": "Short university lessons on how robots move and see, each labelled with how much maths it needs.",
+   "url": "https://robotacademy.net.au/",
+   "details": [
+    "About one lesson in five needs only general knowledge, so filter for those first.",
+    "Hour-long masterclasses string the lessons into full topics once you want more depth.",
+    "By Peter Corke, one of the field's best-known teachers."
+   ]
+  },
+  {
+   "at": {
+    "age": [
+     "16-22",
+     "adults"
+    ],
+    "level": "l1"
+   },
+   "title": "A Beginner's Guide to Autonomous Robots",
+   "badge": "NVIDIA DLI",
+   "meta": [
+    "~1 hour",
+    "Free · no certificate"
+   ],
+   "why": "A one-hour overview of how autonomous robots perceive, plan, and act, and where simulation fits in.",
+   "url": "https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-OV-35+V1",
+   "details": [
+    "No robotics background needed. A rough idea of programming helps.",
+    "Needs a free NVIDIA account. The free DLI courses don't issue certificates."
+   ]
+  },
+  {
+   "at": {
+    "age": [
+     "16-22",
+     "adults"
+    ],
+    "level": "l1"
+   },
+   "title": "Brains, Minds & Machines: Robotics",
+   "badge": "MIT OpenCourseWare",
+   "meta": [
+    "2 lectures",
+    "Free"
+   ],
+   "why": "Two MIT researchers explain how they built a humanoid for the DARPA Robotics Challenge and how self-driving cars map the world.",
+   "url": "https://ocw.mit.edu/courses/res-9-003-brains-minds-and-machines-summer-course-summer-2015/video_galleries/unit-8--robotics/",
+   "details": [
+    "Lectures by Russ Tedrake (humanoid robots) and John Leonard (mapping and self-driving).",
+    "Good for seeing how real research robots fail and recover, beyond the polished demo videos."
+   ]
+  },
+  {
+   "at": {
+    "age": [
+     "16-22",
+     "adults"
+    ],
+    "level": "l2"
+   },
+   "title": "Build a Robot Buggy",
+   "badge": "Raspberry Pi Foundation",
+   "meta": [
+    "Step-by-step project",
+    "Free guide"
+   ],
+   "why": "Your first real mobile robot: a Raspberry Pi, two motors, and a few lines of Python.",
+   "url": "https://projects.raspberrypi.org/en/projects/build-a-buggy",
+   "details": [
+    "You need: a Raspberry Pi, a motor controller board, two motors with wheels, a chassis, and batteries.",
+    "Then add a distance sensor and make it avoid walls. That's the jump to autonomy."
+   ]
+  },
+  {
+   "at": {
+    "age": [
+     "16-22",
+     "adults"
+    ],
+    "level": "l3"
+   },
+   "title": "Modern Robotics",
+   "badge": "Northwestern · Lynch & Park",
+   "meta": [
+    "Free textbook + video lectures",
+    "Python library"
+   ],
+   "why": "The standard modern textbook on robot motion, kinematics, dynamics, planning, and control, with short video lectures.",
+   "url": "https://modernrobotics.northwestern.edu/",
+   "details": [
+    "You need: linear algebra and calculus. The book includes a linear algebra refresher.",
+    "The free preprint, videos, and code library are all on the site. The Coursera specialisation is optional.",
+    "Alternative: Stanford's CS223A lectures by Oussama Khatib, free on YouTube."
+   ]
+  },
+  {
+   "at": {
+    "age": "16-22",
+    "level": "l3"
+   },
+   "title": "ROS 2 Tutorials",
+   "badge": "Open Robotics",
+   "meta": [
+    "Official docs",
+    "Free · open source"
+   ],
+   "why": "Learn the Robot Operating System that most research and industry robots use, from nodes and topics to your own packages.",
+   "url": "https://docs.ros.org/en/jazzy/Tutorials.html",
+   "details": [
+    "Do the beginner tutorials in order, because each builds on the last.",
+    "You need: Ubuntu Linux (or a virtual machine) and basic Python or C++.",
+    "Links Jazzy, a long-term support release."
+   ]
+  },
+  {
+   "at": {
+    "age": "16-22",
+    "level": "l3"
+   },
+   "title": "Building a Mobile Robot",
+   "badge": "Articulated Robotics",
+   "meta": [
+    "23-video series",
+    "Free on YouTube"
+   ],
+   "why": "Follow one engineer building a real ROS 2 robot end to end: motors, lidar, camera, mapping, and navigation.",
+   "url": "https://www.youtube.com/playlist?list=PLunhqkrRNRhYAffV8JDiFOatQXuU-NnxT",
+   "details": [
+    "Do the ROS 2 tutorials first. This series assumes you know nodes and topics.",
+    "Early videos use an older ROS release, so expect small differences on newer versions.",
+    "The robot works in simulation (Gazebo) before the hardware build, so you can follow along without parts."
+   ]
+  },
+  {
+   "at": {
+    "age": "16-22",
+    "level": "l3"
+   },
+   "title": "Self-Driving Cars with Duckietown",
+   "badge": "ETH Zurich · edX",
+   "meta": [
+    "7 weeks",
+    "Free to audit"
+   ],
+   "why": "Program a small self-driving car through perception, control, and planning, in simulation or on a real Duckiebot.",
+   "url": "https://www.edx.org/learn/technology/eth-zurich-self-driving-cars-with-duckietown",
+   "details": [
+    "You need: basic Linux, Python, and Git, plus a computer running Ubuntu.",
+    "Free audit access on edX can be time-limited, so check the session dates before starting.",
+    "The real Duckiebot is optional. Everything can be done in simulation."
+   ]
+  },
+  {
+   "at": {
+    "age": "adults",
+    "level": "l3"
+   },
+   "title": "Robot Learning: A Tutorial",
+   "badge": "Hugging Face · Oxford",
+   "meta": [
+    "Free online tutorial",
+    "With LeRobot code"
+   ],
+   "why": "A clear, code-backed path through physical AI: classical robotics, reinforcement learning, imitation learning, and robot foundation models.",
+   "url": "https://lerobot-robot-learning-tutorial.hf.space/",
+   "details": [
+    "You need: comfortable Python and basic machine learning.",
+    "Hugging Face is turning it into a free Robotics Course. Units 0–2 are out, with RL and imitation learning coming."
+   ]
+  },
+  {
+   "at": {
+    "age": "adults",
+    "level": "l3"
+   },
+   "title": "LeRobot with the SO-101 Arm",
+   "badge": "Hugging Face",
+   "meta": [
+    "Open-source library",
+    "Free · low-cost 3D-printed arm"
+   ],
+   "why": "Teach a real robot arm a task by demonstrating it about 50 times, then train and run the policy yourself.",
+   "url": "https://huggingface.co/docs/lerobot/so101",
+   "details": [
+    "You need: an SO-101 kit (two arms: one you move, one that copies) and a computer with Python.",
+    "Safety: the leader arm takes a 7.4 V supply. Plugging in a 12 V supply can burn the motors.",
+    "There's a simulation path too if you want to learn the workflow before buying the arm."
+   ]
+  },
+  {
+   "at": {
+    "age": "adults",
+    "level": "l3"
+   },
+   "title": "Robotic Manipulation",
+   "badge": "MIT · Russ Tedrake",
+   "meta": [
+    "Free textbook + lectures",
+    "Colab notebooks"
+   ],
+   "why": "MIT's course on how robots perceive, grasp, and move objects, with every exercise runnable in the browser.",
+   "url": "https://manipulation.csail.mit.edu/",
+   "details": [
+    "You need: linear algebra, Python, and some exposure to machine learning.",
+    "Exercises use the Drake toolkit in free cloud notebooks.",
+    "Want more depth on locomotion and control? The same author's Underactuated Robotics is also free."
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "title": "How to use this guide",
+   "body": [
+    "Pick who is learning and where they are now. The cards are ordered: start with 01 and finish it before opening the next.",
+    "Next moves you up one level, then into the next age band. Full overview shows every cell at once, and Print gives you the whole table on paper."
+   ]
+  },
+  {
+   "title": "Simulate first, then buy hardware",
+   "body": [
+    "Every level here starts in a free simulator (VEXcode VR, Open Roberta, the micro:bit editors, Wokwi, Webots) so you can learn before spending anything.",
+    "Buy parts when a simulated project works and you want it real. A micro:bit or an Arduino-compatible board, a sensor starter kit, and two small motors cover most of Level 2.",
+    "Hardware teaches what simulators can't: friction, wobbly wheels, noisy sensors, and flat batteries. That frustration is the real lesson."
+   ]
+  },
+  {
+   "title": "What \"physical AI\" means",
+   "body": [
+    "Classical robotics programs every movement by hand, using kinematics, control, and planning. Physical AI lets robots learn behaviour from data: by trial and error (reinforcement learning), by copying demonstrations (imitation learning), or from large pretrained robot models.",
+    "You need both. The learning methods still sit on top of the classical foundations, which is why Modern Robotics and the Robot Learning Tutorial sit side by side at Level 3."
+   ]
+  },
+  {
+   "title": "When to move up a level",
+   "body": [
+    "Level 1 to 2: you can explain the sense-think-act loop, and you've made a simulated robot react to a sensor.",
+    "Level 2 to 3: you've built something physical that works, and you can write short Python programs without copying them."
+   ]
+  },
+  {
+   "title": "Safety and parents' notes",
+   "body": [
+    "Motors pinch, and lithium batteries can overheat if shorted or punctured. Under-12s should build with an adult and disconnect power before rewiring.",
+    "VEXcode VR, Open Roberta Lab, the micro:bit editors, and Wokwi all work without an account. Tinkercad accounts are 13+, or younger students can join through a teacher's class code."
+   ]
+  },
+  {
+   "title": "What \"free\" means here",
+   "body": [
+    "All of the learning material here is free. Hardware is not: the kits mentioned in each card's Details are the main cost.",
+    "Free audit access on edX can be time-limited, NVIDIA's free courses don't issue certificates, and VEXcode VR's Python mode needs a paid licence.",
+    "Links were checked in December 2026. If one has moved, search the course name on the provider's own site."
+   ]
+  }
+ ]
+}</script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var G = JSON.parse(document.getElementById('guide-data').textContent);
+      var RTL = document.documentElement.dir === 'rtl';
+      var PREFIX = 'fg-robots-map';
+
+      var UI_DEFAULTS = {
+        en: {
+          dark: 'Dark mode', light: 'Light mode',
+          overview: 'Full overview', back: 'Back to picker', print: 'Print',
+          open: 'Open →', next: 'Next', restart: 'Start over',
+          showing: 'Showing', for: 'for', one: 'item', many: 'items',
+          empty: 'Nothing listed here yet.', details: 'Details'
+        },
+        ar: {
+          dark: 'الوضع الداكن', light: 'الوضع الفاتح',
+          overview: 'النظرة الكاملة', back: 'العودة إلى الاختيار', print: 'طباعة',
+          open: 'افتح ←', next: 'التالي', restart: 'ابدأ من جديد',
+          showing: 'عرض', for: 'لـ', one: 'عنصر', many: 'عناصر',
+          empty: 'لا يوجد شيء هنا بعد.', details: 'تفاصيل'
+        }
+      };
+      var T = Object.assign({}, UI_DEFAULTS[G.lang === 'ar' ? 'ar' : 'en'], G.ui || {});
+      var ARROW = RTL ? ' ←' : ' →';
+
+      var STRIPES = ['sage', 'ochre', 'cobalt', 'terracotta'];
+      var axes = G.axes;
+      var stripeAxisId = G.stripeAxis || axes[axes.length - 1].id;
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function axisById(id) { for (var i = 0; i < axes.length; i++) if (axes[i].id === id) return axes[i]; return null; }
+      function optById(axis, id) { for (var i = 0; i < axis.options.length; i++) if (axis.options[i].id === id) return axis.options[i]; return null; }
+      function stripeOf(optId) {
+        var axis = axisById(stripeAxisId);
+        for (var i = 0; i < axis.options.length; i++) {
+          if (axis.options[i].id === optId) return 'var(--st-' + (axis.options[i].stripe || STRIPES[i % STRIPES.length]) + ')';
+        }
+        return 'var(--rule)';
+      }
+      function store(k, v) { try { localStorage.setItem(PREFIX + '-' + k, v); } catch (e) {} }
+      function load(k) { try { return localStorage.getItem(PREFIX + '-' + k); } catch (e) { return null; } }
+
+      /* ---- State: one selected option per axis, persisted ---- */
+      var sel = {};
+      axes.forEach(function (axis) {
+        var saved = load('axis-' + axis.id);
+        var fallback = (G['default'] && G['default'][axis.id]) || axis.options[0].id;
+        sel[axis.id] = saved && optById(axis, saved) ? saved : fallback;
+      });
+
+      function itemIn(item, axisId, optId) {
+        var v = item.at[axisId];
+        return Array.isArray(v) ? v.indexOf(optId) !== -1 : v === optId;
+      }
+      function itemsFor(selection) {
+        return G.items.filter(function (it) {
+          return axes.every(function (a) { return itemIn(it, a.id, selection[a.id]); });
+        });
+      }
+
+      /* ---- Theme ---- */
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeToggle');
+      function paintThemeBtn() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        themeBtn.textContent = dark ? T.light : T.dark;
+        themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      }
+      themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        store('theme', next);
+        paintThemeBtn();
+      });
+      paintThemeBtn();
+
+      /* ---- Overview toggle + print ---- */
+      var pickerView = document.getElementById('pickerView');
+      var overview = document.getElementById('overview');
+      var viewBtn = document.getElementById('viewToggle');
+      var overviewOpen = load('view') === 'overview';
+      function paintView() {
+        pickerView.classList.toggle('is-hidden', overviewOpen);
+        overview.classList.toggle('is-hidden', !overviewOpen);
+        viewBtn.classList.toggle('is-active', overviewOpen);
+        viewBtn.setAttribute('aria-expanded', overviewOpen ? 'true' : 'false');
+        viewBtn.textContent = overviewOpen ? T.back : T.overview;
+      }
+      viewBtn.addEventListener('click', function () {
+        overviewOpen = !overviewOpen;
+        store('view', overviewOpen ? 'overview' : 'picker');
+        paintView();
+      });
+      document.getElementById('printBtn').textContent = T.print;
+      document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+
+      /* Drawers print expanded, then return to how the reader left them. */
+      var reopen = [];
+      window.addEventListener('beforeprint', function () {
+        reopen = [];
+        document.querySelectorAll('details.drawer:not([open])').forEach(function (d) { d.open = true; reopen.push(d); });
+      });
+      window.addEventListener('afterprint', function () { reopen.forEach(function (d) { d.open = false; }); });
+
+      /* ---- Picker ---- */
+      var pickerEl = document.getElementById('picker');
+      pickerEl.innerHTML = axes.map(function (axis) {
+        var btns = axis.options.map(function (o) {
+          return '<button type="button" class="seg-btn" role="tab" data-axis="' + esc(axis.id) + '" data-opt="' + esc(o.id) + '">' +
+            esc(o.label) + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</button>';
+        }).join('');
+        return '<div class="picker-row"><span class="picker-label" id="lbl-' + esc(axis.id) + '">' + esc(axis.label) + '</span>' +
+          '<div class="segmented" role="tablist" aria-labelledby="lbl-' + esc(axis.id) + '" style="--cols:' + Math.min(axis.options.length, 6) + '">' +
+          btns + '</div></div>';
+      }).join('');
+
+      function syncPicker() {
+        pickerEl.querySelectorAll('.seg-btn').forEach(function (b) {
+          var on = sel[b.getAttribute('data-axis')] === b.getAttribute('data-opt');
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+          b.tabIndex = on ? 0 : -1;
+        });
+      }
+      function choose(axisId, optId) {
+        sel[axisId] = optId;
+        store('axis-' + axisId, optId);
+        syncPicker();
+        renderCards();
+      }
+      pickerEl.addEventListener('click', function (e) {
+        var b = e.target.closest('.seg-btn');
+        if (b) choose(b.getAttribute('data-axis'), b.getAttribute('data-opt'));
+      });
+      /* Arrow keys move within a segmented control (mirrored in RTL). */
+      pickerEl.addEventListener('keydown', function (e) {
+        var b = e.target.closest('.seg-btn');
+        if (!b || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+        var sibs = Array.prototype.slice.call(b.parentNode.children);
+        var step = (e.key === 'ArrowRight') !== RTL ? 1 : -1;
+        var nb = sibs[(sibs.indexOf(b) + step + sibs.length) % sibs.length];
+        choose(nb.getAttribute('data-axis'), nb.getAttribute('data-opt'));
+        nb.focus();
+        e.preventDefault();
+      });
+
+      /* ---- Cards ---- */
+      var cardsEl = document.getElementById('cards');
+      var statusEl = document.getElementById('status');
+      var nextBtn = document.getElementById('nextBtn');
+
+      function detailsHtml(d) {
+        if (!d) return '';
+        var body = Array.isArray(d)
+          ? '<ul>' + d.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
+          : '<p>' + esc(d) + '</p>';
+        return '<details class="drawer"><summary>' + esc(T.details) + '</summary>' + body + '</details>';
+      }
+
+      function cardHtml(it, idx) {
+        var meta = (it.badge ? '<span class="badge">' + esc(it.badge) + '</span>' : '') +
+          (it.meta || []).map(function (m, i) {
+            return (i || it.badge ? '<span aria-hidden="true">·</span>' : '') + '<span>' + esc(m) + '</span>';
+          }).join('');
+        var num = G.numbered ? '<span class="card-num">' + String(idx + 1).padStart(2, '0') + '</span>' : '';
+        return '<article class="card" style="--stripe:' + stripeOf(sel[stripeAxisId]) + '">' + num +
+          '<div class="card-body">' +
+            (meta ? '<div class="card-meta">' + meta + '</div>' : '') +
+            '<h2 class="card-title">' + esc(it.title) + '</h2>' +
+            '<p class="card-why">' + esc(it.why) + '</p>' +
+            detailsHtml(it.details) +
+          '</div>' +
+          '<a class="btn-open" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.open || T.open) + '</a>' +
+        '</article>';
+      }
+
+      /* Next walks the grid like an odometer: last axis first, then carry. */
+      function nextSelection() {
+        var next = Object.assign({}, sel);
+        for (var i = axes.length - 1; i >= 0; i--) {
+          var opts = axes[i].options;
+          var k = opts.findIndex(function (o) { return o.id === sel[axes[i].id]; });
+          if (k < opts.length - 1) { next[axes[i].id] = opts[k + 1].id; return next; }
+          next[axes[i].id] = opts[0].id;
+        }
+        return null; /* wrapped all the way: restart */
+      }
+
+      function renderCards() {
+        var items = itemsFor(sel);
+        var labels = axes.map(function (a) { return '<strong>' + esc(optById(a, sel[a.id]).label) + '</strong>'; }).join(' · ');
+        var noun = items.length === 1 ? (T.one) : (T.many);
+        statusEl.innerHTML = '<span class="dot" style="background:' + stripeOf(sel[stripeAxisId]) + '"></span><span>' +
+          esc(T.showing) + ' <strong>' + items.length + ' ' + esc(noun) + '</strong> ' + esc(T['for']) + ' ' + labels + '</span>';
+        cardsEl.innerHTML = items.length
+          ? items.map(cardHtml).join('')
+          : '<p class="mx-empty">' + esc(T.empty) + '</p>';
+
+        var n = nextSelection();
+        if (n) {
+          var changed = axes.filter(function (a) { return n[a.id] !== sel[a.id]; });
+          var lead = changed[0];
+          nextBtn.textContent = T.next + ': ' + optById(lead, n[lead.id]).label + ARROW;
+        } else {
+          nextBtn.textContent = T.restart + ARROW;
+        }
+      }
+      nextBtn.addEventListener('click', function () {
+        var n = nextSelection();
+        if (!n) { n = {}; axes.forEach(function (a) { n[a.id] = a.options[0].id; }); }
+        axes.forEach(function (a) { sel[a.id] = n[a.id]; store('axis-' + a.id, n[a.id]); });
+        syncPicker();
+        renderCards();
+        pickerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      /* ---- Overview matrix ---- */
+      function cellHtml(selection) {
+        var items = itemsFor(selection);
+        if (!items.length) return '<span class="mx-empty">—</span>';
+        return '<ul class="mx-list">' + items.map(function (it) {
+          var meta = [it.badge].concat(it.meta || []).filter(Boolean).slice(0, 2).join(' · ');
+          return '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a>' +
+            (meta ? '<span class="mx-meta">' + esc(meta) + '</span>' : '') + '</li>';
+        }).join('') + '</ul>';
+      }
+      function stripeStyle(axis, opt) {
+        return axis.id === stripeAxisId ? ' style="--stripe:' + stripeOf(opt.id) + '"' : '';
+      }
+      function renderMatrix() {
+        var table = document.getElementById('matrix');
+        var rowsAxis = axes[0];
+        var colsAxis = axes[1];
+        document.getElementById('overviewHeading').textContent = G.overviewTitle ||
+          (colsAxis ? T.overview + ' — ' + rowsAxis.label + ' × ' + colsAxis.label : T.overview);
+        var head, body;
+        if (colsAxis) {
+          table.classList.add('is-wide');
+          head = '<thead><tr><th scope="col">' + esc(rowsAxis.label) + '</th>' + colsAxis.options.map(function (c) {
+            return '<th scope="col"' + stripeStyle(colsAxis, c) + '>' + esc(c.label) + '</th>';
+          }).join('') + '</tr></thead>';
+          body = rowsAxis.options.map(function (r) {
+            return '<tr><th scope="row" class="row-head"' + stripeStyle(rowsAxis, r) + '>' + esc(r.label) +
+              (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') + '</th>' +
+              colsAxis.options.map(function (c) {
+                var s = {}; s[rowsAxis.id] = r.id; s[colsAxis.id] = c.id;
+                return '<td>' + cellHtml(s) + '</td>';
+              }).join('') + '</tr>';
+          }).join('');
+        } else {
+          head = '<thead><tr><th scope="col">' + esc(rowsAxis.label) + '</th><th scope="col">' + esc(T.many) + '</th></tr></thead>';
+          body = rowsAxis.options.map(function (r) {
+            var s = {}; s[rowsAxis.id] = r.id;
+            return '<tr><th scope="row" class="row-head"' + stripeStyle(rowsAxis, r) + '>' + esc(r.label) +
+              (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') + '</th><td>' + cellHtml(s) + '</td></tr>';
+          }).join('');
+        }
+        table.innerHTML = head + '<tbody>' + body + '</tbody>';
+      }
+
+      /* ---- Secondary notes, folded away ---- */
+      function renderNotes() {
+        if (!G.notes || !G.notes.length) return;
+        var el = document.getElementById('notes');
+        el.classList.remove('is-hidden');
+        el.innerHTML = G.notes.map(function (n) {
+          var paras = Array.isArray(n.body) ? n.body : [n.body];
+          return '<details class="drawer"><summary>' + esc(n.title) + '</summary>' +
+            paras.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</details>';
+        }).join('');
+      }
+
+      syncPicker();
+      renderCards();
+      renderMatrix();
+      renderNotes();
+      paintView();
+    })();
+  </script>
+<script>
+// Shared login gate — do not modify.
+function _login() {
+  var u = document.getElementById('loginUsername').value;
+  var p = document.getElementById('loginPassword').value;
+  if (u.toLowerCase() === 'ibrahim' && p === 'ibrahimwin') {
+    document.getElementById('loginView').style.display = 'none';
+  } else {
+    var err = document.getElementById('loginError');
+    err.style.display = 'block';
+    var inputs = [document.getElementById('loginUsername'), document.getElementById('loginPassword')];
+    inputs.forEach(function(el) {
+      el.style.borderColor = '#ef4444';
+      setTimeout(function() { el.style.borderColor = '#334155'; }, 1000);
+    });
+  }
+}
+document.getElementById('loginUsername').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') _login();
+});
+</script>
+</body>
+</html>
