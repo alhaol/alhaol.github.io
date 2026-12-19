@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Free courses and tools matched to your age and experience. Pick both, then start with card 01." />
+  <meta name="description" content="Free AI courses and tools for every age. Pick who&#x27;s learning and their level." />
   <title>AI Roadmap</title>
   <link rel="icon" type="image/png" href="../../assets/ibrahim-image-circle.png" />
   <script>
@@ -98,13 +98,13 @@
     .container { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
 
     /* ---- Masthead ------------------------------------------------------ */
+    .topbar { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.1rem; }
     .backlink {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--ink-muted);
       text-decoration: none;
-      margin-bottom: 1.1rem;
     }
     .backlink:hover { color: var(--ink); }
 
@@ -114,8 +114,8 @@
       align-items: flex-start;
       gap: 1.25rem;
       flex-wrap: wrap;
-      padding-bottom: 1.5rem;
-      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.4rem;
       border-bottom: 1px solid var(--rule);
     }
     .masthead-copy { max-width: 620px; }
@@ -130,7 +130,7 @@
     html[dir="rtl"] .kicker { letter-spacing: 0; }
     h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.85rem, 4.2vw, 2.65rem);
+      font-size: clamp(1.6rem, 4.2vw, 2.65rem);
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: -0.02em;
@@ -140,7 +140,7 @@
     .subtitle { margin: 0; color: var(--ink-muted); line-height: 1.5; }
     html[dir="rtl"] .subtitle { line-height: 1.8; }
 
-    .controls { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .controls { display: flex; gap: 0.4rem; margin-inline-start: auto; }
 
     .btn-subtle {
       appearance: none;
@@ -156,6 +156,8 @@
     }
     .btn-subtle:hover { border-color: var(--ink); background-color: var(--surface); }
     .btn-subtle.is-active { background-color: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn-icon { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 36px; }
+    .btn-icon svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
     /* ---- Picker -------------------------------------------------------- */
     .picker { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.4rem; }
@@ -190,9 +192,58 @@
       text-align: center;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .seg-btn small { display: block; font-weight: 400; font-size: 0.72rem; opacity: 0.85; margin-top: 0.1rem; }
     .seg-btn:hover { color: var(--ink); }
     .seg-btn.is-active { background-color: var(--accent); color: var(--accent-ink); }
+    .seg-sub { margin: 0; font-size: 0.86rem; color: var(--ink-muted); }
+    .seg-sub:empty { display: none; }
+
+    /* The progression axis reads as a path of numbered circles: you are here. */
+    .path {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(var(--n, 3), 1fr);
+      padding: 0.2rem 0 0.1rem;
+    }
+    .path::before, .path::after {
+      content: "";
+      position: absolute;
+      top: calc(0.2rem + 1.25rem - 1px);
+      height: 2px;
+      inset-inline-start: calc(50% / var(--n, 3));
+    }
+    .path::before { inset-inline-end: calc(50% / var(--n, 3)); background-color: var(--rule); }
+    .path::after { width: calc((100% - 100% / var(--n, 3)) * var(--p, 0)); background-color: var(--path-ink, var(--ink)); transition: width 0.2s ease; }
+    .step {
+      appearance: none;
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0 0.25rem;
+      font: 600 0.86rem/1.3 var(--font-sans);
+      color: var(--ink-muted);
+      text-align: center;
+    }
+    .step-ring {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      border: 2px solid var(--stripe);
+      background-color: var(--bg);
+      color: var(--stripe);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 700 1.1rem/1 var(--font-serif);
+    }
+    .step:hover { color: var(--ink); }
+    .step.is-active { color: var(--ink); }
+    .step.is-active .step-ring { background-color: var(--stripe); color: var(--bg); }
 
     .status {
       display: flex;
@@ -262,6 +313,16 @@
     }
     html[dir="rtl"] .card-title { font-size: 1.3rem; line-height: 1.5; }
     .card-why { margin: 0; font-size: 0.94rem; color: var(--ink-muted); line-height: 1.5; }
+    .start-tag {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stripe, var(--ink));
+      margin-bottom: 0.2rem;
+    }
+    html[dir="rtl"] .start-tag { letter-spacing: 0; font-size: 0.82rem; }
     html[dir="rtl"] .card-why { line-height: 1.8; }
 
     .btn-open {
@@ -367,9 +428,33 @@
     /* ---- Responsive --------------------------------------------------- */
     @media (max-width: 760px) {
       .container { padding: 1.4rem 1rem 3rem; }
-      .segmented { grid-template-columns: repeat(min(var(--cols, 3), 2), 1fr); }
-      .card { flex-direction: column; align-items: stretch; gap: 0.85rem; }
-      .card-num { align-self: auto; }
+      .segmented { grid-template-columns: repeat(min(var(--cols, 3), 4), 1fr); }
+      .seg-btn { padding: 0.55rem 0.3rem; font-size: 0.82rem; }
+      .btn-icon .lbl { display: none; }
+      .btn-icon { padding: 0.45rem 0.6rem; }
+      /* Phone card: number beside the text, the Open button full width underneath */
+      .card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.85rem 0.75rem; padding: 1rem 1.1rem; }
+      .card > .card-body:first-child { grid-column: 1 / -1; }
+      .card .btn-open { grid-column: 1 / -1; }
+      /* Overview stacks into a list on a phone: one block per row, cells labelled */
+      table.matrix.is-wide { min-width: 0; }
+      .matrix thead { display: none; }
+      .matrix, .matrix tbody, .matrix tr, .matrix th, .matrix td { display: block; width: auto; }
+      .matrix tr { border-bottom: 1px solid var(--rule); }
+      .matrix tbody tr:last-child { border-bottom: none; }
+      .matrix th.row-head { width: auto; background-color: var(--bg); border-inline-end: none; }
+      .matrix td { border-inline-end: none; }
+      .matrix td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--stripe, var(--ink-muted));
+        margin-bottom: 0.4rem;
+      }
+      .card-num { font-size: 1.25rem; min-width: 0; padding-top: 0.15rem; }
       .btn-open { width: 100%; }
     }
 
@@ -405,7 +490,6 @@
   </style>
 </head>
 <body>
-
 <!-- LOGIN OVERLAY (do not modify — shared site-wide access gate, see CLAUDE.md) -->
 <div id="loginView" style="position:fixed;inset:0;z-index:9999;background:#030712;display:flex;align-items:center;justify-content:center;padding:1rem">
   <div style="width:100%;max-width:360px;background:rgba(15,23,42,0.95);border:1px solid rgba(255,255,255,0.08);border-radius:1.25rem;padding:2rem;box-shadow:0 25px 50px -12px rgba(0,0,0,0.8)">
@@ -440,17 +524,19 @@
   </div>
 </div>
   <main class="container">
-    <a class="backlink" href="../../links/">← Apps</a>
+    <div class="topbar">
+      <a class="backlink" href="../../links/">← Apps</a>
+      <div class="controls">
+        <button type="button" class="btn-subtle btn-icon" id="themeToggle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"></path></svg><span class="lbl"></span></button>
+        <button type="button" class="btn-subtle btn-icon" id="viewToggle" aria-expanded="false" aria-controls="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"></rect><rect x="13" y="4" width="7" height="7" rx="1"></rect><rect x="4" y="13" width="7" height="7" rx="1"></rect><rect x="13" y="13" width="7" height="7" rx="1"></rect></svg><span class="lbl"></span></button>
+        <button type="button" class="btn-subtle btn-icon" id="printBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5"></path><rect x="4" y="9" width="16" height="7" rx="1"></rect><path d="M7 14h10v6H7z"></path></svg><span class="lbl"></span></button>
+      </div>
+    </div>
     <header class="masthead">
       <div class="masthead-copy">
         
         <h1>AI Roadmap: Where to Start Learning AI</h1>
-        <p class="subtitle">Free courses and tools matched to your age and experience. Pick both, then start with card 01.</p>
-      </div>
-      <div class="controls">
-        <button type="button" class="btn-subtle" id="themeToggle"></button>
-        <button type="button" class="btn-subtle" id="viewToggle" aria-expanded="false" aria-controls="overview"></button>
-        <button type="button" class="btn-subtle" id="printBtn"></button>
+        <p class="subtitle">Free AI courses and tools for every age. Pick who&#x27;s learning and their level.</p>
       </div>
     </header>
 
@@ -475,7 +561,7 @@
  "lang": "en",
  "title": "AI Roadmap",
  "headline": "AI Roadmap: Where to Start Learning AI",
- "subtitle": "Free courses and tools matched to your age and experience. Pick both, then start with card 01.",
+ "subtitle": "Free AI courses and tools for every age. Pick who's learning and their level.",
  "numbered": true,
  "ui": {
   "one": "free resource",
@@ -516,19 +602,22 @@
      "id": "l1",
      "label": "Level 1: No-Code",
      "sub": "Understand what AI is",
-     "stripe": "sage"
+     "stripe": "sage",
+     "short": "No-Code"
     },
     {
      "id": "l2",
      "label": "Level 2: Hands-On",
      "sub": "Train and use models",
-     "stripe": "ochre"
+     "stripe": "ochre",
+     "short": "Hands-On"
     },
     {
      "id": "l3",
      "label": "Level 3: Code-First",
      "sub": "Build it in Python",
-     "stripe": "cobalt"
+     "stripe": "cobalt",
+     "short": "Code-First"
     }
    ]
   }
@@ -1159,14 +1248,14 @@
         en: {
           dark: 'Dark mode', light: 'Light mode',
           overview: 'Full overview', back: 'Back to picker', print: 'Print',
-          open: 'Open →', next: 'Next', restart: 'Start over',
+          open: 'Open →', next: 'Next', restart: 'Start over', start: 'Start here',
           showing: 'Showing', for: 'for', one: 'item', many: 'items',
           empty: 'Nothing listed here yet.', details: 'Details'
         },
         ar: {
           dark: 'الوضع الداكن', light: 'الوضع الفاتح',
           overview: 'النظرة الكاملة', back: 'العودة إلى الاختيار', print: 'طباعة',
-          open: 'افتح ←', next: 'التالي', restart: 'ابدأ من جديد',
+          open: 'افتح ←', next: 'التالي', restart: 'ابدأ من جديد', start: 'ابدأ من هنا',
           showing: 'عرض', for: 'لـ', one: 'عنصر', many: 'عناصر',
           empty: 'لا يوجد شيء هنا بعد.', details: 'تفاصيل'
         }
@@ -1216,9 +1305,15 @@
       /* ---- Theme ---- */
       var root = document.documentElement;
       var themeBtn = document.getElementById('themeToggle');
+      /* Icon buttons: the label is visible on wide screens and is the accessible name everywhere. */
+      function label(btn, text) {
+        btn.querySelector('.lbl').textContent = text;
+        btn.setAttribute('aria-label', text);
+        btn.title = text;
+      }
       function paintThemeBtn() {
         var dark = root.getAttribute('data-theme') === 'dark';
-        themeBtn.textContent = dark ? T.light : T.dark;
+        label(themeBtn, dark ? T.light : T.dark);
         themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
       }
       themeBtn.addEventListener('click', function () {
@@ -1239,14 +1334,14 @@
         overview.classList.toggle('is-hidden', !overviewOpen);
         viewBtn.classList.toggle('is-active', overviewOpen);
         viewBtn.setAttribute('aria-expanded', overviewOpen ? 'true' : 'false');
-        viewBtn.textContent = overviewOpen ? T.back : T.overview;
+        label(viewBtn, overviewOpen ? T.back : T.overview);
       }
       viewBtn.addEventListener('click', function () {
         overviewOpen = !overviewOpen;
         store('view', overviewOpen ? 'overview' : 'picker');
         paintView();
       });
-      document.getElementById('printBtn').textContent = T.print;
+      label(document.getElementById('printBtn'), T.print);
       document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
 
       /* Drawers print expanded, then return to how the reader left them. */
@@ -1259,23 +1354,44 @@
 
       /* ---- Picker ---- */
       var pickerEl = document.getElementById('picker');
+      /* The progression (stripe) axis is a path of numbered circles; any other axis is a segmented row.
+         Either way the chosen option's one-line meaning sits underneath. */
       pickerEl.innerHTML = axes.map(function (axis) {
-        var btns = axis.options.map(function (o) {
-          return '<button type="button" class="seg-btn" role="tab" data-axis="' + esc(axis.id) + '" data-opt="' + esc(o.id) + '">' +
-            esc(o.label) + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</button>';
+        var isPath = axis.id === stripeAxisId;
+        var btns = axis.options.map(function (o, i) {
+          var a = ' role="tab" data-axis="' + esc(axis.id) + '" data-opt="' + esc(o.id) + '"';
+          if (isPath) {
+            return '<button type="button" class="step"' + a + ' style="--stripe:' + stripeOf(o.id) + '">' +
+              '<span class="step-ring" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(o.short || o.label) + '</span></button>';
+          }
+          return '<button type="button" class="seg-btn"' + a + '>' +
+            esc(o.short || o.label) + '</button>';
         }).join('');
+        var box = isPath
+          ? '<div class="path" role="tablist" aria-labelledby="lbl-' + esc(axis.id) + '" style="--n:' + axis.options.length + '">'
+          : '<div class="segmented" role="tablist" aria-labelledby="lbl-' + esc(axis.id) + '" style="--cols:' + Math.min(axis.options.length, 6) + '">';
         return '<div class="picker-row"><span class="picker-label" id="lbl-' + esc(axis.id) + '">' + esc(axis.label) + '</span>' +
-          '<div class="segmented" role="tablist" aria-labelledby="lbl-' + esc(axis.id) + '" style="--cols:' + Math.min(axis.options.length, 6) + '">' +
-          btns + '</div></div>';
+          box + btns + '</div><p class="seg-sub" data-sub="' + esc(axis.id) + '"></p></div>';
       }).join('');
 
       function syncPicker() {
-        pickerEl.querySelectorAll('.seg-btn').forEach(function (b) {
+        pickerEl.querySelectorAll('[data-opt]').forEach(function (b) {
           var on = sel[b.getAttribute('data-axis')] === b.getAttribute('data-opt');
           b.classList.toggle('is-active', on);
           b.setAttribute('aria-selected', on ? 'true' : 'false');
           b.tabIndex = on ? 0 : -1;
         });
+        axes.forEach(function (axis) {
+          var o = optById(axis, sel[axis.id]);
+          pickerEl.querySelector('[data-sub="' + axis.id + '"]').textContent = o.sub || '';
+        });
+        var path = pickerEl.querySelector('.path');
+        if (path) {
+          var axis = axisById(stripeAxisId);
+          var k = axis.options.findIndex(function (o) { return o.id === sel[stripeAxisId]; });
+          path.style.setProperty('--p', axis.options.length > 1 ? k / (axis.options.length - 1) : 0);
+          path.style.setProperty('--path-ink', stripeOf(sel[stripeAxisId]));
+        }
       }
       function choose(axisId, optId) {
         sel[axisId] = optId;
@@ -1284,12 +1400,12 @@
         renderCards();
       }
       pickerEl.addEventListener('click', function (e) {
-        var b = e.target.closest('.seg-btn');
+        var b = e.target.closest('[data-opt]');
         if (b) choose(b.getAttribute('data-axis'), b.getAttribute('data-opt'));
       });
       /* Arrow keys move within a segmented control (mirrored in RTL). */
       pickerEl.addEventListener('keydown', function (e) {
-        var b = e.target.closest('.seg-btn');
+        var b = e.target.closest('[data-opt]');
         if (!b || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
         var sibs = Array.prototype.slice.call(b.parentNode.children);
         var step = (e.key === 'ArrowRight') !== RTL ? 1 : -1;
@@ -1312,14 +1428,16 @@
         return '<details class="drawer"><summary>' + esc(T.details) + '</summary>' + body + '</details>';
       }
 
-      function cardHtml(it, idx) {
+      function cardHtml(it, idx, all) {
+        var total = all.length;
         var meta = (it.badge ? '<span class="badge">' + esc(it.badge) + '</span>' : '') +
           (it.meta || []).map(function (m, i) {
             return (i || it.badge ? '<span aria-hidden="true">·</span>' : '') + '<span>' + esc(m) + '</span>';
           }).join('');
         var num = G.numbered ? '<span class="card-num">' + String(idx + 1).padStart(2, '0') + '</span>' : '';
+        var start = G.numbered && idx === 0 && total > 1 ? '<span class="start-tag">' + esc(T.start) + '</span>' : '';
         return '<article class="card" style="--stripe:' + stripeOf(sel[stripeAxisId]) + '">' + num +
-          '<div class="card-body">' +
+          '<div class="card-body">' + start +
             (meta ? '<div class="card-meta">' + meta + '</div>' : '') +
             '<h2 class="card-title">' + esc(it.title) + '</h2>' +
             '<p class="card-why">' + esc(it.why) + '</p>' +
@@ -1343,10 +1461,10 @@
 
       function renderCards() {
         var items = itemsFor(sel);
-        var labels = axes.map(function (a) { return '<strong>' + esc(optById(a, sel[a.id]).label) + '</strong>'; }).join(' · ');
         var noun = items.length === 1 ? (T.one) : (T.many);
-        statusEl.innerHTML = '<span class="dot" style="background:' + stripeOf(sel[stripeAxisId]) + '"></span><span>' +
-          esc(T.showing) + ' <strong>' + items.length + ' ' + esc(noun) + '</strong> ' + esc(T['for']) + ' ' + labels + '</span>';
+        /* The choice is already visible in the picker, so the status line only counts. */
+        statusEl.innerHTML = '<span class="dot" style="background:' + stripeOf(sel[stripeAxisId]) + '"></span><span><strong>' +
+          items.length + ' ' + esc(noun) + '</strong></span>';
         cardsEl.innerHTML = items.length
           ? items.map(cardHtml).join('')
           : '<p class="mx-empty">' + esc(T.empty) + '</p>';
@@ -1399,7 +1517,7 @@
               (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') + '</th>' +
               colsAxis.options.map(function (c) {
                 var s = {}; s[rowsAxis.id] = r.id; s[colsAxis.id] = c.id;
-                return '<td>' + cellHtml(s) + '</td>';
+                return '<td data-label="' + esc(c.label) + '"' + stripeStyle(colsAxis, c) + '>' + cellHtml(s) + '</td>';
               }).join('') + '</tr>';
           }).join('');
         } else {
