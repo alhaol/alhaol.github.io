@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محطات الحفظ العشر — من الصفر إلى الإتقان</title>
-<meta name="description" content="عشر عادات من المحاظر الشنقيطية لحفظ القرآن الكريم وتثبيته، لكل منها خطوة تطبّقها الليلة وشرح مختصر لسبب نجاحها.">
+<meta name="description" content="عشر عادات من المحاظر الشنقيطية لحفظ القرآن الكريم وتثبيته، في خريطة مرئية سهلة التذكّر.">
 <link rel="icon" type="image/png" href="../../assets/ibrahim-image-circle.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script>
   // Apply the saved theme before first paint, so dark mode never flashes light
   (function () {
@@ -21,7 +21,7 @@
 <style>
   :root {
     --paper: #f8f3e7;
-    --paper-2: #f1e9d6;
+    --paper-2: #f0e7d3;
     --card: #fffcf5;
     --ink: #2a2116;
     --muted: #625340;
@@ -31,8 +31,15 @@
     --on-green: #fffcf5;
     --gold: #b48c3c;
     --gold-ink: #7a5c1c;
+    --gold-light: #e6c675;
     --wood: #6b4a2b;
     --erased: #e6d8b9;
+    /* the four moments of the day */
+    --ph1: #0f4c3a;
+    --ph2: #9a6620;
+    --ph3: #8f4a2e;
+    --ph4: #2e4c73;
+    --on-ph: #ffffff;
     color-scheme: light;
   }
   [data-theme="dark"] {
@@ -47,8 +54,14 @@
     --on-green: #0e1a15;
     --gold: #c9a75a;
     --gold-ink: #dcbf7a;
+    --gold-light: #e6c675;
     --wood: #8d6c49;
     --erased: #2b3631;
+    --ph1: #82c7a5;
+    --ph2: #dcae62;
+    --ph3: #e3957a;
+    --ph4: #94b4e0;
+    --on-ph: #101512;
     color-scheme: dark;
   }
 
@@ -56,34 +69,29 @@
   html { -webkit-text-size-adjust: 100%; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.8;
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif; font-size: 1.0625rem; line-height: 1.8;
   }
   h1, h2, h3 { font-family: 'Amiri', 'Noto Naskh Arabic', 'Times New Roman', serif; font-weight: 700; line-height: 1.4; margin: 0; }
   p { margin: 0; }
   a { color: var(--green); }
   .quran { font-family: 'Amiri Quran', 'Amiri', serif; }
-  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  .wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
   .muted { color: var(--muted); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ph-before { --ph: var(--ph1); }
+  .ph-during { --ph: var(--ph2); }
+  .ph-after  { --ph: var(--ph3); }
+  .ph-weekly { --ph: var(--ph4); }
 
-  /* Buttons */
   .btn {
-    font: inherit; font-weight: 700; font-size: 1rem;
-    min-height: 44px; padding: .5rem 1.1rem;
-    border-radius: 10px; border: 1px solid var(--line);
-    background: var(--card); color: var(--ink);
-    cursor: pointer;
+    font: inherit; font-weight: 700; font-size: 1rem; min-height: 44px; padding: .45rem 1.1rem;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
   }
   .btn:hover { border-color: var(--gold); }
   .btn-primary { background: var(--green); color: var(--on-green); border-color: var(--green); }
-  .btn-primary:hover { border-color: var(--green); opacity: .92; }
-  .btn:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible, .w:focus-visible {
-    outline: 3px solid var(--gold); outline-offset: 2px;
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible, .w:focus-visible, .node:focus-visible, .tile:focus-visible {
+    outline: 3px solid var(--gold); outline-offset: 3px;
   }
 
   /* Top bar */
@@ -94,85 +102,108 @@
   .count { font-size: .95rem; font-weight: 700; color: var(--green); white-space: nowrap; }
   .theme-btn { min-height: 40px; min-width: 40px; padding: 0 .6rem; font-size: 1.1rem; }
 
-  /* Hero */
-  .hero { padding: 2.75rem 0 1.5rem; }
-  .kicker { color: var(--gold-ink); font-weight: 700; font-size: .95rem; }
-  .hero h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); margin: .5rem 0 .9rem; color: var(--green); }
-  .hero .lede { font-size: 1.15rem; color: var(--muted); }
-  .rule { width: 3rem; height: 2px; background: var(--gold); margin-top: 1.5rem; border: 0; }
+  /* Intro: a plain title, so the wheel is on the first phone screen */
+  .intro { text-align: center; padding: 1.5rem 0 0; }
+  .intro h1 { font-size: clamp(1.7rem, 6vw, 2.2rem); color: var(--green); }
+  .intro p { color: var(--muted); font-size: 1.05rem; }
 
-  /* Start here */
-  .start { background: var(--card); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: 12px; padding: 1.4rem 1.5rem; margin: 1rem 0 1.5rem; }
-  .start h2 { font-size: 1.5rem; margin-bottom: .5rem; }
-  .start ol { margin: 0 0 1.1rem; padding-inline-start: 1.4rem; }
-  .start li { margin: .3rem 0; }
-  .start .row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
-  .start .note { font-size: .9rem; }
-
-  /* Progress rail */
-  .rail { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 2rem; padding: 0; list-style: none; }
-  .rail a {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 2.5rem; height: 2.5rem; border-radius: 50%;
-    border: 1px solid var(--line); background: var(--card);
-    color: var(--ink); text-decoration: none; font-weight: 700;
+  /* Wheel + panel */
+  .explore { display: grid; gap: 2rem; padding: 1.25rem 0 1rem; align-items: start; }
+  @media (min-width: 960px) {
+    .explore { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+    .wheel-col { position: sticky; top: 4.5rem; }
   }
-  .rail a.done { background: var(--green); border-color: var(--green); color: var(--on-green); }
-  .rail a.next { border: 2px solid var(--gold); }
-
-  /* Stations */
-  .stations { list-style: none; margin: 0; padding: 0; }
-  .station {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 1.5rem; margin-bottom: 1.25rem; scroll-margin-top: 4.5rem;
+  .wheel { position: relative; width: 100%; max-width: 470px; aspect-ratio: 1; margin: 0 auto 1.25rem; scroll-margin-top: 5rem; }
+  .wheel svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .emblem {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 33%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--gold);
+    background-color: #0f4c3a; color: #fdfaf3; text-align: center; font: inherit; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: .4rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23c89b3c' stroke-opacity='.3' stroke-width='1'%3E%3Crect x='11' y='11' width='18' height='18'/%3E%3Crect x='11' y='11' width='18' height='18' transform='rotate(45 20 20)'/%3E%3C/g%3E%3C/svg%3E");
   }
-  .station.is-done { border-inline-start: 3px solid var(--green); }
-  .st-head { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
-  .st-num {
-    flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%;
-    border: 1.5px solid var(--gold); color: var(--green);
+  .emblem:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+  .emblem .e-ico { font-size: clamp(1.4rem, 5vw, 2.1rem); line-height: 1.2; }
+  .emblem .t { font-family: 'Amiri', serif; font-weight: 700; color: var(--gold-light); font-size: clamp(.9rem, 2.8vw, 1.2rem); line-height: 1.35; }
+  .emblem .s { font-size: clamp(.62rem, 1.9vw, .78rem); color: #cfe2d7; font-weight: 700; }
+  .node {
+    position: absolute; transform: translate(-50%, -50%); width: 15.5%; aspect-ratio: 1; padding: 0;
+    border-radius: 50%; border: 2.5px solid var(--ph); background: var(--card); color: var(--ink);
+    display: flex; align-items: center; justify-content: center; cursor: pointer; font: inherit;
+    transition: transform .15s ease;
+  }
+  .node:hover { transform: translate(-50%, -50%) scale(1.07); }
+  .node .ico { font-size: clamp(1.1rem, 3.8vw, 1.7rem); line-height: 1; }
+  .node .num {
+    position: absolute; top: -5px; inset-inline-start: -5px; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+    background: var(--ph); color: var(--on-ph); font-size: .72rem; font-weight: 800; line-height: 1;
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Amiri', serif; font-weight: 700; font-size: 1.45rem; line-height: 1;
   }
-  .station.is-done .st-num { background: var(--green); border-color: var(--green); color: var(--on-green); }
-  .st-kicker { font-size: .85rem; color: var(--muted); }
-  .station h3 { font-size: 1.65rem; color: var(--ink); }
-  .st-tag { color: var(--muted); }
+  .node .lbl {
+    position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px;
+    white-space: nowrap; font-weight: 700; font-size: clamp(.68rem, 2.2vw, .85rem); color: var(--ink); line-height: 1.5;
+    background: var(--paper); padding: 0 .3rem; border-radius: 4px;
+  }
+  .node.active { background: var(--ph); transform: translate(-50%, -50%) scale(1.12); }
+  .node.active .num { background: var(--gold); color: #1f1a10; }
+  .node.active .lbl { color: var(--ph); }
+  .node.done::after {
+    content: '✓'; position: absolute; bottom: -4px; inset-inline-end: -4px; width: 1.25rem; height: 1.25rem; border-radius: 50%;
+    background: var(--green); color: var(--on-green); font-size: .72rem; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--paper);
+  }
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1rem; list-style: none; margin: 0; padding: 0; font-size: .92rem; font-weight: 700; }
+  .legend li { display: flex; align-items: center; gap: .4rem; }
+  .legend i { width: .8rem; height: .8rem; border-radius: 50%; background: var(--ph); display: inline-block; }
 
-  .tonight { background: var(--green-soft); border-radius: 10px; padding: 1rem 1.15rem; }
-  .label { font-size: .85rem; font-weight: 700; color: var(--green); margin-bottom: .2rem; }
-  .tonight p:last-child { font-size: 1.12rem; }
+  .panel { scroll-margin-top: 4.5rem; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--ph); border-radius: 14px; padding: 1.4rem 1.5rem; }
+  .p-head { display: flex; gap: 1rem; align-items: center; }
+  .p-icon {
+    flex: none; width: 4.25rem; height: 4.25rem; border-radius: 16px; background: var(--paper-2);
+    border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 2.2rem;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .15rem; }
+  .chip { font-size: .8rem; font-weight: 700; padding: 0 .6rem; border-radius: 999px; border: 1px solid var(--line); line-height: 1.9; }
+  .chip.ph { background: var(--ph); color: var(--on-ph); border-color: var(--ph); }
+  .p-title { font-size: clamp(1.6rem, 4.5vw, 2rem); }
+  .p-key {
+    font-family: 'Amiri', serif; font-size: 1.35rem; font-weight: 700; color: var(--ph);
+    border-inline-start: 3px solid var(--gold); padding-inline-start: .75rem; margin: 1rem 0;
+  }
+  .tonight { background: var(--green-soft); border-radius: 10px; padding: .85rem 1.1rem; display: flex; gap: .75rem; align-items: flex-start; }
+  .tonight .moon { font-size: 1.4rem; line-height: 1.6; }
+  .label { font-size: .82rem; font-weight: 800; color: var(--green); }
+  .tonight p:last-child { font-size: 1.1rem; }
 
-  details { border-top: 1px solid var(--line); margin-top: 1rem; }
+  details { border-top: 1px solid var(--line); margin-top: .9rem; }
   summary {
     list-style: none; cursor: pointer; font-weight: 700; color: var(--green);
-    padding: .75rem 0 .5rem; display: flex; align-items: center; gap: .5rem;
+    padding: .7rem 0 .45rem; display: flex; align-items: center; gap: .5rem;
   }
   summary::-webkit-details-marker { display: none; }
   summary::before { content: '+'; width: 1.1rem; text-align: center; font-size: 1.2rem; line-height: 1; }
   details[open] > summary::before { content: '−'; }
-  .why h4 { margin: .5rem 0 .15rem; font-size: .95rem; color: var(--gold-ink); }
-  .why p { margin-bottom: .5rem; }
-
-  .st-foot { display: flex; justify-content: flex-end; margin-top: 1rem; }
+  .why { display: grid; gap: .5rem; padding-bottom: .4rem; }
+  .why div { display: flex; gap: .6rem; align-items: baseline; }
+  .why b { flex: none; font-size: .8rem; color: var(--gold-ink); min-width: 3.6rem; }
+  .p-foot { display: flex; gap: .5rem; margin-top: 1.1rem; }
+  .p-foot .done-btn { flex: 1; }
   .done-btn[aria-pressed="true"] { background: var(--green); color: var(--on-green); border-color: var(--green); }
 
-  /* Tool: erase board */
-  .tool { padding-bottom: .5rem; }
-  .tool .hint { font-size: .95rem; color: var(--muted); margin-bottom: .75rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
-  .chips .btn { min-height: 38px; padding: .3rem .85rem; font-size: .95rem; }
-  .chips .btn.on { background: var(--green); color: var(--on-green); border-color: var(--green); }
-  .custom { display: flex; gap: .5rem; margin-bottom: 1rem; }
+  /* Tools */
+  .hint { font-size: .92rem; color: var(--muted); margin-bottom: .7rem; }
+  .pick { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .75rem; }
+  .pick .btn { min-height: 38px; padding: .25rem .85rem; font-size: .95rem; }
+  .pick .btn.on { background: var(--green); color: var(--on-green); border-color: var(--green); }
+  .custom { display: flex; gap: .5rem; margin-bottom: .9rem; }
   input[type="text"], select {
     font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
-    border: 1px solid var(--line); border-radius: 10px; padding: .55rem .8rem; min-height: 44px; width: 100%;
+    border: 1px solid var(--line); border-radius: 10px; padding: .5rem .8rem; min-height: 44px; width: 100%;
   }
   .custom input { flex: 1; min-width: 0; }
   .board {
-    background: var(--paper-2); border: 2px solid var(--wood); border-radius: 12px;
-    padding: 1.5rem 1.1rem; text-align: center; color: var(--ink);
-    font-size: clamp(1.45rem, 4.6vw, 2rem); line-height: 2.4; margin-bottom: 1rem;
+    background: var(--paper-2); border: 2px solid var(--wood); border-radius: 12px; padding: 1.25rem 1rem;
+    text-align: center; color: var(--ink); font-size: clamp(1.4rem, 4.2vw, 1.85rem); line-height: 2.4; margin-bottom: .9rem;
   }
   .w { padding: 0 .15rem; border-radius: 6px; cursor: pointer; position: relative; }
   .w:hover { background: rgba(127, 100, 50, .1); }
@@ -184,52 +215,83 @@
   .mark { color: var(--gold-ink); font-size: .85em; cursor: default; }
   .actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
 
-  /* Tool: word splitter */
-  .split-word { text-align: center; font-size: clamp(2rem, 7vw, 2.6rem); color: var(--green); margin: .5rem 0 0; }
-  .split-ref { text-align: center; font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
-  .fingers { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-bottom: .75rem; }
-  .finger { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .6rem .3rem; }
-  .finger .n { font-size: .8rem; color: var(--muted); font-weight: 700; }
-  .finger .t { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.6rem; font-weight: 400; line-height: 1.9; }
+  .split-word { text-align: center; font-size: clamp(2rem, 7vw, 2.6rem); color: var(--green); }
+  .split-ref { text-align: center; font-size: .85rem; color: var(--muted); margin-bottom: .8rem; }
+  .fingers { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-bottom: .7rem; }
+  .finger { display: flex; flex-direction: column; align-items: center; padding: .5rem .3rem; }
+  .finger .n { font-size: 1.1rem; line-height: 1.2; }
+  .finger .t { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.55rem; font-weight: 400; line-height: 1.9; }
   .finger.on { background: var(--green); border-color: var(--green); color: var(--on-green); }
-  .finger.on .n { color: var(--on-green); }
-  .finger-note { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem; min-height: 3.2rem; }
+  .finger-note { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: .65rem 1rem; min-height: 3rem; font-size: .98rem; }
 
-  /* Tool: 7-day review */
-  .days { list-style: none; margin: 0 0 .5rem; padding: 0; }
-  .days li { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
-  .days li:last-child { border-bottom: 0; }
-  .days .d { font-weight: 700; min-width: 5.5rem; }
-  .chip { font-size: .85rem; font-weight: 700; padding: .1rem .6rem; border-radius: 999px; border: 1px solid var(--line); line-height: 1.8; }
-  .chip.new { background: var(--green); color: var(--on-green); border-color: var(--green); }
-  .chip.sat { border: 1.5px solid var(--gold); color: var(--gold-ink); }
+  /* 7-day review as stacked pages */
+  .stack-chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: .4rem; align-items: end; margin-bottom: .6rem; }
+  .col { display: flex; flex-direction: column-reverse; gap: 3px; }
+  .blk { height: 1.15rem; border-radius: 4px; background: var(--paper-2); border: 1px solid var(--line); }
+  .blk.new { background: var(--green); border-color: var(--green); }
+  .blk.sat { background: var(--gold); border-color: var(--gold); }
+  .col .d { text-align: center; font-size: .75rem; font-weight: 700; color: var(--muted); margin-top: .2rem; line-height: 1.4; }
+  .keyrow { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .85rem; font-weight: 700; }
+  .keyrow span { display: flex; align-items: center; gap: .35rem; }
+  .keyrow i { width: .9rem; height: .9rem; border-radius: 3px; display: inline-block; border: 1px solid var(--line); }
 
-  /* Tool: fami bi-shawq */
-  table { width: 100%; border-collapse: collapse; font-size: .98rem; }
-  th, td { text-align: start; padding: .55rem .4rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
-  th { font-size: .85rem; color: var(--muted); font-weight: 700; }
-  td.l { font-family: 'Amiri', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold-ink); text-align: center; width: 2.5rem; }
-  tr.today td { background: var(--green-soft); }
-  .today-tag { display: inline-block; margin-inline-start: .35rem; font-size: .75rem; font-weight: 700; padding: 0 .5rem; border-radius: 999px; background: var(--green); color: var(--on-green); }
+  /* fami bi-shawq as seven letter tiles */
+  .week { position: relative; width: 100%; max-width: 300px; aspect-ratio: 1; margin: .25rem auto 1rem; }
+  .week svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .wd {
+    position: absolute; transform: translate(-50%, -50%); width: 19%; aspect-ratio: 1; padding: 0; border-radius: 50%;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--gold-ink); cursor: pointer;
+    font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(1.3rem, 5vw, 1.7rem); line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .wd .dn {
+    position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 1px;
+    font-family: 'Tajawal', sans-serif; font-size: .68rem; font-weight: 700; color: var(--muted); white-space: nowrap; line-height: 1.4;
+  }
+  .wd.today { background: var(--green); border-color: var(--green); color: var(--on-green); }
+  .wd.on { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .wd:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .week-c { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48%; text-align: center; line-height: 1.45; }
+  .week-c .d { font-weight: 800; font-size: .85rem; color: var(--muted); }
+  .week-c .f { font-family: 'Amiri', serif; font-weight: 700; font-size: 1.15rem; color: var(--green); }
+  .week-c .c { font-size: .8rem; color: var(--muted); }
+  .fami-word { text-align: center; font-family: 'Amiri', serif; font-size: 1.5rem; font-weight: 700; color: var(--green); margin-bottom: .4rem; }
 
-  /* Commitment card */
-  .section-title { font-size: 1.6rem; margin: 2.25rem 0 .4rem; }
-  .pledge { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; }
-  .field { margin-bottom: .9rem; }
-  .field label { display: block; font-weight: 700; font-size: .95rem; margin-bottom: .3rem; }
+  /* The day at a glance */
+  .section-title { font-size: clamp(1.5rem, 4vw, 1.9rem); text-align: center; margin-top: 2.5rem; }
+  .section-sub { text-align: center; color: var(--muted); margin: .2rem 0 1.25rem; }
+  .day { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); }
+  .phase { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--ph); border-radius: 12px; padding: 1rem; }
+  .phase h3 { font-size: 1.3rem; color: var(--ph); display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .phase h3 small { font-family: 'Tajawal', sans-serif; font-size: .8rem; font-weight: 800; background: var(--ph); color: var(--on-ph); border-radius: 999px; padding: 0 .6rem; line-height: 1.9; }
+  .tiles { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .4rem; }
+  .tile {
+    width: 100%; display: flex; align-items: center; gap: .65rem; text-align: start; font: inherit; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: .45rem .65rem; cursor: pointer;
+  }
+  .tile:hover { border-color: var(--ph); }
+  .tile .e { font-size: 1.45rem; line-height: 1; }
+  .tile .tt { display: block; font-weight: 800; line-height: 1.5; }
+  .tile .k { display: block; font-size: .85rem; color: var(--muted); line-height: 1.5; }
+  .tile.done .tt::after { content: ' ✓'; color: var(--green); }
+
+  /* Pledge + sources */
+  .narrow { max-width: 46rem; margin: 0 auto; }
+  .pledge { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; display: grid; gap: .9rem; }
+  .pledge .row { display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; }
+  .field label { display: block; font-weight: 700; font-size: .92rem; margin-bottom: .25rem; }
   .pledge-preview {
     border-inline-start: 3px solid var(--gold); background: var(--paper); border-radius: 8px;
-    padding: 1rem 1.15rem; font-family: 'Amiri', serif; font-size: 1.3rem; line-height: 1.9; margin-bottom: 1rem;
+    padding: .9rem 1.1rem; font-family: 'Amiri', serif; font-size: 1.3rem; line-height: 1.9;
   }
   .pledge-preview b { color: var(--green); }
-
-  .sources { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 1.5rem; margin-top: 1.25rem; }
+  .sources { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 1.4rem; margin-top: 1.25rem; }
   .sources details { border-top: 0; margin: 0; }
-  .sources ul { margin: .25rem 0 1rem; padding-inline-start: 1.2rem; font-size: .92rem; }
+  .sources ul { margin: .25rem 0 1rem; font-size: .9rem; }
   .sources li { margin: .3rem 0; }
   .sources .ltr { direction: ltr; text-align: left; padding-left: 1.2rem; padding-right: 0; }
 
-  footer { margin: 2.5rem 0 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; font-size: .92rem; }
+  footer { margin: 2.5rem auto 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; font-size: .92rem; }
   .reset { background: none; border: 0; padding: .4rem 0; font: inherit; font-size: .92rem; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
   .reset.confirm { color: #b3261e; font-weight: 700; }
   [data-theme="dark"] .reset.confirm { color: #f2b8b5; }
@@ -243,23 +305,24 @@
 
   @media (max-width: 560px) {
     .wrap { padding: 0 1rem; }
-    .station, .pledge { padding: 1.15rem; }
-    .station h3 { font-size: 1.45rem; }
+    .panel, .pledge { padding: 1.1rem; }
     .fingers { grid-template-columns: repeat(2, 1fr); }
     .topbar .name { display: none; }
     .topbar .wrap { justify-content: space-between; }
+    .pledge .row { grid-template-columns: 1fr; }
+    .p-foot .nav-btn span { display: none; }
   }
 
   @media print {
-    .topbar, .rail, .start .row, .tool-details, .st-foot, .pledge, footer, .toast { display: none !important; }
-    body { background: #fff; color: #000; font-size: 12pt; }
-    .station { break-inside: avoid; border: 1px solid #999; }
-    .tonight { background: #f2f2f2; }
+    .topbar, .panel, .pledge, .sources, footer, .toast, #loginView { display: none !important; }
+    body { background: #fff; }
+    .explore { display: block; }
+    .wheel-col { position: static; }
+    .phase, .tile { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
-
 <!-- LOGIN OVERLAY (do not modify — shared site-wide access gate, see CLAUDE.md) -->
 <div id="loginView" style="position:fixed;inset:0;z-index:9999;background:#030712;display:flex;align-items:center;justify-content:center;padding:1rem">
   <div style="width:100%;max-width:360px;background:rgba(15,23,42,0.95);border:1px solid rgba(255,255,255,0.08);border-radius:1.25rem;padding:2rem;box-shadow:0 25px 50px -12px rgba(0,0,0,0.8)">
@@ -293,7 +356,6 @@
     </div>
   </div>
 </div>
-
 <header class="topbar">
   <div class="wrap">
     <a class="back" href="../../links/">→ التطبيقات</a>
@@ -303,82 +365,105 @@
   </div>
 </header>
 
+
 <main class="wrap">
-  <section class="hero">
-    <p class="kicker">من منهج المحاظر الشنقيطية · مع ما يقوله علم الذاكرة</p>
-    <h1>كيف تحفظ أمٌّ في خيمةٍ بلا إنترنت القرآنَ كاملاً؟</h1>
-    <p class="lede">في محاظر موريتانيا يحفظ الطلاب القرآن على ألواح خشبية، بعادات بسيطة توارثوها قروناً. هذه عشر منها، لكلٍّ خطوة واحدة تطبّقها الليلة، وشرح قصير لسبب نجاحها.</p>
-    <hr class="rule">
+  <section class="intro">
+    <h1>محطات الحفظ العشر</h1>
+    <p>اختر محطة، وطبّقها الليلة.</p>
   </section>
-
-  <section class="start" aria-labelledby="start-title">
-    <h2 id="start-title">ابدأ من هنا</h2>
-    <ol>
-      <li>اقرأ المحطة التالية، وطبّق «ما تفعله الليلة» فقط: خطوة واحدة لا أكثر.</li>
-      <li>كرّرها أياماً حتى تصير عادة، ثم اضغط «طبّقتُها».</li>
-      <li>لا تستعجل: محطة جديدة كل أسبوع تكفي.</li>
-    </ol>
-    <div class="row">
-      <a class="btn btn-primary" id="continue-btn" href="#s1" style="text-decoration:none;display:inline-flex;align-items:center">ابدأ بالمحطة ١</a>
-      <span class="note muted">تقدّمك محفوظ على هذا الجهاز فقط.</span>
+  <div class="explore">
+    <div class="wheel-col">
+      <div class="wheel" id="wheel">
+        <svg id="spokes" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <button type="button" class="emblem" id="emblem" aria-label="اعرض تفاصيل المحطة المختارة">
+          <span class="e-ico" id="e-ico" aria-hidden="true"></span>
+          <span class="t" id="e-title"></span>
+          <span class="s" id="emblem-p">٠ / ١٠</span>
+        </button>
+      </div>
+      <ul class="legend" id="legend"></ul>
     </div>
-  </section>
 
-  <nav aria-label="المحطات العشر">
-    <ol class="rail" id="rail"></ol>
-  </nav>
+    <section class="panel" id="panel" aria-live="polite">
+      <div class="p-head">
+        <span class="p-icon" id="p-icon" aria-hidden="true"></span>
+        <div>
+          <div class="chips"><span class="chip" id="p-num"></span><span class="chip ph" id="p-phase"></span></div>
+          <h2 class="p-title" id="p-title"></h2>
+        </div>
+      </div>
+      <p class="p-key" id="p-key"></p>
+      <div class="tonight">
+        <span class="moon" aria-hidden="true">🌙</span>
+        <div><p class="label">الليلة</p><p id="p-tonight"></p></div>
+      </div>
+      <details id="p-tool"><summary id="p-tool-label">جرّب الآن</summary><div id="tool-slot"></div></details>
+      <details>
+        <summary>لماذا ينجح؟</summary>
+        <div class="why">
+          <div><b>المحضرة</b><p id="p-heritage"></p></div>
+          <div><b>علم الذاكرة</b><p id="p-science"></p></div>
+        </div>
+      </details>
+      <div class="p-foot">
+        <button type="button" class="btn nav-btn" id="prev-btn" aria-label="المحطة السابقة">→ <span>السابقة</span></button>
+        <button type="button" class="btn done-btn" id="done-btn" aria-pressed="false">طبّقتُها</button>
+        <button type="button" class="btn nav-btn" id="next-btn" aria-label="المحطة التالية"><span>التالية</span> ←</button>
+      </div>
+    </section>
+  </div>
 
-  <ol class="stations" id="stations"></ol>
+  <h2 class="section-title">يومك مع المحطات</h2>
+  <p class="section-sub">كل محطة في وقتها</p>
+  <div class="day" id="day"></div>
 
-  <h2 class="section-title" id="pledge-title">التزام الليلة</h2>
-  <p class="muted" style="margin-bottom:1rem">اختر المحطة والسورة، وانسخ الرسالة لتشاركها مع من يعينك عليها.</p>
-  <section class="pledge" aria-labelledby="pledge-title">
-    <div class="field">
-      <label for="p-station">المحطة التي سأطبّقها</label>
-      <select id="p-station"></select>
-    </div>
-    <div class="field">
-      <label for="p-surah">السورة</label>
-      <input type="text" id="p-surah" value="سورة الكهف" maxlength="60">
-    </div>
-    <p class="pledge-preview" id="p-preview"></p>
-    <button type="button" class="btn btn-primary" id="p-copy">انسخ الرسالة</button>
-  </section>
+  <div class="narrow">
+    <h2 class="section-title">التزام الليلة</h2>
+    <p class="section-sub">انسخه وشاركه مع من يعينك</p>
+    <section class="pledge" aria-label="التزام الليلة">
+      <div class="row">
+        <div class="field"><label for="p-station">المحطة</label><select id="p-station"></select></div>
+        <div class="field"><label for="p-surah">السورة</label><input type="text" id="p-surah" value="سورة الكهف" maxlength="60"></div>
+      </div>
+      <p class="pledge-preview" id="p-preview"></p>
+      <div><button type="button" class="btn btn-primary" id="p-copy">انسخ الرسالة</button></div>
+    </section>
 
-  <section class="sources">
-    <details>
-      <summary>عن المصادر وحدود الشرح</summary>
-      <p>العادات العشر مأخوذة من وصف طريقة المحاظر الشنقيطية في الحفظ. أما الشروح العلمية فتقريب مبسّط لأفكار معروفة في علم النفس المعرفي، وليست دراسات أُجريت على المحاظر نفسها. ومن أصول هذه الأفكار:</p>
-      <ul class="ltr">
-        <li>Sparrow, B., Liu, J., &amp; Wegner, D. M. (2011). Google effects on memory. <i>Science</i>, 333(6043), 776–778.</li>
-        <li>Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. In <i>Metacognition: Knowing about Knowing</i>. MIT Press.</li>
-        <li>Roediger, H. L., &amp; Karpicke, J. D. (2006). Test-enhanced learning. <i>Psychological Science</i>, 17(3), 249–255.</li>
-        <li>Koriat, A., &amp; Bjork, R. A. (2005). Illusions of competence in monitoring one's knowledge during study. <i>JEP: Learning, Memory, and Cognition</i>, 31(2), 187–194.</li>
-        <li>Ebbinghaus, H. (1885). <i>Über das Gedächtnis</i> (the forgetting curve).</li>
-      </ul>
-    </details>
-  </section>
+    <section class="sources">
+      <details>
+        <summary>المصادر</summary>
+        <p>الشروح العلمية تقريب مبسّط لأفكار معروفة في علم النفس المعرفي، لا دراسات على المحاظر نفسها.</p>
+        <ul class="ltr">
+          <li>Sparrow, B., Liu, J., &amp; Wegner, D. M. (2011). Google effects on memory. <i>Science</i>, 333(6043), 776–778.</li>
+          <li>Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. In <i>Metacognition: Knowing about Knowing</i>. MIT Press.</li>
+          <li>Roediger, H. L., &amp; Karpicke, J. D. (2006). Test-enhanced learning. <i>Psychological Science</i>, 17(3), 249–255.</li>
+          <li>Koriat, A., &amp; Bjork, R. A. (2005). Illusions of competence in monitoring one's knowledge during study. <i>JEP: Learning, Memory, and Cognition</i>, 31(2), 187–194.</li>
+          <li>Ebbinghaus, H. (1885). <i>Über das Gedächtnis</i> (the forgetting curve).</li>
+        </ul>
+      </details>
+    </section>
 
-  <footer>
-    <span class="muted">محطات الحفظ العشر · من الصفر إلى الإتقان</span>
-    <button type="button" class="reset" id="reset-btn">مسح التقدم</button>
-  </footer>
+    <footer>
+      <span class="muted">محطات الحفظ العشر · من الصفر إلى الإتقان</span>
+      <button type="button" class="reset" id="reset-btn">مسح التقدم</button>
+    </footer>
+  </div>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<!-- Practice tools: moved into their stations at load -->
-<div hidden>
-  <div class="tool" id="tool-eraser">
-    <p class="hint">اختر سورة أو اكتب وِردك، ثم امسح كلمة كلمة وأنت تسمّع. اضغط أي كلمة لإخفائها أو إظهارها.</p>
-    <div class="chips" id="verse-chips">
+<!-- Practice tools: the selected station's tool is moved into the panel -->
+<div hidden id="tool-store">
+  <div id="tool-eraser">
+    <p class="hint">اضغط «امسح كلمة» وسمّع، أو اضغط أي كلمة.</p>
+    <div class="pick" id="verse-chips">
       <button type="button" class="btn on" data-verse="inshirah">الشرح</button>
       <button type="button" class="btn" data-verse="ikhlas">الإخلاص</button>
       <button type="button" class="btn" data-verse="asr">العصر</button>
     </div>
     <div class="custom">
       <label for="custom-text" class="sr-only">نص مخصص</label>
-      <input type="text" id="custom-text" placeholder="أو الصق آيات وِردك هنا">
+      <input type="text" id="custom-text" placeholder="أو الصق وِردك هنا">
       <button type="button" class="btn" id="btn-load">اعرض</button>
     </div>
     <div class="board quran" id="board" aria-label="لوح الحفظ"></div>
@@ -389,27 +474,28 @@
     </div>
   </div>
 
-  <div class="tool" id="tool-splitter">
-    <p class="hint">اختر كلمة، ثم اضغط الأصابع بالترتيب لترى كل مقطع وطريقة نطقه.</p>
-    <div class="chips" id="split-chips"></div>
+  <div id="tool-splitter">
+    <div class="pick" id="split-chips"></div>
     <p class="split-word quran" id="split-word"></p>
     <p class="split-ref" id="split-ref"></p>
     <div class="fingers" id="fingers"></div>
     <p class="finger-note" id="finger-note" aria-live="polite"></p>
   </div>
 
-  <div class="tool" id="tool-snowball">
-    <p class="hint">كل يوم: صفحة جديدة، وقبلها مراجعة ما حفظته منذ السبت. تتبّع صفحة السبت (بالإطار الذهبي): ترافقك حتى الجمعة.</p>
-    <ol class="days" id="days"></ol>
+  <div id="tool-snowball">
+    <div class="stack-chart" id="stack-chart" role="img" aria-label="كل يوم صفحة جديدة فوق مراجعة الأيام السابقة، وصفحة السبت تبقى معك حتى الجمعة"></div>
+    <div class="keyrow">
+      <span><i style="background:var(--green);border-color:var(--green)"></i>جديد اليوم</span>
+      <span><i style="background:var(--gold);border-color:var(--gold)"></i>صفحة السبت</span>
+      <span><i style="background:var(--paper-2)"></i>مراجعة</span>
+    </div>
   </div>
 
-  <div class="tool" id="tool-fami">
-    <p class="hint">بداية كل حزب أول حرف من «فَمِي بِشَوْقٍ». الصف المظلّل هو حزب اليوم.</p>
-    <div style="overflow-x:auto">
-      <table>
-        <thead><tr><th>الحرف</th><th>اليوم</th><th>يبدأ من</th><th>إلى</th></tr></thead>
-        <tbody id="fami-body"></tbody>
-      </table>
+  <div id="tool-fami">
+    <p class="fami-word">فَمِي بِشَوْقٍ</p>
+    <div class="week" id="week">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" style="stroke:var(--line);stroke-width:.8;stroke-dasharray:2 2"/></svg>
+      <div class="week-c" aria-live="polite"><p class="d" id="wk-day"></p><p class="f" id="wk-from"></p><p class="c" id="wk-count"></p></div>
     </div>
   </div>
 </div>
@@ -419,107 +505,88 @@
   'use strict';
 
   // ---------- Data ----------
+  const PHASES = {
+    before: { name: 'قبل الحفظ', verb: 'جهّز' },
+    during: { name: 'أثناء الحفظ', verb: 'ابنِ' },
+    after:  { name: 'بعد الحفظ', verb: 'ثبّت' },
+    weekly: { name: 'كل أسبوع', verb: 'اجمع' }
+  };
+
   const stationsData = [
-    {
-      id: 1, title: 'اللوح الخشبي', tag: 'وِرد واحد أمامك، وكل شيء آخر بعيد',
-      tonight: 'اكتب وِرد الليلة (من ٥ إلى ١٠ آيات) على ورقة مستقلة أو سبورة صغيرة، ثم أغلق المصحف وضع الهاتف في غرفة أخرى حتى تنتهي.',
-      heritage: 'في المحضرة الشنقيطية لا يُحفظ القرآن من مصحف مفتوح بكل صفحاته، بل يُعزل وِرد اليوم فقط على لوح خشبي واحد يعيش معه الطالب طوال يومه.',
-      science: 'وجدت بيتسي سبارو وزملاؤها (٢٠١١) أن الناس حين يتوقعون بقاء المعلومة متاحة لهم يتذكرون مكانها أكثر مما يتذكرون مضمونها. وحين يكون أمامك وِرد اليوم وحده، بلا مصدر سهل ترجع إليه، يلزمك أن تحفظه هو.'
-    },
-    {
-      id: 2, title: 'الغسل والمحو', tag: 'امسح وأنت تسمّع', tool: 'eraser', toolLabel: 'جرّب لوح المحو',
-      tonight: 'بعد أن تقرأ الوِرد مرات، امسح كلمة واحدة وسمّع الآية كاملة، ثم امسح الثانية وسمّع، حتى تسمّع اللوح كله ممسوحاً.',
-      heritage: 'قبل الانتقال إلى لوح جديد يبدأ الطالب بمسح الآيات تدريجياً بالماء والطين الأبيض وهو يسمّعها غيباً، حتى ترسخ صورتها في ذاكرته.',
-      science: 'يسمّي عالم النفس روبرت بيورك هذا «الصعوبة المرغوبة»: الاسترجاع الذي يكلّفك جهداً، كاستدعاء كلمة لم تعد تراها، يثبّت الحفظ أكثر من إعادة القراءة المريحة.'
-    },
-    {
-      id: 3, title: 'التهجئة على الأصابع', tag: 'لا تخمّن الكلمة الطويلة', tool: 'splitter', toolLabel: 'جرّب تقطيع كلمة',
-      tonight: 'حين تمرّ بكلمة طويلة مثل «فَأَسْقَيْنَاكُمُوهُ»، قسّمها على أصابعك مقطعاً مقطعاً، وانطق كل مقطع بوضوح قبل أن تصل الكلمة.',
-      heritage: 'لا يقرأ طلاب المحضرة الكلمات الطويلة بالتخمين السريع، بل يفككونها حرفاً حرفاً ومقطعاً مقطعاً على الأصابع حتى تُنطق بدقة تامة.',
-      science: 'القارئ المستعجل يتعرّف الكلمة من شكلها العام ويخمّن باقيها، فتمرّ الأخطاء الصغيرة في الحروف والحركات دون أن يلحظها. تقطيع الكلمة يبطئ القراءة عمداً ويجعل كل حرف مقصوداً.'
-    },
-    {
-      id: 4, title: 'العقدة والمسمار', tag: 'صِل نهاية الآية ببداية التي تليها',
-      tonight: 'اربط آخر ثلاث كلمات من كل آية بأول ثلاث كلمات من الآية التي بعدها، وردّدها في نَفَس واحد خمس مرات.',
-      heritage: 'لمنع التوقف عند رؤوس الآيات، يربط الشناقطة آخر الآية («العقدة») بأول الآية التالية («المسمار») في نَفَس واحد.',
-      science: 'كل جزء تحفظه يصير إشارة تستدعي ما بعده، وهذا ما يسمّيه علماء النفس «التعلّم التسلسلي». والموضع الذي لم تُربط فيه النهاية بالبداية هو غالباً حيث تتوقف وتتردد.'
-    },
-    {
-      id: 5, title: 'قاعدة البرودة', tag: 'اختبر حفظك بعد أن يبرد',
-      tonight: 'بعد أن تحفظ، اترك الوِرد ساعتين أو ثلاثاً دون أن تنظر إليه، ثم سمّعه غيباً. ما يصمد بعد هذا الفاصل هو المحفوظ فعلاً.',
-      heritage: 'الحفظ فور الانتهاء منه يُسمّى «حفظاً حاراً» وهو مخادع؛ أما الاختبار الحقيقي فهو «الحفظ البارد» بعد مرور ساعات.',
-      science: 'التسميع بعد الحفظ مباشرة يقيس ما بقي في الذاكرة القريبة، فيمنحك ثقة زائدة. الاختبار بعد فاصل زمني يكشف ما ثبت حقاً، والاسترجاع المتباعد نفسه يقوّي التثبيت.'
-    },
-    {
-      id: 6, title: 'نظام الإمحاح', tag: 'راجع القريب قبل الجديد', tool: 'snowball', toolLabel: 'شاهد أسبوع المراجعة',
-      tonight: 'قبل أن تحفظ جديداً، سمّع محفوظ الأيام السبعة الماضية متصلاً، ثم ابدأ وِرد اليوم.',
-      heritage: 'الإمحاح هو سحب محفوظ الأيام السبعة السابقة يومياً متصلاً، ككرة الثلج، قبل الشروع في أي حفظ جديد.',
-      science: 'يهبط منحنى النسيان، كما رسمه إبنغهاوس، بسرعة في الأيام الأولى بعد الحفظ. المراجعة اليومية للمحفوظ القريب تعترضه قبل أن يهبط، فإذا مرّ الأسبوع صار المحفوظ أثبت.'
-    },
-    {
-      id: 7, title: 'الميزان الصوتي', tag: 'إيقاع ثابت يكشف الخطأ',
-      tonight: 'اختر لتلاوتك نغمة وإيقاعاً ثابتين في المد والغنة، والتزمهما في كل مرة، خصوصاً في الآيات المتشابهة.',
-      heritage: 'يُضبط المحفوظ في المحضرة بنبرة موزونة وميزان ثابت للمد والغنة والنبر، فلا تسقط كلمة ولا تُزاد.',
-      science: 'الإيقاع الثابت يجعل التلاوة نمطاً متوقعاً؛ فإذا سقطت كلمة أو زيدت اختلّ الوزن، وأحسست بالخلل قبل أن تعرف موضعه. ولهذا يحفظ الناس الكلام الموزون أسهل من النثر.'
-    },
-    {
-      id: 8, title: 'التحزيب السباعي «فمي بشوق»', tag: 'قسّم المراجعة بسور كاملة', tool: 'fami', toolLabel: 'جدول الأحزاب السبعة',
-      tonight: 'حين يكبر محفوظك، وزّع مراجعته على سبعة أيام بسور كاملة لا بعدد الصفحات. كلمة «فمي بشوق» تحفظ لك بدايات الأحزاب السبعة.',
-      heritage: 'رُوي أن الصحابة كانوا يحزّبون القرآن في سبعة أيام بسور كاملة، وتجمع بدايات أحزابهم كلمة «فمي بشوق»: الفاتحة، المائدة، يونس، بنو إسرائيل (الإسراء)، الشعراء، الصافات، ق.',
-      science: 'تقسيم المادة إلى وحدات ذات معنى يحفظ سياقها ويسهّل استرجاعها، أما التقسيم بعدد الصفحات فقد يقطع القصة أو الحجة في منتصفها.'
-    },
-    {
-      id: 9, title: 'العرض والمدارسة', tag: 'اسمع من غيرك ما لا تسمعه من نفسك',
-      tonight: 'سمّع وِردك لقرين أو قريب، أو سجّل صوتك ثم استمع إليه والمصحف مفتوح، وضع علامة بالقلم الرصاص عند كل خطأ أو تردد.',
-      heritage: 'لا يُعدّ اللوح محفوظاً حتى يُعرض على شيخ أو قرين يصحّح ما قد يغفل عنه الحافظ وهو يقرأ لنفسه.',
-      science: 'ألفة العين بالنص وسرعة التلاوة توهمانك بالإتقان، وهذا ما يسمّيه الباحثون «وهم الكفاءة». المستمع الخارجي، أو التسجيل، يلتقط ما تغفل عنه حين تقرأ لنفسك.'
-    },
-    {
-      id: 10, title: 'يوم السرد الكبير', tag: 'يوم في الأسبوع بلا جديد',
-      tonight: 'خصّص يوماً في الأسبوع بلا أي حفظ جديد، وسمّع فيه السورة أو الجزء كاملاً دفعة واحدة.',
-      heritage: 'تخصص المحاظر يوماً في الأسبوع بلا حفظ جديد لسرد المحفوظ كاملاً، وتلحيم أجزائه في بناء واحد.',
-      science: 'السرد المتصل يربط المقاطع اليومية بعضها ببعض، ويكشف المواضع الضعيفة التي لا تظهر حين تراجع كل مقطع وحده.'
-    }
+    { id: 1, icon: '🪵', short: 'اللوح', title: 'اللوح الخشبي', phase: 'before', key: 'وِرد واحد، لا شاشة',
+      tonight: 'اكتب من ٥ إلى ١٠ آيات على ورقة وحدها، وأبعد المصحف والهاتف.',
+      heritage: 'يُعزل وِرد اليوم على لوح خشبي واحد يعيش معه الطالب يومه كله.',
+      science: 'حين نعرف أن المعلومة متاحة نتذكّر مكانها لا مضمونها (سبارو ٢٠١١).' },
+    { id: 2, icon: '🧽', short: 'المحو', title: 'الغسل والمحو', phase: 'after', key: 'امسح لتتذكّر', tool: 'eraser', toolLabel: 'جرّب لوح المحو',
+      tonight: 'امسح كلمة وسمّع الآية، ثم التالية، حتى يُمسح اللوح كله.',
+      heritage: 'يُغسل اللوح بالماء والطين والطالب يسمّع ما يُمحى غيباً.',
+      science: 'الاسترجاع المُجهِد يثبّت أكثر من إعادة القراءة: «الصعوبة المرغوبة» (بيورك).' },
+    { id: 3, icon: '🖐️', short: 'التهجئة', title: 'التهجئة على الأصابع', phase: 'during', key: 'قطّع ولا تخمّن', tool: 'splitter', toolLabel: 'جرّب تقطيع كلمة',
+      tonight: 'قطّع كل كلمة طويلة على أصابعك، وانطق المقاطع قبل وصلها.',
+      heritage: 'تُفكّك الكلمة الطويلة على الأصابع مقطعاً مقطعاً حتى تُنطق بدقة.',
+      science: 'العين المستعجلة تخمّن الكلمة من شكلها، فيمرّ الخطأ دون انتباه.' },
+    { id: 4, icon: '🔗', short: 'العقدة', title: 'العقدة والمسمار', phase: 'during', key: 'اربط الآخر بالأول',
+      tonight: 'ردّد آخر ٣ كلمات من الآية مع أول ٣ من التالية في نَفَس واحد.',
+      heritage: 'تُربط «العقدة» (آخر الآية) بـ«المسمار» (أول التالية) فلا يقف الحافظ.',
+      science: 'كل مقطع محفوظ يصير إشارة تستدعي ما بعده: «التعلّم التسلسلي».' },
+    { id: 5, icon: '❄️', short: 'البرودة', title: 'قاعدة البرودة', phase: 'after', key: 'اختبر بعد ساعات',
+      tonight: 'اترك الوِرد ساعتين أو ثلاثاً، ثم سمّعه غيباً.',
+      heritage: 'الحفظ الحارّ مخادع؛ الامتحان الحقيقي هو الحفظ البارد بعد ساعات.',
+      science: 'التسميع بعد فاصل يكشف ما ثبت فعلاً، ويقوّيه (أثر الاختبار).' },
+    { id: 6, icon: '🐫', short: 'الإمحاح', title: 'نظام الإمحاح', phase: 'before', key: 'سبعة أيام قبل الجديد', tool: 'snowball', toolLabel: 'شاهد أسبوع المراجعة',
+      tonight: 'قبل الجديد، سمّع محفوظ الأيام السبعة الماضية متصلاً.',
+      heritage: 'الإمحاح: سحب محفوظ سبعة أيام كل يوم ككرة الثلج.',
+      science: 'النسيان أسرع ما يكون في الأيام الأولى، والمراجعة اليومية تعترضه (إبنغهاوس).' },
+    { id: 7, icon: '🎵', short: 'الميزان', title: 'الميزان الصوتي', phase: 'during', key: 'إيقاع واحد ثابت',
+      tonight: 'التزم نغمة وإيقاعاً ثابتين في المدّ والغنّة كل مرة.',
+      heritage: 'يُضبط المحفوظ بنبرة موزونة فلا تسقط كلمة ولا تُزاد.',
+      science: 'الإيقاع الثابت يجعل أي نقص أو زيادة نشازاً تسمعه فوراً.' },
+    { id: 8, icon: '📖', short: 'فمي بشوق', title: 'التحزيب السباعي', phase: 'weekly', key: 'سور كاملة في ٧ أيام', tool: 'fami', toolLabel: 'الأحزاب السبعة',
+      tonight: 'حين يكبر محفوظك، راجعه في سبعة أيام بسور كاملة.',
+      heritage: '«فمي بشوق» بدايات أحزاب سبعة رُوي أن الصحابة ختموا بها كل أسبوع.',
+      science: 'التقسيم بوحدات ذات معنى يحفظ السياق ويسهّل الاسترجاع.' },
+    { id: 9, icon: '👂', short: 'العرض', title: 'العرض والمدارسة', phase: 'after', key: 'سمّع لغيرك',
+      tonight: 'سمّع لقرين، أو سجّل صوتك وراجعه والمصحف مفتوح.',
+      heritage: 'لا يُعدّ اللوح محفوظاً حتى يُعرض على شيخ أو قرين.',
+      science: 'ألفة النص توهم بالإتقان («وهم الكفاءة»)، والأذن الخارجية تكشفه.' },
+    { id: 10, icon: '🦅', short: 'السرد', title: 'يوم السرد الكبير', phase: 'weekly', key: 'يوم بلا جديد',
+      tonight: 'يوم في الأسبوع بلا جديد: سمّع السورة أو الجزء دفعة واحدة.',
+      heritage: 'يوم السرد: يُتلى المحفوظ كله متصلاً لتلحيم أجزائه.',
+      science: 'السرد المتصل يربط المقاطع ويكشف المواضع الضعيفة.' }
   ];
 
   const splitterExamples = [
-    {
-      word: 'فَأَسْقَيْنَاكُمُوهُ', ref: 'سورة الحجر، الآية ٢٢',
+    { word: 'فَأَسْقَيْنَاكُمُوهُ', ref: 'الحجر ٢٢',
       parts: [
-        { text: 'فَأَسْقَيْنَا', note: 'الفاء للعطف + الفعل الماضي (أَسْقَيْنَا) بنبرة واضحة.' },
-        { text: 'كُمُ', note: 'ضمير المخاطبين (كُمُ) بضم الميم للوصل.' },
-        { text: 'و', note: 'واو الإشباع المتولدة عن ضمة الميم، وتُمدّ حركتين.' },
-        { text: 'هُ', note: 'هاء الضمير المضمومة (هُ) لتُكمل الكلمة بلا خطف.' }
-      ]
-    },
-    {
-      word: 'أَنُلْزِمُكُمُوهَا', ref: 'سورة هود، الآية ٢٨',
+        { text: 'فَأَسْقَيْنَا', note: 'الفاء + الفعل (أَسْقَيْنَا).' },
+        { text: 'كُمُ', note: 'ضمير المخاطبين بضم الميم.' },
+        { text: 'و', note: 'واو الإشباع: حركتان.' },
+        { text: 'هُ', note: 'هاء الضمير المضمومة.' }
+      ] },
+    { word: 'أَنُلْزِمُكُمُوهَا', ref: 'هود ٢٨',
       parts: [
-        { text: 'أَنُلْزِمُ', note: 'همزة الاستفهام + الفعل المضارع (نُلْزِمُ) بضم الميم.' },
-        { text: 'كُمُ', note: 'ضمير المخاطبين (كُمُ) مع تحقيق ضمة الميم.' },
-        { text: 'و', note: 'واو الإشباع، وتُمدّ مدّاً طبيعياً حركتين.' },
-        { text: 'هَا', note: 'ضمير الغائبة (هَا) مع إثبات ألف المد.' }
-      ]
-    },
-    {
-      word: 'فَسَيَكْفِيكَهُمُ', ref: 'سورة البقرة، الآية ١٣٧',
+        { text: 'أَنُلْزِمُ', note: 'همزة الاستفهام + (نُلْزِمُ).' },
+        { text: 'كُمُ', note: 'ضمير المخاطبين بضم الميم.' },
+        { text: 'و', note: 'واو الإشباع: حركتان.' },
+        { text: 'هَا', note: 'ضمير الغائبة مع ألف المد.' }
+      ] },
+    { word: 'فَسَيَكْفِيكَهُمُ', ref: 'البقرة ١٣٧',
       parts: [
-        { text: 'فَسَ', note: 'الفاء للعطف + سين الاستقبال، مفتوحتان.' },
-        { text: 'يَكْفِي', note: 'الفعل المضارع (يَكْفِي) مع مد الياء حركتين.' },
-        { text: 'كَ', note: 'كاف الخطاب المفتوحة (كَ).' },
-        { text: 'هُمُ', note: 'ضمير الغائبين (هُمُ) بضم الهاء والميم عند الوصل.' }
-      ]
-    }
+        { text: 'فَسَ', note: 'الفاء + سين الاستقبال.' },
+        { text: 'يَكْفِي', note: 'الفعل مع مدّ الياء حركتين.' },
+        { text: 'كَ', note: 'كاف الخطاب المفتوحة.' },
+        { text: 'هُمُ', note: 'ضمير الغائبين بضم الميم عند الوصل.' }
+      ] }
   ];
 
   const famiData = [
-    { day: 'السبت', letter: 'ف', from: 'الفاتحة', to: 'نهاية النساء (٤ سور)' },
-    { day: 'الأحد', letter: 'م', from: 'المائدة', to: 'نهاية التوبة (٥ سور)' },
-    { day: 'الاثنين', letter: 'ي', from: 'يونس', to: 'نهاية النحل (٧ سور)' },
-    { day: 'الثلاثاء', letter: 'ب', from: 'بني إسرائيل (الإسراء)', to: 'نهاية الفرقان (٩ سور)' },
-    { day: 'الأربعاء', letter: 'ش', from: 'الشعراء', to: 'نهاية يس (١١ سورة)' },
-    { day: 'الخميس', letter: 'و', from: 'الصافات', to: 'نهاية الحجرات (١٣ سورة)' },
-    { day: 'الجمعة', letter: 'ق', from: 'ق', to: 'نهاية الناس (المفصّل، ٦٥ سورة)' }
+    { day: 'السبت', end: 'النساء', letter: 'ف', from: 'الفاتحة', count: '٤ سور' },
+    { day: 'الأحد', end: 'التوبة', letter: 'م', from: 'المائدة', count: '٥ سور' },
+    { day: 'الاثنين', end: 'النحل', letter: 'ي', from: 'يونس', count: '٧ سور' },
+    { day: 'الثلاثاء', end: 'الفرقان', letter: 'ب', from: 'الإسراء', count: '٩ سور' },
+    { day: 'الأربعاء', end: 'يس', letter: 'ش', from: 'الشعراء', count: '١١ سورة' },
+    { day: 'الخميس', end: 'الحجرات', letter: 'و', from: 'الصافات', count: '١٣ سورة' },
+    { day: 'الجمعة', end: 'الناس', letter: 'ق', from: 'ق', count: '٦٥ سورة' }
   ];
 
   // Complete surahs, Uthmani text from apps/quran-map/data.json (one string per ayah)
@@ -532,6 +599,7 @@
   const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
   const toArabicNum = n => String(n).replace(/\d/g, d => AR_DIGITS[d]);
   const isMarker = w => w === '۝' || /^﴿.*﴾$/.test(w);
+  const byId = id => stationsData.find(s => s.id === id);
   function el(tag, cls, text) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -548,7 +616,6 @@
     toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
   }
 
-  // ---------- Theme ----------
   $('theme-btn').addEventListener('click', () => {
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
@@ -563,131 +630,205 @@
     if (!Array.isArray(completed)) completed = [];
     completed = completed.filter(id => stationsData.some(s => s.id === id));
   } catch (e) { completed = []; }
-
   const isDone = id => completed.includes(id);
   const nextStation = () => stationsData.find(s => !isDone(s.id)) || null;
+  function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(completed)); } catch (e) {} }
 
-  function save() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(completed)); } catch (e) {}
+  let active = (nextStation() || stationsData[0]).id;
+  const m = /^#s(\d+)$/.exec(location.hash);
+  if (m && byId(+m[1])) active = +m[1];
+
+  // ---------- Wheel ----------
+  const nodes = {};
+  const spokes = {};
+  const segs = {};
+  function buildWheel() {
+    const wheel = $('wheel');
+    const svg = $('spokes');
+    const NS = 'http://www.w3.org/2000/svg';
+    const ring = document.createElementNS(NS, 'circle');
+    ring.setAttribute('cx', '50'); ring.setAttribute('cy', '50'); ring.setAttribute('r', '38');
+    ring.setAttribute('fill', 'none');
+    ring.setAttribute('style', 'stroke:var(--line);stroke-width:.6');
+    svg.appendChild(ring);
+
+    const pt = (r, deg) => {
+      const a = deg * Math.PI / 180;
+      return [(50 + r * Math.cos(a)).toFixed(2), (50 + r * Math.sin(a)).toFixed(2)];
+    };
+    stationsData.forEach((s, i) => {
+      const deg = -90 + i * 36;
+      const [x, y] = pt(38, deg).map(Number);
+
+      // one progress-ring segment per station, filled once it is applied
+      const [sx, sy] = pt(21.5, deg - 15.5);
+      const [ex, ey] = pt(21.5, deg + 15.5);
+      const seg = document.createElementNS(NS, 'path');
+      seg.setAttribute('d', `M ${sx} ${sy} A 21.5 21.5 0 0 1 ${ex} ${ey}`);
+      seg.setAttribute('fill', 'none');
+      seg.setAttribute('class', `ph-${s.phase}`);
+      svg.appendChild(seg);
+      segs[s.id] = seg;
+
+      const [lx, ly] = pt(24.5, deg);
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', lx); line.setAttribute('y1', ly);
+      line.setAttribute('x2', x.toFixed(2)); line.setAttribute('y2', y.toFixed(2));
+      line.setAttribute('class', `ph-${s.phase}`);
+      svg.appendChild(line);
+      spokes[s.id] = line;
+
+      const b = el('button', `node ph-${s.phase}`);
+      b.type = 'button';
+      b.style.left = `${x}%`;
+      b.style.top = `${y}%`;
+      b.appendChild(el('span', 'ico', s.icon)).setAttribute('aria-hidden', 'true');
+      b.appendChild(el('span', 'num', toArabicNum(s.id))).setAttribute('aria-hidden', 'true');
+      b.appendChild(el('span', 'lbl', s.short));
+      b.addEventListener('click', () => select(s.id));
+      wheel.appendChild(b);
+      nodes[s.id] = b;
+    });
+
+    const legend = $('legend');
+    Object.entries(PHASES).forEach(([k, p]) => {
+      const li = el('li', `ph-${k}`);
+      li.appendChild(el('i'));
+      li.append(p.name);
+      legend.appendChild(li);
+    });
   }
 
-  function toggleDone(id) {
-    const i = completed.indexOf(id);
-    if (i > -1) {
-      completed.splice(i, 1);
+  function paintWheel() {
+    stationsData.forEach(s => {
+      const on = s.id === active;
+      nodes[s.id].classList.toggle('active', on);
+      nodes[s.id].classList.toggle('done', isDone(s.id));
+      nodes[s.id].setAttribute('aria-pressed', String(on));
+      nodes[s.id].setAttribute('aria-label', `المحطة ${toArabicNum(s.id)}: ${s.title}${isDone(s.id) ? '، طُبّقت' : ''}`);
+      const done = isDone(s.id);
+      spokes[s.id].setAttribute('style', on
+        ? 'stroke:var(--gold);stroke-width:1.1'
+        : done ? 'stroke:var(--ph);stroke-width:.7'
+        : 'stroke:var(--ph);stroke-width:.5;stroke-dasharray:1.2 1.2;opacity:.45');
+      segs[s.id].setAttribute('style', done
+        ? 'stroke:var(--ph);stroke-width:3.6'
+        : on ? 'stroke:var(--gold);stroke-width:3.6;opacity:.6'
+        : 'stroke:var(--line);stroke-width:3.6');
+    });
+  }
+
+  // ---------- Panel ----------
+  function select(id, scroll) {
+    active = id;
+    const s = byId(id);
+    const panel = $('panel');
+    panel.className = `panel ph-${s.phase}`;
+    $('p-icon').textContent = s.icon;
+    $('e-ico').textContent = s.icon;
+    $('e-title').textContent = s.short;
+    $('p-num').textContent = `المحطة ${toArabicNum(s.id)} من ١٠`;
+    $('p-phase').textContent = PHASES[s.phase].name;
+    $('p-title').textContent = s.title;
+    $('p-key').textContent = s.key;
+    $('p-tonight').textContent = s.tonight;
+    $('p-heritage').textContent = s.heritage;
+    $('p-science').textContent = s.science;
+
+    const slot = $('tool-slot');
+    const store = $('tool-store');
+    while (slot.firstChild) store.appendChild(slot.firstChild);
+    const tool = $('p-tool');
+    if (s.tool) {
+      slot.appendChild($(`tool-${s.tool}`));
+      $('p-tool-label').textContent = s.toolLabel;
+      tool.hidden = false;
     } else {
-      completed.push(id);
-      const n = nextStation();
-      showToast(n ? `أحسنت. المحطة التالية: ${n.title}` : 'أتممت المحطات العشر، بارك الله في حفظك');
+      tool.hidden = true;
     }
-    save();
-    refreshProgress();
+    tool.open = false;
+
+    paintWheel();
+    paintDone();
+    history.replaceState(null, '', `#s${id}`);
+    if (scroll) $('wheel').scrollIntoView({ block: 'start' });
+  }
+
+  function paintDone() {
+    const btn = $('done-btn');
+    btn.setAttribute('aria-pressed', String(isDone(active)));
+    btn.textContent = isDone(active) ? '✓ طبّقتُها' : 'طبّقتُها';
   }
 
   function refreshProgress() {
     $('count').textContent = `${toArabicNum(completed.length)} من ١٠`;
-    const n = nextStation();
-    stationsData.forEach(s => {
-      const art = $(`s${s.id}`);
-      art.classList.toggle('is-done', isDone(s.id));
-      const btn = art.querySelector('.done-btn');
-      btn.setAttribute('aria-pressed', String(isDone(s.id)));
-      btn.textContent = isDone(s.id) ? '✓ طبّقتُها' : 'طبّقتُها';
-      const dot = $(`dot${s.id}`);
-      dot.classList.toggle('done', isDone(s.id));
-      dot.classList.toggle('next', n !== null && n.id === s.id);
-      dot.setAttribute('aria-label', `المحطة ${toArabicNum(s.id)}: ${s.title}${isDone(s.id) ? ' (طُبّقت)' : ''}`);
-    });
-    const cont = $('continue-btn');
-    if (!n) {
-      cont.textContent = 'أتممتها كلها: راجع من الأولى';
-      cont.href = '#s1';
-    } else if (completed.length === 0) {
-      cont.textContent = 'ابدأ بالمحطة ١';
-      cont.href = '#s1';
-    } else {
-      cont.textContent = `تابع: المحطة ${toArabicNum(n.id)}، ${n.title}`;
-      cont.href = `#s${n.id}`;
-    }
+    $('emblem-p').textContent = `${toArabicNum(completed.length)} / ١٠ مطبّقة`;
+    document.querySelectorAll('.tile').forEach(t => t.classList.toggle('done', isDone(+t.dataset.id)));
+    paintWheel();
+    paintDone();
   }
 
-  // ---------- Render stations ----------
-  function renderStations() {
-    const list = $('stations');
-    const rail = $('rail');
-    stationsData.forEach(s => {
-      const li = el('li');
-      const art = el('article', 'station');
-      art.id = `s${s.id}`;
+  $('done-btn').addEventListener('click', () => {
+    const i = completed.indexOf(active);
+    if (i > -1) {
+      completed.splice(i, 1);
+    } else {
+      completed.push(active);
+      const n = nextStation();
+      showToast(n ? `أحسنت. التالية: ${n.title}` : 'أتممت المحطات العشر، بارك الله في حفظك');
+    }
+    save();
+    refreshProgress();
+  });
+  $('emblem').addEventListener('click', () => {
+    const r = $('panel').getBoundingClientRect();
+    if (r.top > innerHeight * 0.6 || r.bottom < 80) $('panel').scrollIntoView({ block: 'start' });
+  });
+  $('prev-btn').addEventListener('click', () => select(active === 1 ? 10 : active - 1));
+  $('next-btn').addEventListener('click', () => select(active === 10 ? 1 : active + 1));
 
-      const head = el('div', 'st-head');
-      head.appendChild(el('span', 'st-num', toArabicNum(s.id))).setAttribute('aria-hidden', 'true');
-      const hText = el('div');
-      hText.appendChild(el('p', 'st-kicker', `المحطة ${toArabicNum(s.id)} من ١٠`));
-      hText.appendChild(el('h3', null, s.title));
-      hText.appendChild(el('p', 'st-tag', s.tag));
-      head.appendChild(hText);
-      art.appendChild(head);
-
-      const tonight = el('div', 'tonight');
-      tonight.appendChild(el('p', 'label', 'ما تفعله الليلة'));
-      tonight.appendChild(el('p', null, s.tonight));
-      art.appendChild(tonight);
-
-      if (s.tool) {
-        const d = el('details', 'tool-details');
-        d.appendChild(el('summary', null, s.toolLabel));
-        d.appendChild($(`tool-${s.tool}`));
-        art.appendChild(d);
-      }
-
-      const why = el('details', 'why');
-      why.appendChild(el('summary', null, 'لماذا ينجح؟'));
-      why.appendChild(el('h4', null, 'من المحضرة'));
-      why.appendChild(el('p', null, s.heritage));
-      why.appendChild(el('h4', null, 'ما يقوله علم الذاكرة'));
-      why.appendChild(el('p', null, s.science));
-      art.appendChild(why);
-
-      const foot = el('div', 'st-foot');
-      const btn = el('button', 'btn done-btn', 'طبّقتُها');
-      btn.type = 'button';
-      btn.addEventListener('click', () => toggleDone(s.id));
-      foot.appendChild(btn);
-      art.appendChild(foot);
-
-      li.appendChild(art);
-      list.appendChild(li);
-
-      const rli = el('li');
-      const a = el('a', null, toArabicNum(s.id));
-      a.href = `#s${s.id}`;
-      a.id = `dot${s.id}`;
-      rli.appendChild(a);
-      rail.appendChild(rli);
+  // ---------- The day at a glance ----------
+  function buildDay() {
+    const day = $('day');
+    Object.entries(PHASES).forEach(([k, p]) => {
+      const card = el('section', `phase ph-${k}`);
+      const h = el('h3', null, p.name);
+      h.appendChild(el('small', null, p.verb));
+      card.appendChild(h);
+      const ul = el('ul', 'tiles');
+      stationsData.filter(s => s.phase === k).forEach(s => {
+        const li = el('li');
+        const b = el('button', 'tile');
+        b.type = 'button';
+        b.dataset.id = s.id;
+        b.appendChild(el('span', 'e', s.icon)).setAttribute('aria-hidden', 'true');
+        const txt = el('span');
+        txt.appendChild(el('span', 'tt', `${toArabicNum(s.id)}. ${s.title}`));
+        txt.appendChild(el('span', 'k', s.key));
+        b.appendChild(txt);
+        b.addEventListener('click', () => select(s.id, true));
+        li.appendChild(b);
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      day.appendChild(card);
     });
   }
 
   // ---------- Tool: erase board ----------
   function setupEraser() {
     const board = $('board');
-    let words = [];
-
     function renderBoard(source) {
       // An array is a list of ayat: end each with its number, e.g. ﴿١﴾
       const text = Array.isArray(source)
         ? source.map((ayah, i) => `${ayah} ﴿${toArabicNum(i + 1)}﴾`).join(' ')
         : source;
-      words = text.trim().split(/\s+/).filter(Boolean);
+      const words = text.trim().split(/\s+/).filter(Boolean);
       board.textContent = '';
       words.forEach((w, i) => {
         if (i) board.appendChild(document.createTextNode(' '));
-        if (isMarker(w)) {
-          board.appendChild(el('span', 'mark', w));
-          return;
-        }
+        if (isMarker(w)) { board.appendChild(el('span', 'mark', w)); return; }
         const span = el('span', 'w', w);
-        span.dataset.i = i;
         span.tabIndex = 0;
         span.setAttribute('role', 'button');
         span.addEventListener('click', () => span.classList.toggle('erased'));
@@ -697,7 +838,6 @@
         board.appendChild(span);
       });
     }
-
     const chips = $('verse-chips');
     chips.querySelectorAll('button').forEach(b => {
       b.addEventListener('click', () => {
@@ -706,7 +846,6 @@
         renderBoard(sampleVerses[b.dataset.verse]);
       });
     });
-
     $('btn-load').addEventListener('click', () => {
       const val = $('custom-text').value.trim();
       if (!val) { showToast('اكتب نصاً أولاً'); return; }
@@ -714,19 +853,13 @@
       renderBoard(val);
     });
     $('custom-text').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-load').click(); });
-
     $('btn-erase-one').addEventListener('click', () => {
       const next = board.querySelector('.w:not(.erased)');
       if (!next) { showToast('مُسح اللوح كله. سمّعه الآن غيباً'); return; }
       next.classList.add('erased');
     });
-    $('btn-erase-all').addEventListener('click', () => {
-      board.querySelectorAll('.w').forEach(w => w.classList.add('erased'));
-    });
-    $('btn-restore').addEventListener('click', () => {
-      board.querySelectorAll('.w').forEach(w => w.classList.remove('erased'));
-    });
-
+    $('btn-erase-all').addEventListener('click', () => board.querySelectorAll('.w').forEach(w => w.classList.add('erased')));
+    $('btn-restore').addEventListener('click', () => board.querySelectorAll('.w').forEach(w => w.classList.remove('erased')));
     renderBoard(sampleVerses.inshirah);
   }
 
@@ -735,19 +868,19 @@
     const chips = $('split-chips');
     const fingers = $('fingers');
     const note = $('finger-note');
-    const defaultNote = 'اضغط الإصبع الأول.';
-
+    const HANDS = ['☝️', '✌️', '🤟', '🖖'];
     function show(idx) {
       const ex = splitterExamples[idx];
       $('split-word').textContent = ex.word;
       $('split-ref').textContent = ex.ref;
-      note.textContent = defaultNote;
+      note.textContent = 'اضغط الأصابع بالترتيب.';
       chips.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === idx));
       fingers.textContent = '';
       ex.parts.forEach((p, i) => {
         const b = el('button', 'btn finger');
         b.type = 'button';
-        b.appendChild(el('span', 'n', `الإصبع ${toArabicNum(i + 1)}`));
+        b.setAttribute('aria-label', `المقطع ${toArabicNum(i + 1)}`);
+        b.appendChild(el('span', 'n', HANDS[i])).setAttribute('aria-hidden', 'true');
         b.appendChild(el('span', 't', p.text));
         b.addEventListener('click', () => {
           fingers.querySelectorAll('.finger').forEach(f => f.classList.remove('on'));
@@ -757,46 +890,54 @@
         fingers.appendChild(b);
       });
     }
-
     splitterExamples.forEach((ex, idx) => {
       const b = el('button', 'btn quran', ex.word);
       b.type = 'button';
-      b.style.fontSize = '1.2rem';
+      b.style.fontSize = '1.15rem';
       b.addEventListener('click', () => show(idx));
       chips.appendChild(b);
     });
     show(0);
   }
 
-  // ---------- Tool: 7-day review ----------
+  // ---------- Tool: 7-day review, drawn as growing stacks ----------
   function setupSnowball() {
-    const days = $('days');
+    const chart = $('stack-chart');
     weekDays.forEach((day, idx) => {
-      const li = el('li');
-      li.appendChild(el('span', 'd', day));
-      li.appendChild(el('span', 'chip new', `جديد: صفحة ${day}`));
-      for (let p = 0; p < idx; p++) {
-        li.appendChild(el('span', p === 0 ? 'chip sat' : 'chip', `مراجعة ${weekDays[p]}`));
-      }
-      days.appendChild(li);
+      const col = el('div', 'col');
+      col.appendChild(el('span', 'd', day));
+      for (let p = 0; p < idx; p++) col.appendChild(el('span', p === 0 ? 'blk sat' : 'blk'));
+      col.appendChild(el('span', idx === 0 ? 'blk new sat' : 'blk new'));
+      chart.appendChild(col);
     });
   }
 
-  // ---------- Tool: fami bi-shawq ----------
+  // ---------- Tool: fami bi-shawq as a week circle ----------
   function setupFami() {
-    const body = $('fami-body');
-    // JS getDay(): Sunday = 0 … Saturday = 6; the table starts on Saturday
+    const week = $('week');
+    // getDay(): Sunday = 0 … Saturday = 6; the week starts on Saturday
     const todayIdx = (new Date().getDay() + 1) % 7;
+    const btns = [];
+    function show(i) {
+      const r = famiData[i];
+      $('wk-day').textContent = i === todayIdx ? `${r.day} · اليوم` : r.day;
+      $('wk-from').textContent = `${r.from} ← ${r.end}`;
+      $('wk-count').textContent = r.count;
+      btns.forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', String(j === i)); });
+    }
     famiData.forEach((r, i) => {
-      const tr = el('tr', i === todayIdx ? 'today' : null);
-      tr.appendChild(el('td', 'l', r.letter));
-      const dayTd = el('td', null, r.day);
-      if (i === todayIdx) dayTd.appendChild(el('span', 'today-tag', 'اليوم'));
-      tr.appendChild(dayTd);
-      tr.appendChild(el('td', null, r.from));
-      tr.appendChild(el('td', 'muted', r.to));
-      body.appendChild(tr);
+      const a = (-90 + i * (360 / 7)) * Math.PI / 180;
+      const b = el('button', i === todayIdx ? 'wd today' : 'wd', r.letter);
+      b.type = 'button';
+      b.style.left = `${50 + 38 * Math.cos(a)}%`;
+      b.style.top = `${50 + 38 * Math.sin(a)}%`;
+      b.setAttribute('aria-label', `${r.day}: من ${r.from} إلى ${r.end}`);
+      b.appendChild(el('span', 'dn', r.day)).setAttribute('aria-hidden', 'true');
+      b.addEventListener('click', () => show(i));
+      week.appendChild(b);
+      btns.push(b);
     });
+    show(todayIdx);
   }
 
   // ---------- Tonight's pledge ----------
@@ -804,32 +945,27 @@
     const select = $('p-station');
     const surah = $('p-surah');
     const preview = $('p-preview');
-
     stationsData.forEach(s => {
       const o = el('option', null, `${toArabicNum(s.id)}. ${s.title}`);
       o.value = String(s.id);
       select.appendChild(o);
     });
-    const n = nextStation();
-    if (n) select.value = String(n.id);
-
-    const stationTitle = () => stationsData.find(s => String(s.id) === select.value).title;
+    select.value = String(active);
+    const stationTitle = () => byId(+select.value).title;
     const surahName = () => surah.value.trim() || 'سورة الكهف';
-
     function update() {
       preview.textContent = '';
       preview.append('بإذن الله سأطبّق الليلة ');
       preview.appendChild(el('b', null, `«${stationTitle()}»`));
-      preview.append(' في حفظ ومراجعة ');
+      preview.append(' في ');
       preview.appendChild(el('b', null, surahName()));
       preview.append('.');
     }
     select.addEventListener('change', update);
     surah.addEventListener('input', update);
     update();
-
     $('p-copy').addEventListener('click', async () => {
-      const text = `بإذن الله سأطبّق الليلة «${stationTitle()}» في حفظ ومراجعة ${surahName()}.\n\n#محطات_الحفظ`;
+      const text = `بإذن الله سأطبّق الليلة «${stationTitle()}» في ${surahName()}.\n\n#محطات_الحفظ`;
       let ok = false;
       try {
         await navigator.clipboard.writeText(text);
@@ -854,43 +990,34 @@
   function setupReset() {
     const btn = $('reset-btn');
     let armed = null;
+    const disarm = () => { armed = null; btn.textContent = 'مسح التقدم'; btn.classList.remove('confirm'); };
     btn.addEventListener('click', () => {
       if (armed) {
         clearTimeout(armed);
-        armed = null;
+        disarm();
         completed = [];
         save();
         refreshProgress();
-        btn.textContent = 'مسح التقدم';
-        btn.classList.remove('confirm');
         showToast('مُسح التقدم');
         return;
       }
       btn.textContent = 'اضغط مرة أخرى للتأكيد';
       btn.classList.add('confirm');
-      armed = setTimeout(() => {
-        armed = null;
-        btn.textContent = 'مسح التقدم';
-        btn.classList.remove('confirm');
-      }, 4000);
+      armed = setTimeout(disarm, 4000);
     });
   }
 
   // ---------- Init ----------
-  renderStations();
+  buildWheel();
+  buildDay();
   setupEraser();
   setupSplitter();
   setupSnowball();
   setupFami();
+  select(active);
   setupPledge();
   setupReset();
   refreshProgress();
-
-  // Stations are built by script, so a #sN link in the URL is honoured only now
-  if (location.hash && /^#s\d+$/.test(location.hash)) {
-    const target = document.querySelector(location.hash);
-    if (target) target.scrollIntoView();
-  }
 })();
 </script>
 <script>
