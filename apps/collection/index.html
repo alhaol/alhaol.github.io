@@ -322,6 +322,7 @@
         function renderVideos() {
             const filtered = videos.filter(v => 
                 v.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                (v.topic || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
                 v.description.toLowerCase().includes(searchQuery.toLowerCase())
             );
 
@@ -350,7 +351,7 @@
                     </div>
                     <div class="px-6 pb-6 pt-2 flex flex-col flex-grow">
                         <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="tag-pill px-2 py-0.5 rounded-md font-bold uppercase tracking-tighter">Connecteam</span>
+                            <span class="tag-pill px-2 py-0.5 rounded-md font-bold uppercase tracking-tighter">${v.topic || 'Video'}</span>
                             <span class="text-[9px] text-slate-700 font-mono">NODE:${v.id.substring(0, 5)}</span>
                         </div>
                         <h3 class="font-semibold text-slate-100 leading-snug line-clamp-2 transition-colors duration-300 group-hover:text-indigo-400">
