@@ -225,6 +225,10 @@
     function render(p) {
         var pi = p.personalInfo || {};
         var num = function (n) { return Number(n || 0).toLocaleString('en-US'); };
+        /* Paper counts come from the publication list itself, matching the filter chips below. */
+        var ap = p.allPublications || [];
+        var count = function (t) { return ap.filter(function (x) { return x.type === t; }).length; };
+        if (ap.length) { pi.conferences = count('Conference'); pi.journals = count('Journal'); }
         document.querySelectorAll('[data-stat]').forEach(function (el) { el.textContent = num(pi[el.getAttribute('data-stat')]); });
         $('stats').hidden = false;
 

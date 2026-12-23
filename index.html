@@ -19,7 +19,7 @@
     <meta property="og:type" content="profile">
     <meta property="og:url" content="https://alhaol.github.io/">
     <meta property="og:title" content="Ibrahim AbuAlhaol - AI Technical Lead, Dell Technologies">
-    <meta property="og:description" content="Agentic AI, knowledge graphs, edge AI and wireless security. 12 granted U.S. patents and 61 published papers.">
+    <meta property="og:description" content="Agentic AI, knowledge graphs, edge AI and wireless security. 12 granted U.S. patents and 63 published papers.">
     <meta property="og:image" content="https://alhaol.github.io/assets/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ialhaol">
     <meta name="twitter:title" content="Ibrahim AbuAlhaol - AI Technical Lead, Dell Technologies">
-    <meta name="twitter:description" content="Agentic AI, knowledge graphs, edge AI and wireless security. 12 granted U.S. patents and 61 published papers.">
+    <meta name="twitter:description" content="Agentic AI, knowledge graphs, edge AI and wireless security. 12 granted U.S. patents and 63 published papers.">
     <meta name="twitter:image" content="https://alhaol.github.io/assets/og-card.png">
     <script type="application/ld+json">
     {
@@ -191,7 +191,9 @@
 
         document.querySelector('[data-stat="citations"]').textContent = num(pi.citations);
         document.querySelector('[data-stat="patents"]').textContent = num(pi.patentsGranted);
-        document.querySelector('[data-stat="papers"]').textContent = num((pi.conferences || 0) + (pi.journals || 0));
+        /* Papers are counted from the publication list itself, so the number cannot drift from /me/. */
+        var listed = (p.allPublications || []).filter(function (x) { return x.type === 'Conference' || x.type === 'Journal'; }).length;
+        document.querySelector('[data-stat="papers"]').textContent = num(listed || (pi.conferences || 0) + (pi.journals || 0));
         show('proof');
 
         if (pi.summary) {
