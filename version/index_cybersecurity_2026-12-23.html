@@ -1,0 +1,2632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibrahim AbuAlhaol - AI Technical Lead</title>
+    <meta name="description" content="Ibrahim AbuAlhaol, PhD, PEng, SMIEEE. AI Technical Lead, Dell Technologies | Agentic AI · Knowledge Graphs · Edge AI · Wireless Security | AI you can trust, measure and ship.">
+    <link rel="canonical" href="https://alhaol.github.io/">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://alhaol.github.io/">
+    <meta property="og:title" content="Ibrahim AbuAlhaol - AI Technical Lead, Dell Technologies">
+    <meta property="og:description" content="Agentic AI · Knowledge Graphs · Edge AI · Wireless Security. 11 granted U.S. patents, 60+ peer-reviewed papers. AI you can trust, measure and ship.">
+    <meta property="og:image" content="https://alhaol.github.io/assets/ibrahim-image-circle.png">
+    <meta property="profile:first_name" content="Ibrahim">
+    <meta property="profile:last_name" content="AbuAlhaol">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@ialhaol">
+    <meta name="twitter:title" content="Ibrahim AbuAlhaol - AI Technical Lead, Dell Technologies">
+    <meta name="twitter:description" content="Agentic AI · Knowledge Graphs · Edge AI · Wireless Security. AI you can trust, measure and ship.">
+    <meta name="twitter:image" content="https://alhaol.github.io/assets/ibrahim-image-circle.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ibrahim AbuAlhaol",
+      "alternateName": ["Ibrahim Abualhaol", "Ibrahim Abu Alhaol", "Ibrahim Y. Abualhaol"],
+      "honorificSuffix": "PhD, PEng, SMIEEE",
+      "jobTitle": "AI Technical Lead",
+      "worksFor": {"@type": "Organization", "name": "Dell Technologies"},
+      "address": {"@type": "PostalAddress", "addressLocality": "Ottawa", "addressRegion": "ON", "addressCountry": "CA"},
+      "alumniOf": [
+        {"@type": "CollegeOrUniversity", "name": "University of Mississippi"},
+        {"@type": "CollegeOrUniversity", "name": "Carleton University"},
+        {"@type": "CollegeOrUniversity", "name": "Jordan University of Science and Technology"}
+      ],
+      "knowsAbout": ["Agentic AI", "Knowledge Graphs", "Edge AI", "Wireless Security", "Graph Neural Networks", "Machine Learning"],
+      "url": "https://alhaol.github.io/",
+      "image": "https://alhaol.github.io/assets/ibrahim-image-circle.png",
+      "sameAs": [
+        "https://www.linkedin.com/in/abualhaol/",
+        "https://scholar.google.com/citations?user=UougQ9UAAAAJ",
+        "https://orcid.org/0009-0009-9430-9044",
+        "https://github.com/alhaol",
+        "https://x.com/ialhaol",
+        "https://www.semanticscholar.org/author/1808247",
+        "https://arxiv.org/a/abualhaol_i_1"
+      ]
+    }
+    </script>
+    <link rel="icon" type="image/png" href="assets/ibrahim-image-circle.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Default Fallback Variables */
+            --bg-color: #f9fafb;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --primary-color: #2563eb;
+            --secondary-color: #3b82f6;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --header-bg-start: #0f172a;
+            --header-bg-end: #1e293b;
+            --header-text: #ffffff;
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            /* Smooth transition for theme switching */
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .theme-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+        
+        /* Header Specifics */
+        .header-container {
+            position: relative;
+            background: linear-gradient(135deg, var(--header-bg-start), var(--header-bg-end));
+            color: var(--header-text);
+            overflow: hidden;
+        }
+        
+        #header-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        /* Toggle Button */
+        .mode-toggle {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+            color: white;
+        }
+        .mode-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Typography Utilities */
+        .text-balance { text-wrap: balance; }
+        
+        /* Smooth height transition for toggles */
+        .section-content {
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* ================= Floating hub dock (bottom-right, foldable) =================
+           One stack replaces the old five fixed FABs. Circles are translucent glass
+           tinted with the active theme accent, so they auto-theme via --primary-color.
+           Items are visibility:hidden while folded, which also drops them out of the
+           tab order. Lives outside #app so render() can't wipe it. */
+        /* Mirror of .hub-dock on the opposite corner: same glass, same fold, left-anchored
+           so the two never collide. Lives outside #app because render() replaces that node. */
+        .stat-dock {
+            position: fixed;
+            left: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: flex-start;
+            gap: 0.55rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .stat-dock-toggle { padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .stat-dock-item { align-items: center; gap: 0.5rem; }
+        /* The number is the payload, so it sits in the circle. 4 digits have to fit at 46px. */
+        .stat-dock-icon {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+        }
+        .stat-dock-label { display: inline-flex; align-items: center; gap: 0.35rem; }
+        .stat-dock-label svg { width: 13px; height: 13px; }
+
+        .hub-dock {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: flex-end;
+            gap: 0.55rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .hub-dock-toggle,
+        .hub-dock-icon,
+        .stat-dock-toggle,
+        .stat-dock-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            color: var(--primary-color, #00ff41);
+            /* fallback for engines without color-mix() */
+            background: rgba(0, 255, 65, 0.13);
+            border: 1px solid rgba(0, 255, 65, 0.45);
+            background: color-mix(in srgb, var(--primary-color, #00ff41) 13%, transparent);
+            border: 1px solid color-mix(in srgb, var(--primary-color, #00ff41) 45%, transparent);
+            -webkit-backdrop-filter: blur(10px) saturate(140%);
+            backdrop-filter: blur(10px) saturate(140%);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+            transition: transform 0.2s ease, background-color 0.2s ease,
+                        border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .hub-dock-toggle,
+        .stat-dock-toggle {
+            width: 54px;
+            height: 54px;
+            padding: 0;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hub-dock-toggle:hover,
+        .hub-dock-item:hover .hub-dock-icon,
+        .stat-dock-toggle:hover {
+            background: color-mix(in srgb, var(--primary-color, #00ff41) 26%, transparent);
+            border-color: color-mix(in srgb, var(--primary-color, #00ff41) 75%, transparent);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38),
+                        0 0 18px color-mix(in srgb, var(--primary-color, #00ff41) 30%, transparent);
+            transform: translateY(-2px);
+        }
+        .hub-dock-toggle:focus-visible,
+        .hub-dock-item:focus-visible .hub-dock-icon,
+        .stat-dock-toggle:focus-visible {
+            outline: 2px solid var(--primary-color, #00ff41);
+            outline-offset: 3px;
+        }
+        .hub-dock-item:focus-visible { outline: none; }
+
+        /* Open/close glyph, shared by both docks: every .bar-v fades out and the glyph
+           spins half a turn. Hub dock '+' -> '-'; stat dock '#' -> '='. */
+        .hub-dock-toggle svg,
+        .stat-dock-toggle svg {
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hub-dock-toggle .bar-v,
+        .stat-dock-toggle .bar-v {
+            opacity: 1;
+            transition: opacity 0.2s ease;
+        }
+        .hub-dock[data-open="true"] .hub-dock-toggle svg,
+        .stat-dock[data-open="true"] .stat-dock-toggle svg {
+            transform: rotate(180deg);
+        }
+        .hub-dock[data-open="true"] .hub-dock-toggle .bar-v,
+        .stat-dock[data-open="true"] .stat-dock-toggle .bar-v {
+            opacity: 0;
+        }
+
+        .hub-dock-item,
+        .stat-dock-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px) scale(0.85);
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+        }
+        .hub-dock[data-open="true"] .hub-dock-item,
+        .stat-dock[data-open="true"] .stat-dock-item {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+        /* Stagger the unfold. In the stat dock the items are direct children of the
+           dock, so child 1 is the toggle and the numbering starts at 2. In the hub dock
+           they are children of .hub-dock-grid instead, so the numbering starts at 1 —
+           the two can no longer share one selector list. */
+        .stat-dock[data-open="true"] .stat-dock-item:nth-child(2) { transition-delay: 0.03s; }
+        .stat-dock[data-open="true"] .stat-dock-item:nth-child(3) { transition-delay: 0.06s; }
+        .stat-dock[data-open="true"] .stat-dock-item:nth-child(4) { transition-delay: 0.09s; }
+        .stat-dock[data-open="true"] .stat-dock-item:nth-child(5) { transition-delay: 0.12s; }
+        .hub-dock[data-open="true"] .hub-dock-item:nth-child(1) { transition-delay: 0.02s; }
+        .hub-dock[data-open="true"] .hub-dock-item:nth-child(2) { transition-delay: 0.04s; }
+        .hub-dock[data-open="true"] .hub-dock-item:nth-child(3) { transition-delay: 0.06s; }
+        .hub-dock[data-open="true"] .hub-dock-item:nth-child(4) { transition-delay: 0.08s; }
+        .hub-dock[data-open="true"] .hub-dock-item:nth-child(5) { transition-delay: 0.10s; }
+        .hub-dock[data-open="true"] .hub-dock-item:nth-child(6) { transition-delay: 0.12s; }
+        .hub-dock[data-open="true"] .hub-dock-item:nth-child(7) { transition-delay: 0.14s; }
+        .hub-dock[data-open="true"] .hub-dock-item:nth-child(8) { transition-delay: 0.16s; }
+        .hub-dock[data-open="true"] .hub-dock-item:nth-child(9) { transition-delay: 0.18s; }
+        .hub-dock[data-open="true"] .hub-dock-item:nth-child(10) { transition-delay: 0.20s; }
+        .hub-dock[data-open="true"] .hub-dock-item:nth-child(11) { transition-delay: 0.22s; }
+        .hub-dock[data-open="true"] .hub-dock-item:nth-child(12) { transition-delay: 0.24s; }
+
+        .hub-dock-icon,
+        .stat-dock-icon {
+            width: 46px;
+            height: 46px;
+            flex: none;
+        }
+
+        .hub-dock-label,
+        .stat-dock-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            padding: 0.3rem 0.6rem;
+            border-radius: 9999px;
+            color: var(--primary-color, #00ff41);
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(0, 255, 65, 0.28);
+            background: color-mix(in srgb, var(--primary-color, #00ff41) 8%, rgba(0, 0, 0, 0.55));
+            border: 1px solid color-mix(in srgb, var(--primary-color, #00ff41) 28%, transparent);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            transition: border-color 0.2s ease;
+        }
+        .hub-dock-item:hover .hub-dock-label {
+            border-color: color-mix(in srgb, var(--primary-color, #00ff41) 65%, transparent);
+        }
+
+        /* Grid canvas: the hub dock's ten destinations read as a 4-across board instead
+           of a ten-deep column that ran off the top of a laptop screen. Only the hub dock
+           becomes a grid — the stat dock stays a list on the shared rules above, which is
+           why every selector here is scoped under .hub-dock-grid. */
+        .hub-dock-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.3rem;
+            padding: 0.6rem;
+            border-radius: 1.1rem;
+            color: var(--primary-color, #00ff41);
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(0, 255, 65, 0.22);
+            background: color-mix(in srgb, var(--primary-color, #00ff41) 7%, rgba(0, 0, 0, 0.45));
+            border: 1px solid color-mix(in srgb, var(--primary-color, #00ff41) 22%, transparent);
+            -webkit-backdrop-filter: blur(12px) saturate(140%);
+            backdrop-filter: blur(12px) saturate(140%);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px) scale(0.94);
+            transform-origin: bottom right;
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+        }
+        .hub-dock[data-open="true"] .hub-dock-grid {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+        /* Icon on top, caption under it. Source order (label first) is kept so the markup
+           still degrades to the old list if the grid rules ever fail to load; column-reverse
+           does the flipping. */
+        .hub-dock-grid .hub-dock-item {
+            flex-direction: column-reverse;
+            justify-content: flex-end;
+            gap: 0.28rem;
+            width: 100%;
+            padding: 0.4rem 0.15rem 0.35rem;
+            border-radius: 0.85rem;
+            transition: background-color 0.18s ease, opacity 0.22s ease,
+                        transform 0.22s ease, visibility 0.22s;
+        }
+        .hub-dock-grid .hub-dock-item:hover {
+            background: color-mix(in srgb, var(--primary-color, #00ff41) 12%, transparent);
+        }
+        /* The pill would draw a box inside every cell, so in the grid the caption is bare text */
+        .hub-dock-grid .hub-dock-label {
+            padding: 0;
+            border: 0;
+            background: none;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            font-size: 0.55rem;
+            letter-spacing: 0.01em;
+            text-align: center;
+            opacity: 0.82;
+        }
+        .hub-dock-grid .hub-dock-item:hover .hub-dock-label { opacity: 1; }
+        body.dock-light .hub-dock-grid {
+            background: rgba(255, 255, 255, 0.82);
+            border-color: color-mix(in srgb, var(--primary-color, #2563eb) 26%, transparent);
+            box-shadow: 0 12px 34px rgba(15, 23, 42, 0.18);
+        }
+        body.dock-light .hub-dock-grid .hub-dock-label {
+            color: var(--text-main, #0f172a);
+            background: none;
+        }
+
+        /* Light themes: the glass needs a light base to stay readable */
+        body.dock-light .hub-dock-label,
+        body.dock-light .stat-dock-label {
+            color: var(--text-main, #0f172a);
+            background: rgba(255, 255, 255, 0.82);
+            border-color: color-mix(in srgb, var(--primary-color, #2563eb) 30%, transparent);
+        }
+        body.dock-light .hub-dock-toggle,
+        body.dock-light .hub-dock-icon,
+        body.dock-light .stat-dock-toggle,
+        body.dock-light .stat-dock-icon {
+            background: color-mix(in srgb, var(--primary-color, #2563eb) 12%, rgba(255, 255, 255, 0.72));
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+        }
+
+        @media (max-width: 480px) {
+            .hub-dock { right: 0.9rem; bottom: 0.9rem; gap: 0.5rem; }
+            .stat-dock { left: 0.9rem; bottom: 0.9rem; gap: 0.5rem; }
+            .stat-dock-toggle { width: 50px; height: 50px; }
+            .stat-dock-icon { width: 42px; height: 42px; font-size: 0.72rem; }
+            .hub-dock-toggle { width: 50px; height: 50px; }
+            .hub-dock-icon { width: 42px; height: 42px; }
+            /* stays 4 across on a phone; the cell shrinks instead of the column count */
+            .hub-dock-grid { gap: 0.2rem; padding: 0.5rem; border-radius: 1rem; }
+            .hub-dock-grid .hub-dock-item { padding: 0.35rem 0.1rem 0.3rem; }
+            .hub-dock-grid .hub-dock-label { font-size: 0.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hub-dock-grid,
+            .hub-dock-item,
+            .stat-dock-item,
+            .hub-dock-toggle svg,
+            .stat-dock-toggle svg,
+            .hub-dock-toggle,
+            .hub-dock-icon { transition-duration: 0.01ms; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hub dock: toggle first in the DOM, column-reverse puts it at the bottom -->
+    <nav class="stat-dock" id="statDock" data-open="false" aria-label="Research statistics">
+        <button type="button" class="stat-dock-toggle" id="statDockToggle"
+                aria-expanded="false" aria-controls="statDock" aria-label="Show research statistics">
+            <!-- '#' — the number sign, for a dock of counts. Both verticals carry .bar-v,
+                 so the shared fade rule collapses it to '=' when the dock is open. -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line class="bar-v" x1="10.5" y1="4" x2="8.5" y2="20"></line>
+                <line class="bar-v" x1="16.5" y1="4" x2="14.5" y2="20"></line>
+                <line x1="4" y1="9.5" x2="19.5" y2="9.5"></line>
+                <line x1="4.5" y1="15" x2="20" y2="15"></line>
+            </svg>
+        </button>
+
+        <div class="stat-dock-item">
+            <span class="stat-dock-icon" data-stat="citations">0</span>
+            <span class="stat-dock-label"><i data-stat-icon="Citations"></i>// citations</span>
+        </div>
+        <div class="stat-dock-item">
+            <span class="stat-dock-icon" data-stat="patentsGranted">0</span>
+            <span class="stat-dock-label"><i data-stat-icon="Patents Granted"></i>// granted</span>
+        </div>
+        <div class="stat-dock-item">
+            <span class="stat-dock-icon" data-stat="patentsFiled">0</span>
+            <span class="stat-dock-label"><i data-stat-icon="Patents Filed"></i>// filed</span>
+        </div>
+        <div class="stat-dock-item">
+            <span class="stat-dock-icon" data-stat="conferences">0</span>
+            <span class="stat-dock-label"><i data-stat-icon="Conferences"></i>// conferences</span>
+        </div>
+        <div class="stat-dock-item">
+            <span class="stat-dock-icon" data-stat="journals">0</span>
+            <span class="stat-dock-label"><i data-stat-icon="Journals"></i>// journals</span>
+        </div>
+    </nav>
+
+    <nav class="hub-dock" id="hubDock" data-open="false" aria-label="Site sections">
+        <button type="button" class="hub-dock-toggle" id="hubDockToggle"
+                aria-expanded="false" aria-controls="hubDock" aria-label="Open site sections">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line class="bar-v" x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+        </button>
+
+        <div class="hub-dock-grid">
+        <a href="playlist/" class="hub-dock-item" title="Video Playlists">
+            <span class="hub-dock-label">// playlists</span>
+            <span class="hub-dock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="13" y2="6"></line>
+                    <line x1="3" y1="12" x2="11" y2="12"></line>
+                    <line x1="3" y1="18" x2="11" y2="18"></line>
+                    <polygon points="15 9 22 13 15 17" fill="currentColor" stroke="none"></polygon>
+                </svg>
+            </span>
+        </a>
+
+        <a href="links/" class="hub-dock-item" title="Apps Hub">
+            <span class="hub-dock-label">// apps hub</span>
+            <span class="hub-dock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+            </span>
+        </a>
+
+        <a href="articles/" class="hub-dock-item" title="Technical Articles">
+            <span class="hub-dock-label">// articles</span>
+            <span class="hub-dock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path>
+                    <path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path>
+                </svg>
+            </span>
+        </a>
+
+        <a href="blooms/" class="hub-dock-item" title="Bloom Classes">
+            <span class="hub-dock-label">// blooms</span>
+            <span class="hub-dock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 L21 20 L3 20 Z"></path>
+                    <line x1="8.8" y1="9" x2="15.2" y2="9"></line>
+                    <line x1="6.2" y1="14" x2="17.8" y2="14"></line>
+                </svg>
+            </span>
+        </a>
+
+        <a href="memory/" class="hub-dock-item" title="Memory Classes">
+            <span class="hub-dock-label">// memory</span>
+            <span class="hub-dock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path>
+                    <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"></path>
+                    <line x1="12" y1="5" x2="12" y2="18"></line>
+                </svg>
+            </span>
+        </a>
+
+        <a href="books/" class="hub-dock-item" title="Books">
+            <span class="hub-dock-label">// books</span>
+            <span class="hub-dock-icon">
+                <!-- A stack of three closed books: reads as a shelf at 22px and stays
+                     distinct from the articles icon, which is an open two-page spread. -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="15.5" width="18" height="4.5" rx="1"></rect>
+                    <rect x="4" y="10.5" width="16" height="4.5" rx="1"></rect>
+                    <rect x="6" y="5.5" width="12" height="4.5" rx="1"></rect>
+                </svg>
+            </span>
+        </a>
+
+        <a href="prompts/" class="hub-dock-item" title="Learning Prompts">
+            <span class="hub-dock-label">// prompts</span>
+            <span class="hub-dock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"></path>
+                    <line x1="8.5" y1="9" x2="15.5" y2="9"></line>
+                    <line x1="8.5" y1="12.5" x2="13" y2="12.5"></line>
+                </svg>
+            </span>
+        </a>
+
+        <a href="pages/" class="hub-dock-item" title="Pages">
+            <span class="hub-dock-label">// pages</span>
+            <span class="hub-dock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="1.5"></rect>
+                    <line x1="2" y1="8.5" x2="22" y2="8.5"></line>
+                    <line x1="6" y1="6.25" x2="6" y2="6.25"></line>
+                    <line x1="9.5" y1="6.25" x2="9.5" y2="6.25"></line>
+                </svg>
+            </span>
+        </a>
+
+        <a href="snippets/" class="hub-dock-item" title="Snippet Library">
+            <span class="hub-dock-label">// snippets</span>
+            <span class="hub-dock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="8 6 3 12 8 18"></polyline>
+                    <polyline points="16 6 21 12 16 18"></polyline>
+                    <line x1="13.5" y1="4.5" x2="10.5" y2="19.5"></line>
+                </svg>
+            </span>
+        </a>
+
+        <a href="resources/" class="hub-dock-item" title="Research Resources">
+            <span class="hub-dock-label">// resources</span>
+            <span class="hub-dock-icon">
+                <!-- Conical flask: the only round-bottomed glyph in the dock, so it stays
+                     readable at 22px next to the stacked-rect books and bracket snippets icons. -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="9" y1="3" x2="15" y2="3"></line>
+                    <path d="M10 3v6.2L4.7 17.9A2 2 0 0 0 6.4 21h11.2a2 2 0 0 0 1.7-3.1L14 9.2V3"></path>
+                    <line x1="7.6" y1="14.5" x2="16.4" y2="14.5"></line>
+                </svg>
+            </span>
+        </a>
+
+        <a href="apps/todo/" class="hub-dock-item" title="TaskMaster">
+            <span class="hub-dock-label">// tasks</span>
+            <span class="hub-dock-icon">
+                <!-- Stopwatch with a check: TaskMaster's cards are timed, so time + done,
+                     and it stays distinct from the four equal squares of the apps hub. -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="13.5" r="7.5"></circle>
+                    <line x1="10" y1="2.5" x2="14" y2="2.5"></line>
+                    <line x1="12" y1="2.5" x2="12" y2="6"></line>
+                    <polyline points="8.8 13.6 11.1 15.9 15.3 11.4"></polyline>
+                </svg>
+            </span>
+        </a>
+
+        <a href="skills/" class="hub-dock-item" title="Skills">
+            <span class="hub-dock-label">// skills</span>
+            <span class="hub-dock-icon">
+                <!-- A key cap with a slash: the board lists slash commands. -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3.5" width="18" height="17" rx="3"></rect>
+                    <line x1="10" y1="16.5" x2="14" y2="7.5"></line>
+                </svg>
+            </span>
+        </a>
+
+        <!-- <a href="presentations/" class="hub-dock-item" title="Technical Presentations">
+            <span class="hub-dock-label">// presentations</span>
+            <span class="hub-dock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="13" rx="1.5"></rect>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <polygon points="10 9 15 11 10 13" fill="currentColor" stroke="none"></polygon>
+                </svg>
+            </span>
+        </a> -->
+        </div>
+    </nav>
+
+    <script>
+        // Dock fold/unfold, shared by the hub dock (right) and the stats dock (left).
+        // Both always start folded — the + opens, the - closes.
+        function wireDock(dockId, toggleId, openLabel, closeLabel) {
+            const dock = document.getElementById(dockId);
+            const toggle = document.getElementById(toggleId);
+            if (!dock || !toggle) return;
+
+            const setOpen = (open) => {
+                dock.dataset.open = open ? 'true' : 'false';
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                toggle.setAttribute('aria-label', open ? closeLabel : openLabel);
+            };
+
+            setOpen(false);
+
+            toggle.addEventListener('click', () => {
+                setOpen(dock.dataset.open !== 'true');
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && dock.dataset.open === 'true') {
+                    setOpen(false);
+                    toggle.focus();
+                }
+            });
+
+            // Tapping anywhere else folds it back.
+            document.addEventListener('click', (e) => {
+                if (dock.dataset.open !== 'true') return;
+                if (dock.contains(e.target)) return;
+                setOpen(false);
+            });
+        }
+
+        wireDock('hubDock', 'hubDockToggle', 'Open site sections', 'Close site sections');
+        wireDock('statDock', 'statDockToggle', 'Show research statistics', 'Hide research statistics');
+    </script>
+
+
+    <div id="app">
+        <!-- Loading State -->
+        <div class="min-h-screen flex items-center justify-center">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global state for re-rendering
+        let appData = null;
+        let dataSource = "";
+
+        // --- BUILT-IN DATA (Fallback) ---
+        const DEFAULT_DATA = {
+    "lastUpdated": "27-NOV-2026",
+    "personalInfo": {
+        "name": "Ibrahim AbuAlhaol",
+        "title": "AI Technical Lead | PhD, PEng, SMIEEE",
+        "motto": "Work worth doing, in a place I love, with clean-hearted people.",
+        "email": "iabualhaol@gmail.com",
+        "location": "Ottawa, Canada",
+        "linkedin": "linkedin.com/in/abualhaol/",
+        "x": "https://x.com/ialhaol",
+        "googleScholar": "https://scholar.google.com/citations?user=UougQ9UAAAAJ",
+        "github": "https://github.com/alhaol",
+        "orcid": "https://orcid.org/0009-0009-9430-9044",
+        "semanticScholar": "https://www.semanticscholar.org/author/1808247",
+        "arxiv": "https://arxiv.org/a/abualhaol_i_1",
+        "summary": "AI Technical Lead and System Architect bridging the gap between academic research and industrial scale. An inventor with a robust patent portfolio, specializing in architecting Agentic AI, intelligent edge systems, and advanced cybersecurity solutions. Integrates System Engineering and Innovation Management to lead high-performing teams, delivering resilient solutions while empowering the next generation of engineering talent. Committed to ethical AI development and technical mentorship, fostering innovation from research concept to commercial deployment.",
+        "citations": 1201,
+        "conferences": 44,
+        "patentsGranted": 12,
+        "patentsFiled": 44,
+        "journals": 17
+    },
+    "education": [
+        {
+            "degree": "MEng in Technology Innovation Management",
+            "school": "Carleton University, Canada",
+            "year": "2014 - 2015",
+            "details": "GPA: 11.0/12.0 | Graduate Researcher",
+            "focus": "Specialized in Cybersecurity Architecture and Technology Management. Engineered custom cryptographic algorithms (AES/RSA) for end-to-end encryption services.",
+            "tags": [
+                "Security",
+                "System Design",
+                "Research"
+            ]
+        },
+        {
+            "degree": "PhD in Electrical and Computer Engineering",
+            "school": "University of Mississippi, USA",
+            "year": "2005 - 2008",
+            "details": "GPA: 4.0/4.0 | Sigma Xi & Phi Kappa Phi Honor Societies",
+            "focus": "Conducted advanced research in wireless systems (MIMO-OFDM). Served as Teaching Assistant for graduate modules on the theoretical foundations of AI: Statistical Analysis, Graph Theory, Coding Theory, and Random Signals.",
+            "tags": [
+                "Research",
+                "Wireless",
+                "AI"
+            ]
+        },
+        {
+            "degree": "MSc in Electrical Engineering",
+            "school": "Jordan University of Science & Technology",
+            "year": "2002 - 2004",
+            "details": "GPA: 84.4/100 | Academic Honors",
+            "focus": "Designed performance models for secure, multi-rate data transmission in constrained environments (Fast Frequency Hopping CDMA).",
+            "tags": [
+                "Research",
+                "Wireless"
+            ]
+        },
+        {
+            "degree": "BSc in Electrical Engineering",
+            "school": "Jordan University of Science & Technology",
+            "year": "1995 - 2000",
+            "details": "GPA: 84.4/100 | Telecommunications Engineering",
+            "focus": "Specialized in Telecommunications with a focus on optimizing short-range wireless networks.",
+            "tags": [
+                "System Design",
+                "Wireless"
+            ]
+        }
+    ],
+    "experience": [
+        {
+            "role": "AI Technical Lead",
+            "company": "Dell Technologies",
+            "location": "Ottawa, Canada",
+            "period": "2022 - Present",
+            "tags": [
+                "AI",
+                "System Design",
+                "Wireless",
+                "Research",
+                "Coding"
+            ],
+            "description": "Technical lead for Agentic AI and Knowledge Graph research, and steward of an AI IP program spanning five domains: Agentic AI & Computer-Using Agents, Knowledge Graphs & GNNs, O-RAN & wireless, edge hardware and sensing, and advanced AI systems. Architects multi-agent orchestration over Knowledge-Graph agent profiles, GNN-based network digital twins, and trust-scored LLM knowledge graphs with expert-in-the-loop verification. Drives multi-modal Agentic AI benchmarking and zero-touch automation across AI PC and NPU-class edge platforms."
+        },
+        {
+            "role": "Assistant Professor, Data Science",
+            "company": "Princess Sumaya University for Technology",
+            "location": "Amman, Jordan",
+            "period": "2020 - 2022",
+            "tags": [
+                "AI",
+                "Research",
+                "Coding"
+            ],
+            "description": "Directed the founding of the Data Science department; led the faculty committee to design industry-aligned BSc/MSc curricula and forged strategic partnerships. Represented the department in the multi-agency consortium drafting the Jordan National AI Ethics Charter."
+        },
+        {
+            "role": "Principal Data Scientist",
+            "company": "Huawei Technologies",
+            "location": "Ottawa, Canada",
+            "period": "2019 - 2020",
+            "tags": [
+                "AI",
+                "Security",
+                "Coding"
+            ],
+            "description": "Technical lead for AI-driven cybersecurity solutions. Architected adaptive Deep Learning frameworks for threat detection, fortifying systems against zero-day attacks in real-time log streams."
+        },
+        {
+            "role": "Senior Data Scientist",
+            "company": "Larus Technologies",
+            "location": "Ottawa, Canada",
+            "period": "2017 - 2019",
+            "tags": [
+                "AI",
+                "Coding",
+                "System Design"
+            ],
+            "description": "Designed scalable Decision Support Systems (DSS) aligned with stakeholder requirements. Engineered predictive analytics models and robust data pipelines for logistics optimization."
+        },
+        {
+            "role": "Cybersecurity Research Scientist",
+            "company": "VENUS Cybersecurity / Carleton U",
+            "location": "Ottawa, Canada",
+            "period": "2014 - 2017",
+            "tags": [
+                "Security",
+                "Research",
+                "Coding"
+            ],
+            "description": "Led R&D initiatives to architect real-time anomaly detection solutions for large-scale network routing. Designed machine learning models to mitigate IP Prefix Hijacking and DDoS attacks."
+        },
+        {
+            "role": "Assistant Professor",
+            "company": "Khalifa University",
+            "location": "UAE",
+            "period": "2009 - 2014",
+            "tags": [
+                "Wireless",
+                "Research"
+            ],
+            "description": "Educated and mentored engineering students. Supervised advanced research on Multi-carrier Relay Systems and UAV networks, facilitating projects in Cognitive Radio Networks."
+        },
+        {
+            "role": "Wireless System Engineer",
+            "company": "Broadcom Corporation",
+            "location": "San Diego, USA",
+            "period": "2008 - 2009",
+            "tags": [
+                "Wireless",
+                "System Design",
+                "Coding"
+            ],
+            "description": "Conducted system-level analysis and optimization of 3G/4G wireless core components in cross-functional engineering environments. Validated RF/RX front-end performance."
+        }
+    ],
+    "publications": [
+        {
+            "title": "Beyond Binary Benchmarks: Telemetry-Grounded Evaluation of On-Device Computer-Using Agents",
+            "category": "Conference",
+            "id": "NeurIPS 2026 Workshop: SLMs for Agentic Systems",
+            "tags": [
+                "AI"
+            ],
+            "link": "https://neurips.cc/virtual/2026/171317",
+            "desc": "Telemetry-grounded evaluation of on-device computer-using agents: per-step latency, token growth and VRAM on client hardware, and AgOS raising task success from 57% to 71% on a consumer AI PC."
+        },
+        {
+            "title": "Digital Twin for Mobile Network Energy Efficiency",
+            "category": "Patent",
+            "id": "U.S. Patent 12,445,869 (2025)",
+            "tags": [
+                "AI",
+                "Wireless"
+            ],
+            "link": "assets/pdfs/granted_patents/US-12445869-B2_granted.pdf",
+            "desc": "Architected an AI-driven digital twin that predicts traffic and adapts base-station sleep modes to cut mobile-network energy consumption."
+        },
+        {
+            "title": "Generalized Framework for Network Incident Management",
+            "category": "Patent",
+            "id": "U.S. Patent 12,750,286 (2026)",
+            "tags": [
+                "AI",
+                "Wireless"
+            ],
+            "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12750286",
+            "desc": "Agentic foundation models turn raw radio-network data into a plain picture of network state, combine it with KPIs, a GNN and a knowledge base, and propose fixes that an agent checks before they reach the network."
+        },
+        {
+            "title": "GNN-Based Network Digital Twin for O-RAN",
+            "category": "Patent",
+            "id": "U.S. Patent 12,302,162 (2025)",
+            "tags": [
+                "AI",
+                "Wireless"
+            ],
+            "link": "assets/pdfs/granted_patents/US12302162B2_granted.pdf",
+            "desc": "Granted hybrid digital twin pairing recurrent networks for temporal dynamics with graph neural networks for topology, reproducing O-RAN spatiotemporal behaviour at high fidelity for real-time prediction."
+        },
+        {
+            "title": "Federated/Transfer Learning for O-RAN LLMs",
+            "category": "Patent App",
+            "id": "U.S. App 19/039407 (2025)",
+            "tags": [
+                "AI",
+                "Wireless"
+            ],
+            "link": "",
+            "desc": "Applied federated and transfer learning to train Large Language Models (LLMs) in O-RAN, enabling privacy-preserving AI/ML."
+        },
+        {
+            "title": "Multivariate Malware Detection Methods and Systems",
+            "category": "Patent",
+            "id": "U.S. Patent 12,093,388 (2024)",
+            "tags": [
+                "Security",
+                "AI"
+            ],
+            "link": "assets/pdfs/granted_patents/US12093388_granted.pdf",
+            "desc": "Engineered a multivariate ensemble Deep Learning framework that fuses six PE-file feature spaces to detect zero-day and evasive malware."
+        },
+        {
+            "title": "System, Method and Apparatus for Malicious Software Detection",
+            "category": "Patent",
+            "id": "U.S. Patent 11,574,054 (2023)",
+            "tags": [
+                "Security",
+                "AI"
+            ],
+            "link": "assets/pdfs/granted_patents/US11574054_granted.pdf",
+            "desc": "Developed a MinHash/LSH-Forest + CNN-Autoencoder pipeline for high-TPR, low-FPR detection of obfuscated PE-file malware."
+        },
+        {
+            "title": "End-to-End Jordanian Dialect Speech-to-Text Framework",
+            "category": "Journal",
+            "id": "Frontiers in AI (2023)",
+            "tags": [
+                "AI"
+            ],
+            "link": "https://drive.google.com/file/d/1mmJsPrZ0Ws7rFaETVZTGFNwLvvkgLZya/view?usp=sharing",
+            "desc": "Developed a self-supervised learning framework for speech-to-text conversion of Jordanian dialect, advancing NLP capabilities."
+        },
+        {
+            "title": "Fake Base Station Detection Using Graph Analysis",
+            "category": "Patent",
+            "id": "U.S. Patent 12,739,643 (2026)",
+            "tags": [
+                "Security",
+                "AI"
+            ],
+            "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12739643",
+            "desc": "Detects rogue cell towers by ensembling temporal graph machine learning with statistical anomaly detection, flagging spoofed base stations through structural and temporal transition anomalies."
+        },
+        {
+            "title": "On Building Machine Learning Pipelines for Android Malware Detection",
+            "category": "Journal",
+            "id": "Cybersecurity (2022)",
+            "tags": [
+                "Security",
+                "AI"
+            ],
+            "link": "https://drive.google.com/file/d/1jktxQTZEMBAFbXtFdcNPW6C0d1SVX7NN/view?usp=sharing",
+            "desc": "Constructed robust, production-ready ML pipelines specifically designed to identify malicious Android applications."
+        },
+        {
+            "title": "Preserving User Privacy in Personalized Networks",
+            "category": "Journal",
+            "id": "IEEE Networking Letters (2021)",
+            "tags": [
+                "Security",
+                "Wireless",
+                "AI"
+            ],
+            "link": "https://drive.google.com/file/d/1sLoRjEjbRNwr5NmcZcF5rjdMkEDg5DxD/view?usp=sharing",
+            "desc": "Developed a privacy-centric framework using differential privacy techniques to balance network personalization with user data protection."
+        },
+        {
+            "title": "Intelligent Reflecting Surfaces Assisted UAV Communications for IoT Networks",
+            "category": "Journal",
+            "id": "IEEE Trans. Green Comm. & Networking (2021)",
+            "tags": [
+                "Wireless"
+            ],
+            "link": "https://doi.org/10.1109/TGCN.2021.3068739",
+            "desc": "Analyzed the performance of IoT links in which an intelligent reflecting surface assists a UAV relay, quantifying the gains available from IRS-aided aerial communication under realistic fading."
+        },
+        {
+            "title": "User Persona in Personalized Wireless Networks",
+            "category": "Conference",
+            "id": "IEEE VTC2020-Fall",
+            "tags": [
+                "AI",
+                "Wireless"
+            ],
+            "link": "https://drive.google.com/file/d/1C1JzFzJmWHxwEQFy6kg3AUl50IcCsGfi/view?usp=sharing",
+            "desc": "Designed a Deep Neural Network framework to predict real-time user satisfaction, bridging the gap between QoS and QoE."
+        }
+    ],
+    "recentActivities": [
+        {
+            "date": "Nov 2026",
+            "title": "Patent Grant: LLM-Based Micro-Ontology Construction",
+            "type": "Achievement",
+            "desc": "U.S. Patent 12,817,847 issues Dec 1, 2026, bringing my granted U.S. patents to 12: nine with Dell, two with Huawei and one with Carleton University.",
+            "link": "https://patentcenter.uspto.gov/applications/19056037"
+        },
+        {
+            "date": "Nov 2026",
+            "title": "Paper Accepted: NeurIPS 2026 Workshop",
+            "type": "Achievement",
+            "desc": "Beyond Binary Benchmarks: Telemetry-Grounded Evaluation of On-Device Computer-Using Agents, with Samreen Anjum, Muhammad Saad and Gwenael Poitau, at the NeurIPS 2026 workshop on SLMs for Agentic Systems in Paris.",
+            "link": "https://neurips.cc/virtual/2026/171317"
+        },
+        {
+            "date": "Oct 2026",
+            "title": "Patent Grants: XR Signaling, Proximity and Wearable Authentication",
+            "type": "Achievement",
+            "desc": "Awarded U.S. Patents 12,772,062 (Oct 20), 12,777,354 (Oct 27) and 12,783,619 (Nov 3).",
+            "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12783619"
+        },
+        {
+            "date": "Sep 2026",
+            "title": "Patent Grants: Fake Base Station Detection and Network Incident Management",
+            "type": "Achievement",
+            "desc": "Awarded U.S. Patents 12,739,643 (Sep 15) and 12,750,286 (Sep 29).",
+            "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12739643"
+        },
+        {
+            "date": "Jul 2026",
+            "title": "Patent Grant: Next-Best Node Selection Against Fake Base Stations",
+            "type": "Achievement",
+            "desc": "Awarded U.S. Patent 12,677,205.",
+            "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12677205"
+        },
+        {
+            "date": "Oct 2025",
+            "title": "Patent Grant: Digital Twin for Mobile Network Energy Efficiency",
+            "type": "Achievement",
+            "desc": "Awarded U.S. Patent 12,445,869 for a digital-twin system that predicts traffic and adapts base-station sleep modes to cut mobile-network energy use.",
+            "link": "assets/pdfs/granted_patents/US-12445869-B2_granted.pdf"
+        },
+        {
+            "date": "May 2025",
+            "title": "Patent Grant: GNN Digital Twin for O-RAN",
+            "type": "Achievement",
+            "desc": "Awarded U.S. Patent 12,302,162 for pioneering work in O-RAN automation using Recurrent Graph Neural Networks.",
+            "link": "assets/pdfs/granted_patents/US12302162B2_granted.pdf"
+        },
+        {
+            "date": "Apr 2025",
+            "title": "Patent Filing: Gesture-Based Continuous Authentication",
+            "type": "Innovation",
+            "desc": "Filed a U.S. patent application for a continuous-authentication mechanism that applies statistical models to gesture data.",
+            "link": ""
+        },
+        {
+            "date": "Mar 2025",
+            "title": "Patent Filing: Edge Data Reconstruction from Incomplete Sensing",
+            "type": "Innovation",
+            "desc": "Filed a U.S. patent application for an AI/ML strategy that reconstructs datasets from intentionally incomplete sensor data to optimize edge bandwidth.",
+            "link": ""
+        },
+        {
+            "date": "Feb 2025",
+            "title": "Patent Filings: LLM-Based Ontology Construction & Long-Term Proximity Auth",
+            "type": "Innovation",
+            "desc": "Submitted five U.S. patent applications covering LLM-driven macro/micro ontology construction, ontology node augmentation, vector-database time efficiency, and long-term proximity-pattern security.",
+            "link": ""
+        },
+        {
+            "date": "Jan 2025",
+            "title": "Patent Filings: O-RAN Foundational Models, Digital Twins & Federated LLMs",
+            "type": "Innovation",
+            "desc": "Filed U.S. patent applications (now published) spanning network incident management, private 5G/6G design, multi-modal agentic foundation models, KG-based policy generation, agentic digital twins, federated O-RAN LLMs, and passive wearable metasurfaces.",
+            "link": ""
+        },
+        {
+            "date": "Nov 2024",
+            "title": "Patent Filing: Dual-Encoder GNN Entity Resolution",
+            "type": "Innovation",
+            "desc": "Filed a U.S. patent application for a dual-encoder Graph Neural Network model that delivers high-accuracy entity resolution.",
+            "link": ""
+        },
+        {
+            "date": "Sep 2024",
+            "title": "Patent Grant: Multivariate Malware Detection",
+            "type": "Achievement",
+            "desc": "Awarded U.S. Patent 12,093,388 for a multivariate ensemble deep neural network that fuses six PE-file feature spaces to detect zero-day malware.",
+            "link": "assets/pdfs/granted_patents/US12093388_granted.pdf"
+        },
+        {
+            "date": "Jun 2024",
+            "title": "Patent Filing: Adaptive Radio Configuration",
+            "type": "Innovation",
+            "desc": "Filed a U.S. patent application for adaptive radio configuration that lets devices self-tune to 5G/6G network conditions.",
+            "link": ""
+        },
+        {
+            "date": "2024",
+            "title": "Certification: Efficient LLM Customization",
+            "type": "Learning",
+            "desc": "Completed advanced specialized training from NVIDIA in Efficient Large Language Model Customization.",
+            "link": ""
+        },
+        {
+            "date": "Dec 2023",
+            "title": "Patent Filing: Fake Base Station Detection via Temporal Graphs",
+            "type": "Innovation",
+            "desc": "Filed a U.S. patent application for a security framework that detects fake base stations using temporal Knowledge Graph analysis and anomaly detection.",
+            "link": ""
+        },
+        {
+            "date": "Nov 2023",
+            "title": "Patent Filing: Predictive XR User-Behavior Signaling",
+            "type": "Innovation",
+            "desc": "Filed a U.S. patent application for a proactive 5G/6G signaling system that pre-allocates resources for Extended Reality based on predicted user behavior.",
+            "link": ""
+        },
+        {
+            "date": "Oct 2023",
+            "title": "Patent Filing: Dynamic Base-Station Idle-Mode Barring",
+            "type": "Innovation",
+            "desc": "Filed a U.S. patent application for a dynamic barring mechanism that optimizes 5G/6G base-station idle modes and reduces congestion.",
+            "link": ""
+        },
+        {
+            "date": "Feb 2023",
+            "title": "Patent Grant: Malicious Software Detection",
+            "type": "Achievement",
+            "desc": "Awarded U.S. Patent 11,574,054 for a MinHash/LSH-Forest + CNN-Autoencoder pipeline that detects obfuscated PE-file malware with high TPR and low FPR.",
+            "link": "assets/pdfs/granted_patents/US11574054_granted.pdf"
+        }
+    ],
+    "allPublications": [
+        {
+            "date": "Dec 2026",
+            "title": "Large Language Model-Based Processes for Augmenting and Creating Micro-Ontologies",
+            "type": "Granted Patent",
+            "desc": "Created a process to generate specialized micro-ontologies with LLMs, enabling rapid Knowledge Graph development. Granted as U.S. Patent 12,817,847 (issues Dec 1, 2026).",
+            "link": "https://patentcenter.uspto.gov/applications/19056037"
+        },
+        {
+            "date": "Nov 2026",
+            "title": "Utilizing Passive Wearable Devices to Capture Device Interaction Data for Supplementary Authentication",
+            "type": "Granted Patent",
+            "desc": "Devised a supplementary authentication method using passive wearable data for a continuous, unobtrusive security layer. Granted as U.S. Patent 12,783,619.",
+            "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12783619"
+        },
+        {
+            "date": "Oct 2026",
+            "title": "Long-Term Pattern Recognition Using Proximity Detection for Security Applications",
+            "type": "Granted Patent",
+            "desc": "Created a context-aware security system that learns user habits via long-term proximity data for enhanced authentication. Granted as U.S. Patent 12,772,062.",
+            "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12772062"
+        },
+        {
+            "date": "Oct 2026",
+            "title": "Proactive Signaling of Predicted Extended Reality User Behavior",
+            "type": "Granted Patent",
+            "desc": "Designed a proactive 5G/6G signaling system using predictive analytics to pre-allocate resources for XR. Granted as U.S. Patent 12,777,354.",
+            "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12777354"
+        },
+        {
+            "date": "Sep 2026",
+            "title": "Generalized Framework for Network Incident Management",
+            "type": "Granted Patent",
+            "desc": "Designed an adaptable framework for network security incident management, improving infrastructure resilience. Granted as U.S. Patent 12,750,286.",
+            "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12750286"
+        },
+        {
+            "date": "Sep 2026",
+            "title": "Fake Base Station Detection Using Temporal Graph Analysis and Anomaly Detection",
+            "type": "Granted Patent",
+            "desc": "Pioneered a security framework to detect fake base stations using temporal Knowledge Graph analysis/anomaly detection. Granted as U.S. Patent 12,739,643.",
+            "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12739643"
+        },
+        {
+            "date": "Jul 2026",
+            "title": "Selecting or Accessing a Next-Best Node Based on a Criterion Being Satisfied with Respect to a Fake Base Station",
+            "type": "Granted Patent",
+            "desc": "Developed a dynamic barring mechanism to optimize idle mode in 5G/6G base stations, reducing congestion. Granted as U.S. Patent 12,677,205.",
+            "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12677205"
+        },
+        {
+            "date": "Oct 2025",
+            "title": "Method and system for using a digital twin of a mobile network to provide energy efficiency",
+            "type": "Granted Patent",
+            "desc": "Pioneered an AI-driven digital twin to cut mobile network energy use, simulating 5G/6G power-saving scenarios.",
+            "link": "assets/pdfs/granted_patents/US-12445869-B2_granted.pdf"
+        },
+        {
+            "date": "May 2025",
+            "title": "Methods and processes to enable RNN-GNN-based network digital twin for O-RAN",
+            "type": "Granted Patent",
+            "desc": "Architected a novel hybrid AI/ML digital twin for O-RAN integrating RNN/GNN models to capture temporal/spatial network dynamics.",
+            "link": "assets/pdfs/granted_patents/US12302162B2_granted.pdf"
+        },
+        {
+            "date": "Sep 2024",
+            "title": "Multivariate malware detection methods and systems",
+            "type": "Granted Patent",
+            "desc": "Advanced cybersecurity with a deep learning multivariate malware detection engine to find zero-day/evasive threats.",
+            "link": "assets/pdfs/granted_patents/US12093388_granted.pdf"
+        },
+        {
+            "date": "Aug 2023",
+            "title": "Enabling wireless network personalization using zone of tolerance modeling and predictive analytics",
+            "type": "Granted Patent",
+            "desc": "Addressed network inefficiency with an AI framework for predictive, personalized QoS and dynamic resource allocation.",
+            "link": "https://drive.google.com/file/d/15ou18rumZ-DhRZgEWI_XDzrUC_Cw5uKf/view?usp=sharing"
+        },
+        {
+            "date": "Feb 2023",
+            "title": "System, method and apparatus for malicious software detection",
+            "type": "Granted Patent",
+            "desc": "Developed a cybersecurity method to detect obfuscated malware via a multi-stage AI/ML pipeline using feature hashing.",
+            "link": "assets/pdfs/granted_patents/US11574054_granted.pdf"
+        },
+        {
+            "date": "Apr 2025",
+            "title": "User Authentication in Computer Devices Through Statistical Analysis of Gesture Data",
+            "type": "Patent Application",
+            "desc": "Developed a security mechanism for continuous authentication by applying statistical models to gesture data.",
+            "link": ""
+        },
+        {
+            "date": "Mar 2025",
+            "title": "Intentionally Incomplete Data Sensing for Correlated Data Reconstruction at the Edge",
+            "type": "Patent Application",
+            "desc": "Designed a Data Management strategy with AI/ML to reconstruct datasets from incomplete sensor data, optimizing edge bandwidth.",
+            "link": ""
+        },
+        {
+            "date": "Feb 2025",
+            "title": "Large Language Model-Based Processes for Augmenting and Creating Macro-Ontologies",
+            "type": "Patent Application",
+            "desc": "Developed a process using LLMs to auto-augment/construct large-scale ontologies, improving Knowledge Graph scalability.",
+            "link": ""
+        },
+        {
+            "date": "Feb 2025",
+            "title": "Large Language Model-Based Processes for Augmenting/Creating Ontology Nodes",
+            "type": "Patent Application",
+            "desc": "Automated ontology node creation/augmentation with LLMs, accelerating Knowledge Graph development for AI/ML.",
+            "link": ""
+        },
+        {
+            "date": "Feb 2025",
+            "title": "Vector Database-Based Time Efficient Process for Entry Inclusion",
+            "type": "Patent Application",
+            "desc": "Engineered a time-efficient data inclusion process for vector databases, accelerating ingestion for large-scale AI/ML systems.",
+            "link": ""
+        },
+        {
+            "date": "Jan 2025",
+            "title": "Risk Mitigation in Networks",
+            "type": "Patent Application",
+            "desc": "Developed a proactive framework to identify/mitigate security risks, enhancing network resilience.",
+            "link": ""
+        },
+        {
+            "date": "Jan 2025",
+            "title": "Private Network Design and Optimization",
+            "type": "Patent Application",
+            "desc": "Designed a framework for automated design/optimization of private 5G/6G networks for enterprise solutions.",
+            "link": ""
+        },
+        {
+            "date": "Jan 2025",
+            "title": "Network Data Compression with Multi-Modal Agentic Foundation Model",
+            "type": "Patent Application",
+            "desc": "Developed a multi-modal Agentic AI for intelligent network data compression, reducing 5G/6G data overhead.",
+            "link": ""
+        },
+        {
+            "date": "Jan 2025",
+            "title": "Federated/Transfer Learning for O-RAN LLMs",
+            "type": "Patent Application",
+            "desc": "Applied federated/transfer learning to train LLMs in O-RAN, enabling privacy-preserving AI/ML in 5G/6G networks.",
+            "link": ""
+        },
+        {
+            "date": "Jan 2025",
+            "title": "Network Policy Generation Using Knowledge Graphs and Generative Models",
+            "type": "Patent Application",
+            "desc": "Automated network policy generation with Knowledge Graphs and generative AI/ML for secure, consistent configurations.",
+            "link": ""
+        },
+        {
+            "date": "Jan 2025",
+            "title": "Network Digital Twin with Agentic Model and Knowledge Graph",
+            "type": "Patent Application",
+            "desc": "Created a digital twin with Agentic AI and Knowledge Graph for real-time simulation/analysis for 5G/6G optimization.",
+            "link": ""
+        },
+        {
+            "date": "Jan 2025",
+            "title": "System and Method to Leverage Agentic Foundational Models to Enhance Graph Neural Networks in Mobile Communication",
+            "type": "Patent Application",
+            "desc": "Enhanced GNNs with Agentic AI models for mobile communications, improving AI/ML analytics in complex networks.",
+            "link": ""
+        },
+        {
+            "date": "Jan 2025",
+            "title": "Method to Enhance Network Performance Using a Task-Agnostic Graph Abstraction and AFMs",
+            "type": "Patent Application",
+            "desc": "Developed a task-agnostic Knowledge Graph abstraction with Agentic AI for a flexible AI/ML network optimization framework.",
+            "link": ""
+        },
+        {
+            "date": "Jan 2025",
+            "title": "Trust Scoring of LLM-Based KG with Expert in the Loop",
+            "type": "Patent Application",
+            "desc": "Established a trust scoring system for LLM-generated Knowledge Graphs with human-in-the-loop to ensure AI accuracy.",
+            "link": ""
+        },
+        {
+            "date": "Jan 2025",
+            "title": "Systems and Methods for Radio Area Network Foundational Model Tuning Using Network Feedback and Reinforcement Learning",
+            "type": "Patent Application",
+            "desc": "Designed a system to tune RAN AI/ML models with reinforcement learning/network feedback for adaptive 5G/6G networks.",
+            "link": ""
+        },
+        {
+            "date": "Jan 2025",
+            "title": "Wide-Angle Orientation-Insensitive Wearable Device",
+            "type": "Patent Application",
+            "desc": "Designed a wide-angle, orientation-insensitive wearable for robust 5G/6G sensor/communication performance.",
+            "link": ""
+        },
+        {
+            "date": "Jan 2025",
+            "title": "Wide-Angle Distance-Insensitive Unit Cell Design for Passive Wearable Metasurfaces",
+            "type": "Patent Application",
+            "desc": "Engineered a unit cell for passive wearable metasurfaces, ensuring consistent performance for 5G/6G.",
+            "link": ""
+        },
+        {
+            "date": "Nov 2024",
+            "title": "Dual Encoder GNNs for Enhanced Entity Resolution",
+            "type": "Patent Application",
+            "desc": "Developed an advanced AI/ML model using dual-encoder GNNs for high-accuracy entity resolution.",
+            "link": ""
+        },
+        {
+            "date": "Jun 2024",
+            "title": "Local Device Radio Configuration Adaptation",
+            "type": "Patent Application",
+            "desc": "Created a system for adaptive radio configuration, enabling devices to adjust to 5G/6G network conditions.",
+            "link": ""
+        },
+        {
+            "date": "2023",
+            "title": "End-to-end Jordanian dialect speech-to-text self-supervised learning framework",
+            "type": "Journal",
+            "desc": "Developed a self-supervised learning framework for speech-to-text conversion of Jordanian dialect, advancing NLP capabilities.",
+            "link": "https://drive.google.com/file/d/1mmJsPrZ0Ws7rFaETVZTGFNwLvvkgLZya/view?usp=sharing"
+        },
+        {
+            "date": "2023",
+            "title": "A Generalized Data-Driven Modelling for COVID-19 Pandemic Outbreak: Jordan Case Study",
+            "type": "Journal",
+            "desc": "Compared a compartmental mathematical model against three data-driven models - a feed-forward neural network, stacked LSTM and bidirectional LSTM - to model the share of positive qPCR tests in Jordan, showing both families can support disease-spread planning.",
+            "link": "https://doi.org/10.46338/ijetae0223_19"
+        },
+        {
+            "date": "2022",
+            "title": "On building machine learning pipelines for Android malware detection",
+            "type": "Journal",
+            "desc": "Constructed robust, production-ready ML pipelines specifically designed to identify malicious Android applications.",
+            "link": "https://drive.google.com/file/d/1jktxQTZEMBAFbXtFdcNPW6C0d1SVX7NN/view?usp=sharing"
+        },
+        {
+            "date": "2021",
+            "title": "Preserving User Privacy in Personalized Networks",
+            "type": "Journal",
+            "desc": "Proposed a framework to preserve user privacy in personalized wireless networks using differential privacy techniques.",
+            "link": "https://drive.google.com/file/d/1sLoRjEjbRNwr5NmcZcF5rjdMkEDg5DxD/view?usp=sharing"
+        },
+        {
+            "date": "2021",
+            "title": "A Survey on Cross-Architectural IoT Malware Threat Hunting",
+            "type": "Journal",
+            "desc": "Comprehensive survey analyzing cross-architecture IoT malware attack vectors and defense mechanisms.",
+            "link": "https://drive.google.com/file/d/1WSr-RAtQytiqnFemkRHkcuOCpCnfcWsA/view?usp=sharing"
+        },
+        {
+            "date": "2021",
+            "title": "Intelligent Reflecting Surfaces Assisted UAV Communications for IoT Networks: Performance Analysis",
+            "type": "Journal",
+            "desc": "Performance analysis of IoT links in which an intelligent reflecting surface assists UAV-based communication, characterizing the gains available from IRS-aided aerial relaying under realistic fading.",
+            "link": "https://doi.org/10.1109/TGCN.2021.3068739"
+        },
+        {
+            "date": "2021",
+            "title": "Phishing Website Detection Using Multilayer Perceptron",
+            "type": "Journal",
+            "desc": "Client-side phishing detection that derives 30 features from the URL alone and classifies them with a multilayer perceptron, trained on a dataset of 11,055 labelled sites.",
+            "link": "https://www.abacademies.org/articles/phishing-website-detection-using-multilayer-perceptron.pdf"
+        },
+        {
+            "date": "2020",
+            "title": "Personalized Resource Allocation in Wireless Networks",
+            "type": "Journal",
+            "desc": "Investigated AI/ML approaches for personalized resource allocation in wireless networks to enhance user experience.",
+            "link": "https://drive.google.com/file/d/1lFy1X7wAqY-Uj8eOGHPkyqv3kh5Vcaur/view?usp=sharing"
+        },
+        {
+            "date": "2020",
+            "title": "Big Data-Driven AI-based Framework to Enable Personalization in Wireless Networks",
+            "type": "Journal",
+            "desc": "Proposed a holistic Big Data and AI architecture to transition wireless networks to user-centric service models.",
+            "link": "https://drive.google.com/file/d/1dbB9Dw514aqFqHaHz9Q9vXzAeI1VJxaU/view?usp=sharing"
+        },
+        {
+            "date": "2018",
+            "title": "Modeling the Speed-based Vessel Schedule Recovery Problem",
+            "type": "Journal",
+            "desc": "Formulated a mathematical optimization model for maritime logistics utilizing intelligent vessel speed adjustments.",
+            "link": "https://drive.google.com/file/d/1aY-h4i5A1oXoSOfCHegnyWcpqgBppo-c/view?usp=sharing"
+        },
+        {
+            "date": "2017",
+            "title": "Combining Exploratory Analysis and Automated Analysis for Anomaly Detection",
+            "type": "Journal",
+            "desc": "Explored hybrid methods for anomaly detection combining automated analysis with exploratory data techniques.",
+            "link": "https://drive.google.com/file/d/1vF90PHl4nJMntfsY5xESHkL20ClHbV7a/view?usp=sharing"
+        },
+        {
+            "date": "2016",
+            "title": "License Compliance in Open Source Cybersecurity Projects",
+            "type": "Journal",
+            "desc": "Analyzed license compliance issues within open-source cybersecurity projects.",
+            "link": "https://drive.google.com/file/d/1ko0xDHVUEQAqwLY2apXloa4cP95ziF2F/view?usp=sharing"
+        },
+        {
+            "date": "2012",
+            "title": "Performance Enhancements of MIMO-OFDM system",
+            "type": "Journal",
+            "desc": "Investigated performance enhancement techniques for MIMO-OFDM wireless systems.",
+            "link": "https://drive.google.com/file/d/1mKXwwwFdDn9y46EbewdAMe8NjDOzFhl9/view?usp=sharing"
+        },
+        {
+            "date": "2011",
+            "title": "Unified Analysis of Optimized Relay-based Wireless Systems",
+            "type": "Journal",
+            "desc": "Presented a unified analysis framework for optimized relay-based wireless communication systems.",
+            "link": "https://drive.google.com/file/d/1Rei_PsDUiEE7EDPPwWQ_58xksXAbL8OC/view?usp=sharing"
+        },
+        {
+            "date": "2011",
+            "title": "Performance analysis of cooperative multi-carrier relay-based UAV networks",
+            "type": "Journal",
+            "desc": "Analyzed the performance of cooperative multi-carrier relay-based networks specifically for UAV applications.",
+            "link": "https://drive.google.com/file/d/1xxGVf0Jm20ARKr1P4BSN7YC6ToqtjYqA/view?usp=sharing"
+        },
+        {
+            "date": "2011",
+            "title": "Enhanced Iterative-based ZP-OFDM Receiver in Multi Relay Cooperative Networks",
+            "type": "Journal",
+            "desc": "Proposed an enhanced iterative ZP-OFDM receiver design for multi-relay cooperative networks.",
+            "link": "https://drive.google.com/file/d/150Nq9vEo8fqNLZD_kKz2ufiFaXb_AW7j/view?usp=sharing"
+        },
+        {
+            "date": "2009",
+            "title": "Throughput Optimization of Cooperative Teleoperated UGV Network",
+            "type": "Journal",
+            "desc": "focused on optimizing throughput for cooperative teleoperated Unmanned Ground Vehicle (UGV) networks.",
+            "link": "https://drive.google.com/file/d/1mqhcY27Y9Om_4GGbhgtyWmDQbLHmdJHY/view?usp=sharing"
+        },
+        {
+            "date": "2026",
+            "title": "Beyond Binary Benchmarks: Telemetry-Grounded Evaluation of On-Device Computer-Using Agents",
+            "type": "Conference",
+            "desc": "S. Anjum, M. Saad, I. AbuAlhaol, G. Poitau. NeurIPS 2026 Workshop: SLMs for Agentic Systems, Paris. Telemetry harness for UI-TARS on OSWorld across H100 and workstation tiers, plus AgOS on a consumer AI PC (57% to 71% task success). Poster page links the OpenReview forum (openreview.net/forum?id=5KCbjH8MUC).",
+            "link": "https://neurips.cc/virtual/2026/171317"
+        },
+        {
+            "date": "2024",
+            "title": "An Ensemble Approach for Fake Base Station Detection using Temporal Graph Analysis and Anomaly Detection",
+            "type": "Conference",
+            "desc": "S. Sun, I. Abualhaol, G. Poitau, A. Esswie, M. Repeta. 2024 Wireless Telecommunications Symposium (WTS).",
+            "link": "https://doi.org/10.1109/WTS60164.2024.10536680"
+        },
+        {
+            "date": "2022",
+            "title": "A holistic assessment of the carbon footprint of NOOR, a very large Arabic Language Model",
+            "type": "Conference",
+            "desc": "Conducted an environmental impact assessment of training 'NOOR', establishing benchmarks for sustainable AI.",
+            "link": "https://drive.google.com/file/d/1SOIifGnDuzErA6THq_E4IjaT7oOB9gyJ/view?usp=sharing"
+        },
+        {
+            "date": "2021",
+            "title": "User Satisfaction Prediction Framework for Personalized Wireless Networks: A DNN Approach",
+            "type": "Conference",
+            "desc": "Designed a DNN framework to predict real-time user satisfaction, bridging the gap between QoS and QoE.",
+            "link": "https://drive.google.com/file/d/1hDh0l70ezJHdPf2abZ8FuW079PbbNw3e/view?usp=sharing"
+        },
+        {
+            "date": "2020",
+            "title": "User Persona in Personalized Wireless Networks: A Big Data-Driven Prediction Framework",
+            "type": "Conference",
+            "desc": "Developed a Big Data-driven prediction framework to model user personas for hyper-personalized service delivery.",
+            "link": "https://drive.google.com/file/d/1C1JzFzJmWHxwEQFy6kg3AUl50IcCsGfi/view?usp=sharing"
+        },
+        {
+            "date": "2020",
+            "title": "Distributed Multi-Objective Cooperative Coevolution Algorithm for Big-Data-Enabled Vessel Schedule Recovery Problem",
+            "type": "Conference",
+            "desc": "Scaled the granulated speed-based vessel schedule recovery problem to thousands of speed variables mined from AIS data by decomposing it with a distributed multi-objective cooperative coevolutionary algorithm.",
+            "link": "https://ieeexplore.ieee.org/document/9215999/"
+        },
+        {
+            "date": "2019",
+            "title": "A Synthetic Dataset Modeling for Data-Driven AI-Based Personalized Wireless Networks",
+            "type": "Conference",
+            "desc": "Modeled synthetic datasets to enable research into data-driven, AI-based personalized wireless networks.",
+            "link": "https://drive.google.com/file/d/1vKAGYCJXi_E5MebB64lmprQT3h3QEo1T/view?usp=sharing"
+        },
+        {
+            "date": "2019",
+            "title": "Dataset Modeling for Data-Driven AI-based Personalized Wireless Networks",
+            "type": "Conference",
+            "desc": "Presented methodologies for modeling datasets required for AI-driven personalization in wireless networks.",
+            "link": "https://drive.google.com/file/d/1eZL_la0dwvkdixZAyXWq40npanAiAGfy/view?usp=sharing"
+        },
+        {
+            "date": "2019",
+            "title": "A Mixed Framework to Support Heterogeneous Collection Asset Scheduling",
+            "type": "Conference",
+            "desc": "Combined a graph-based hybrid genetic algorithm, discrete-event simulation and deep neural networks to schedule heterogeneous surveillance collection assets, predicting track trajectories and target behaviour to inform acquisition planning.",
+            "link": "https://doi.org/10.1145/3319619.3326889"
+        },
+        {
+            "date": "2018",
+            "title": "Data-Driven Vessel Service Time Forecasting using Long Short-Term Memory Recurrent Neural Networks",
+            "type": "Conference",
+            "desc": "Implemented LSTM-RNN models to forecast vessel service times with high precision by mining AIS data.",
+            "link": "https://drive.google.com/file/d/1C6IUhOP7wR17Mrzi_Yf5yfILFKBtm5lN/view?usp=sharing"
+        },
+        {
+            "date": "2018",
+            "title": "Mining Port Congestion Indicators from Big AIS Data",
+            "type": "Conference",
+            "desc": "Developed unsupervised learning algorithms to extract hidden congestion indicators from raw maritime traffic data.",
+            "link": "https://drive.google.com/file/d/12MfHxR18_3kTMP1U7wozsxTdAUPC1jjL/view?usp=sharing"
+        },
+        {
+            "date": "2017",
+            "title": "Data Caching and Selection in 5G Networks Using F2F Communication",
+            "type": "Conference",
+            "desc": "Proposed data caching and selection strategies in 5G networks utilizing Friend-to-Friend (F2F) communication.",
+            "link": "https://drive.google.com/file/d/1_l2X3qosiDaRWEXF_QV-L74iuWOhsrzr/view?usp=sharing"
+        },
+        {
+            "date": "2017",
+            "title": "Big-Data-Enabled Modelling and Optimization of Granular Speed-based Vessel Schedule Recovery Problem",
+            "type": "Conference",
+            "desc": "Applied Big Data techniques to model and optimize vessel schedule recovery through granular speed adjustments.",
+            "link": "https://drive.google.com/file/d/1K6XIVzSU19BGPkPqLliOTeqzjh1ooykk/view?usp=sharing"
+        },
+        {
+            "date": "2016",
+            "title": "Securing D2D Wireless Links by Continuous Authenticity with Legitimacy Patterns",
+            "type": "Conference",
+            "desc": "Proposed 'continuous authenticity' for D2D communications using behavioral legitimacy patterns.",
+            "link": "https://drive.google.com/file/d/1rmykva7TiOq3iQyjPoEe75Xg5klrmHO6/view?usp=sharing"
+        },
+        {
+            "date": "2016",
+            "title": "A Leader-Driven Open Collaboration Platform for Exploring New Domains",
+            "type": "Conference",
+            "desc": "Discussed a platform for leader-driven open collaboration to explore and innovate in new domains.",
+            "link": "https://drive.google.com/file/d/12AKeeuWBWZG3fyiS9X5T_hP9tENUsT2l/view?usp=sharing"
+        },
+        {
+            "date": "2016",
+            "title": "Optimum HDAF Relay-Assisted Combining Scheme with Relay Decision Information",
+            "type": "Conference",
+            "desc": "Analyzed an optimum Hybrid Decode-Amplify-Forward (HDAF) relay-assisted combining scheme.",
+            "link": "https://drive.google.com/file/d/1say3wz2cioJL3JJJUypcnvP0RHauKQvg/view?usp=sharing"
+        },
+        {
+            "date": "2015",
+            "title": "Optimum Decode-and-Forward Relay-Assisted Combining Scheme with Relay Decision Information",
+            "type": "Conference",
+            "desc": "Presented an optimum Decode-and-Forward relay-assisted combining scheme incorporating relay decision information.",
+            "link": "https://drive.google.com/file/d/1_ffUg7DT-zgN3QNi6saOmcOFKfmAZ2qq/view?usp=sharing"
+        },
+        {
+            "date": "2015",
+            "title": "Modeling Conditional Error Probability for Hybrid Decode-Amplify-Forward Cooperative System",
+            "type": "Conference",
+            "desc": "Modeled the conditional error probability for Hybrid Decode-Amplify-Forward cooperative systems.",
+            "link": "https://drive.google.com/file/d/1xcmyUhlYSUbz1rHaZVWoZ-sSAtFMMDOF/view?usp=sharing"
+        },
+        {
+            "date": "2014",
+            "title": "Error Rate Performance Analysis of Cooperative SCR in VANETs over Generalized Fading Channels",
+            "type": "Conference",
+            "desc": "Analyzed error rate performance of cooperative Selective Relaying (SCR) in VANETs over generalized fading channels.",
+            "link": "https://drive.google.com/file/d/12cVoNOImv5o6ufsrgMSAyE4IAGluy-_6/view?usp=sharing"
+        },
+        {
+            "date": "2014",
+            "title": "Survey on Device-to-Device Communications: Challenges and Design Issues",
+            "type": "Conference",
+            "desc": "Surveyed device-to-device communication in cellular networks, classifying D2D network structures and reviewing open design issues in relay selection, power consumption, spectrum-reuse interference and multicasting.",
+            "link": "https://doi.org/10.1109/NEWCAS.2014.6934057"
+        },
+        {
+            "date": "2013",
+            "title": "Efficient non-coherent detection techniques for broadband cooperative networks",
+            "type": "Conference",
+            "desc": "Proposed efficient non-coherent detection techniques for broadband cooperative networks.",
+            "link": "https://drive.google.com/file/d/1OH6YgMvip_dWOpCocBrFrGtks1d2LIjR/view?usp=sharing"
+        },
+        {
+            "date": "2013",
+            "title": "Error rate performance analysis of cooperative MRC receivers over generalized fading channels",
+            "type": "Conference",
+            "desc": "Analyzed error rate performance of cooperative Maximal Ratio Combining (MRC) receivers.",
+            "link": "https://drive.google.com/file/d/1b8WAi3KFxeKcuHJgli2hTbLa6k51UIpL/view?usp=sharing"
+        },
+        {
+            "date": "2013",
+            "title": "General BER analysis over Nakagami-m fading channels",
+            "type": "Conference",
+            "desc": "Provided a general Bit Error Rate (BER) analysis for systems operating over Nakagami-m fading channels.",
+            "link": "https://drive.google.com/file/d/1qezOgLzEOSSooXUT0-htqvIQUkF8xEm4/view?usp=sharing"
+        },
+        {
+            "date": "2013",
+            "title": "Non-coherent Detection for Cooperative OFDM-Based System Over Time-Varying Fading Channels",
+            "type": "Conference",
+            "desc": "Investigated non-coherent detection methods for cooperative OFDM systems in time-varying fading environments.",
+            "link": "https://drive.google.com/file/d/1qWicW1NCrJT31tpOsOWdwJplbUH8SzMN/view?usp=sharing"
+        },
+        {
+            "date": "2013",
+            "title": "An Efficient Approximation of Q(sqrt(x)) Function and General BER Performance Analysis",
+            "type": "Conference",
+            "desc": "Proposed an efficient approximation for the Q-function to simplify general BER performance analysis.",
+            "link": "https://drive.google.com/file/d/1BnxYo8L5AV3WQXHRi3btE_XOktj65Qsf/view?usp=sharing"
+        },
+        {
+            "date": "2013",
+            "title": "Generalized Average BER Expression for SC and MRC Receiver over Nakagami-m Fading channels",
+            "type": "Conference",
+            "desc": "Derived generalized average BER expressions for Selection Combining and MRC receivers over Nakagami-m channels.",
+            "link": "https://drive.google.com/file/d/1cFOA8xIgi1RrNb9RCXWa8bYmSfQGnwGv/view?usp=sharing"
+        },
+        {
+            "date": "2013",
+            "title": "Random-based Fair Allocation Algorithm with Fuzzy Comprehensive Evaluation for Single Carrier Multi-Relay Cooperative Networks",
+            "type": "Conference",
+            "desc": "Developed a random-based fair allocation algorithm using fuzzy evaluation for single carrier multi-relay networks.",
+            "link": "https://drive.google.com/file/d/1ud5kZwuqwhondxG6tCXalfL96LDubvsH/view?usp=sharing"
+        },
+        {
+            "date": "2012",
+            "title": "Enhanced Channel Estimation Technique in MIMO-OFDM System",
+            "type": "Conference",
+            "desc": "Presented an enhanced channel estimation technique for MIMO-OFDM systems.",
+            "link": "https://drive.google.com/file/d/1tN2n4skE5kghSMMYR7hBQfsurrxtTIIb/view?usp=sharing"
+        },
+        {
+            "date": "2012",
+            "title": "BER Enhancement of MIMO-OFDM Using an Optimized NLMS Receiver",
+            "type": "Conference",
+            "desc": "Proposed a method for BER enhancement in MIMO-OFDM using an optimized NLMS receiver.",
+            "link": "https://drive.google.com/file/d/1BC8Yu5MaJ90Dh-QgqkgznZm4vABTOw1t/view?usp=sharing"
+        },
+        {
+            "date": "2012",
+            "title": "Cluster-Based Fair Allocation Algorithm for Multi-Relay Single Carrier Distributed Networks",
+            "type": "Conference",
+            "desc": "Proposed a cluster-based fair allocation algorithm for multi-relay single carrier distributed networks.",
+            "link": "https://drive.google.com/file/d/1Ido9ZXm8gR_dl6s-JuL-ixmhPZEgA13G/view?usp=sharing"
+        },
+        {
+            "date": "2012",
+            "title": "Enhanced ZP-OFDM Receiver in Multi-Relay Cooperative Networks",
+            "type": "Conference",
+            "desc": "Presented an enhanced ZP-OFDM receiver for multi-relay cooperative networks.",
+            "link": "https://drive.google.com/file/d/12wW9kWtMBo3AeCAs2DDG1TWO_dPWiz5k/view?usp=sharing"
+        },
+        {
+            "date": "2012",
+            "title": "Lifetime Evaluation of Cooperative OFDM WSNs",
+            "type": "Conference",
+            "desc": "Evaluated the network lifetime of cooperative OFDM Wireless Sensor Networks (WSNs).",
+            "link": "https://drive.google.com/file/d/1_ITJdzZPViTMDlYVGZ0WyU6jqIr8NbkI/view?usp=sharing"
+        },
+        {
+            "date": "2012",
+            "title": "Microwave Absorption in Nonuniform Plasma with Different Magnetic Field Configurations Using the Magneto-Ionic Appleton-Hartree Theory",
+            "type": "Conference",
+            "desc": "Applied magneto-ionic Appleton-Hartree theory to microwave propagation through a nonuniform, collisional, magnetized plasma slab, showing that parallel and perpendicular field configurations widen the absorption band relative to the zero-field case.",
+            "link": ""
+        },
+        {
+            "date": "2011",
+            "title": "Symbol Error Rate Analysis of Relay-Based Wireless Systems",
+            "type": "Conference",
+            "desc": "Analyzed the Symbol Error Rate (SER) of relay-based wireless systems.",
+            "link": "https://drive.google.com/file/d/1Fzj-dp3udvQNh71aqKBGj3r7u1D0v1CL/view?usp=sharing"
+        },
+        {
+            "date": "2011",
+            "title": "Capacity Analysis of Cooperative Relay-Based Communication System",
+            "type": "Conference",
+            "desc": "Analyzed the capacity of cooperative relay-based communication systems.",
+            "link": "https://drive.google.com/file/d/1zQqwlqKIvBiR6m1E88X-bYGdr4YiT9Ws/view?usp=sharing"
+        },
+        {
+            "date": "2011",
+            "title": "Distributed Single-Carrier Frequency-Domain Equalization for Multi-Relay Cooperative Networks Over Frequency-Selective Rician Channels",
+            "type": "Conference",
+            "desc": "Investigated distributed single-carrier frequency-domain equalization for multi-relay networks over Rician channels.",
+            "link": "https://drive.google.com/file/d/1jnwj21LuCdmfM1V4YCBsY2dE21tlq7-4/view?usp=sharing"
+        },
+        {
+            "date": "2011",
+            "title": "Enhanced SBS Instability Growth Rate of Extraordinary Electromagnetic Waves in Strongly Coupled Magnetized Plasma",
+            "type": "Conference",
+            "desc": "Studied the enhanced SBS instability growth rate of electromagnetic waves in strongly coupled magnetized plasma.",
+            "link": "https://drive.google.com/file/d/1nKNaVbrL469CkWbP7f56C-GubMG_Awtc/view?usp=sharing"
+        },
+        {
+            "date": "2010",
+            "title": "Performance Analysis of Multi-Carrier Relay-Based UAV Network over Fading Channels",
+            "type": "Conference",
+            "desc": "Analyzed the performance of multi-carrier relay-based UAV networks over fading channels.",
+            "link": "https://drive.google.com/file/d/1Csvp67BVbAh_chkT22pMwD1-ph9zKvD3/view?usp=sharing"
+        },
+        {
+            "date": "2010",
+            "title": "Random-Based Fair Allocation in Multi-Relay Cooperative OFDM System",
+            "type": "Conference",
+            "desc": "Presented a random-based fair allocation method for multi-relay cooperative OFDM systems.",
+            "link": "https://drive.google.com/file/d/1n5qjsZpk-0NOkY6WqgR1nyuGAwS8Tz4z/view?usp=sharing"
+        },
+        {
+            "date": "2010",
+            "title": "Enhanced Cooperative Coding for Relay-Based MIMO-OFDM Systems",
+            "type": "Conference",
+            "desc": "Proposed enhanced cooperative coding techniques for relay-based MIMO-OFDM systems.",
+            "link": "https://drive.google.com/file/d/1xEEkJKtw-8BZ0xJmUqf8NiLzbC3FPtXs/view?usp=sharing"
+        },
+        {
+            "date": "2008",
+            "title": "Subchannel-Division Adaptive Resource Allocation Technique for Cooperative Relay-Based MIMO-OFDM Wireless Systems",
+            "type": "Conference",
+            "desc": "Developed a subchannel-division adaptive resource allocation technique for cooperative MIMO-OFDM systems.",
+            "link": "https://drive.google.com/file/d/148yWQlqKsnVOsvKbLb-5g66QcuZNjFYo/view?usp=sharing"
+        },
+        {
+            "date": "2008",
+            "title": "Capacity Analysis of MIMO System Over Nakagami-m Fading Channels Using Finite Mixture with Expectation-Maximization Algorithm",
+            "type": "Conference",
+            "desc": "Analyzed MIMO system capacity over Nakagami-m channels using finite mixture models and the EM algorithm.",
+            "link": "https://drive.google.com/file/d/1ct9dhqEk-zwmxFBjwB8uxRRtrDoaahMW/view?usp=sharing"
+        },
+        {
+            "date": "2007",
+            "title": "End-to-End Performance Analysis of Cooperative Relay-Based Wireless System Over Generalized Gaussian-Finite-Mixture Fading Channels",
+            "type": "Conference",
+            "desc": "Performed end-to-end performance analysis of cooperative relay systems over generalized Gaussian-Finite-Mixture channels.",
+            "link": "https://drive.google.com/file/d/1xowcMPz8BlnL9ypw39m5zB2TqB0PP2aX/view?usp=sharing"
+        },
+        {
+            "date": "2007",
+            "title": "Capacity Analysis of MIMO System Over Identically Independent Distributed Weibull Fading Channels",
+            "type": "Conference",
+            "desc": "Analyzed capacity of MIMO systems over IID Weibull fading channels.",
+            "link": "https://drive.google.com/file/d/1YENn20f9wbtnTNMYvD7l57DShtTIugNs/view?usp=sharing"
+        },
+        {
+            "date": "2006",
+            "title": "Throughput Optimization of Cooperative UAVs Using Adaptive Channel Assignment",
+            "type": "Conference",
+            "desc": "Optimized throughput of cooperative UAVs using adaptive channel assignment strategies.",
+            "link": "https://drive.google.com/file/d/1YsrlTiiNGCPVeb5w7ZvhH7utDgqiAGf9/view?usp=sharing"
+        },
+        {
+            "date": "2006",
+            "title": "Outage Probability Analysis in a Cooperative UAV Network Over Nakagami-m Fading Channels",
+            "type": "Conference",
+            "desc": "Analyzed outage probability in cooperative UAV networks operating over Nakagami-m fading channels.",
+            "link": "https://drive.google.com/file/d/1GvuX9q9V0hDWs276VcvRJURHZGNgKXYg/view?usp=sharing"
+        },
+        {
+            "date": "2026",
+            "title": "Agentic Organizations as Networked Systems: Rewiring Work Through Distributed Intelligence, Autonomous Agents, and Human-AI Collaboration",
+            "type": "Book Chapter",
+            "desc": "A. Ghandour, B. J. Woodford, I. Abualhaol, S. Alouneh. Advanced Information Networking and Applications (AINA 2026), LNDECT, Springer, pp. 340-352.",
+            "link": "https://doi.org/10.1007/978-3-032-23335-6_31"
+        },
+        {
+            "date": "2017",
+            "title": "Securing Smart Cities Systems and Services: A Risk-Based Analytics-Driven Approach",
+            "type": "Book Chapter",
+            "desc": "Discussed a risk-based, analytics-driven approach to securing smart cities systems and services.",
+            "link": "https://drive.google.com/file/d/1oLUlzS13vV7s09RtOKdtYglTCILbIpW8/view?usp=sharing"
+        },
+        {
+            "date": "2014",
+            "title": "Intrusion Detection in Vehicular Ad-Hoc Networks on Lower Layers",
+            "type": "Book Chapter",
+            "desc": "Explored lower-layer intrusion detection methods for Vehicular Ad-Hoc Networks (VANETs).",
+            "link": "https://drive.google.com/file/d/1RIBcQFelKotiucCoU9-0vmtEQLpFg_4Z/view?usp=sharing"
+        },
+        {
+            "date": "2013",
+            "title": "Intrusion Detection in Vehicular Ad-Hoc Networks: A Physical Layer Approach",
+            "type": "Book Chapter",
+            "desc": "Examined physical layer approaches to intrusion detection in VANETs.",
+            "link": "https://drive.google.com/file/d/1J47dvEycnaG6S3AD_wb3UVdtMCSdDbSW/view?usp=sharing"
+        },
+        {
+            "date": "2010",
+            "title": "Resource Allocation for a Cooperative Broadband MIMO-OFDM System",
+            "type": "Book Chapter",
+            "desc": "Discussed resource allocation strategies for cooperative broadband MIMO-OFDM systems.",
+            "link": "https://drive.google.com/file/d/1sS_Ij9Gz-X1oRUyjG3s9w81Mx0YCXj_s/view?usp=sharing"
+        }
+    ],
+    "skills": {
+        "Agentic & Generative AI": [
+            "Multi-modal GenAI & SLMs",
+            "Agentic AI Orchestration & Execution Planning",
+            "Knowledge Graphs & GraphRAG",
+            "Deep Learning (PyTorch/TensorFlow)",
+            "Graph Neural Networks (GNN)",
+            "Micro-Ontology Engineering",
+            "Trust Scoring & Expert-in-the-Loop"
+        ],
+        "Cybersecurity & Networks": [
+            "Intrusion Detection",
+            "Malware Analysis",
+            "Differential Privacy",
+            "BGP Security",
+            "5G/6G O-RAN",
+            "Network Digital Twins",
+            "Temporal Graph ML for Threat Detection",
+            "Rogue Base Station Detection",
+            "XR & 5G-Advanced Signaling"
+        ],
+        "Infrastructure & Data": [
+            "Kubernetes & Docker",
+            "Apache Spark & Kafka",
+            "NVIDIA DGX (H100/H200)",
+            "AWS / GCP / Azure",
+            "AIOps & MLOps"
+        ],
+        "Leadership": [
+            "AI Strategy & Innovation",
+            "AI & Data Product Strategy",
+            "Cross-Functional Team Leadership",
+            "R&D & IP Portfolio Management",
+            "Strategic Mentorship & Talent Dev",
+            "Academic-Industry Partnerships"
+        ]
+    },
+    "config": {
+        "currentTheme": "cybersecurity",
+        "themes": {
+            "default": {
+                "name": "Professional (Clean)",
+                "imageSize": "large",
+                "colors": {
+                    "background": "#f8fafc",
+                    "textMain": "#0f172a",
+                    "textMuted": "#475569",
+                    "primary": "#0f172a",
+                    "secondary": "#334155",
+                    "cardBg": "#ffffff",
+                    "borderColor": "#e2e8f0",
+                    "headerStart": "#0f172a",
+                    "headerEnd": "#1e293b"
+                },
+                "animation": "none"
+            },
+            "cybersecurity": {
+                "name": "Cybersecurity (High Contrast)",
+                "imageSize": "large",
+                "colors": {
+                    "background": "#050505",
+                    "textMain": "#ffffff",
+                    "textMuted": "#d4d4d4",
+                    "primary": "#00ff41",
+                    "secondary": "#00cc33",
+                    "cardBg": "#111111",
+                    "borderColor": "#333333",
+                    "headerStart": "#000000",
+                    "headerEnd": "#0a0a0a"
+                },
+                "animation": "falling-binary"
+            },
+            "ai": {
+                "name": "AI Future (Navy)",
+                "imageSize": "large",
+                "colors": {
+                    "background": "#f8fafc",
+                    "textMain": "#0f172a",
+                    "textMuted": "#475569",
+                    "primary": "#2563eb",
+                    "secondary": "#3b82f6",
+                    "cardBg": "#ffffff",
+                    "borderColor": "#e2e8f0",
+                    "headerStart": "#1e1b4b",
+                    "headerEnd": "#312e81"
+                },
+                "animation": "particle-network"
+            },
+            "innovation": {
+                "name": "Innovation (Amber)",
+                "imageSize": "normal",
+                "colors": {
+                    "background": "#fffbeb",
+                    "textMain": "#451a03",
+                    "textMuted": "#92400e",
+                    "primary": "#d97706",
+                    "secondary": "#f59e0b",
+                    "cardBg": "#ffffff",
+                    "borderColor": "#fcd34d",
+                    "headerStart": "#92400e",
+                    "headerEnd": "#78350f"
+                },
+                "animation": "floating-orbs"
+            },
+            "wireless": {
+                "name": "Wireless (5G/6G)",
+                "imageSize": "large",
+                "colors": {
+                    "background": "#f0fdfa",
+                    "textMain": "#042f2e",
+                    "textMuted": "#134e4a",
+                    "primary": "#0d9488",
+                    "secondary": "#14b8a6",
+                    "cardBg": "#ffffff",
+                    "borderColor": "#ccfbf1",
+                    "headerStart": "#115e59",
+                    "headerEnd": "#0f766e"
+                },
+                "animation": "sine-wave"
+            }
+        }
+    }
+}; // --- ICON DEFINITIONS (SVG Paths) --- 
+        // DO NOT REMOVE THE COMMENT ABOVE. IT IS A MARKER FOR THE PYTHON SCRIPT.
+
+        const icons = {
+            mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+            phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+            mapPin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+            linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
+            // Stroke-only X mark: getIcon() renders every glyph with fill="none",
+            // so the brand's filled logo would come out invisible here.
+            xLogo: '<path d="M4 4l16 16"/><path d="M20 4L4 20"/>',
+            bookOpen: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+            award: '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
+            layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+            briefcase: '<rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+            user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+            terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>',
+            graduationCap: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+            brain: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>',
+            shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />',
+            wifi: '<path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01" />',
+            code: '<polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />',
+            layout: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" />',
+            research: '<path d="M10 2v7.31"/><path d="M14 2v7.31"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/>',
+            lightbulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-1 1.5-2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+            clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+            chevronDown: '<polyline points="6 9 12 15 18 9"/>',
+            building: '<rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M16 18h.01"/>',
+            
+            // New icons for specific categories
+            fileText: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>',
+            presentation: '<path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="M7 21h10"/><path d="M12 16v5"/>',
+            quote: '<path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/>',
+            medal: '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>'
+        };
+
+        function getIcon(name, size = 24, className = "") {
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${className}">${icons[name] || ''}</svg>`;
+        }
+        
+        // Helper to get stat icon
+        function getStatIcon(statName, size = 32) {
+            const lower = statName.toLowerCase();
+            if (lower.includes('citation')) return getIcon('quote', size);
+            if (lower.includes('patent')) return getIcon('medal', size);
+            if (lower.includes('conference')) return getIcon('presentation', size);
+            if (lower.includes('journal')) return getIcon('fileText', size);
+            return getIcon('award', size);
+        }
+
+        // The stats dock lives outside #app, so render() cannot emit it — it refills it instead.
+        function renderStatDock(data) {
+            const info = (data && data.personalInfo) || {};
+            document.querySelectorAll('#statDock [data-stat]').forEach(el => {
+                const v = info[el.dataset.stat];
+                el.textContent = (v === undefined || v === null) ? 0 : v;
+            });
+            document.querySelectorAll('#statDock [data-stat-icon]').forEach(el => {
+                el.innerHTML = getStatIcon(el.dataset.statIcon, 13);
+            });
+        }
+
+        // Helper to get publication icon
+        function getPubIcon(category) {
+            if (!category) return getIcon('bookOpen', 20);
+            const c = category.toLowerCase();
+            if (c.includes('patent')) return getIcon('medal', 20);
+            if (c.includes('conference')) return getIcon('presentation', 20);
+            if (c.includes('journal')) return getIcon('fileText', 20);
+            return getIcon('bookOpen', 20);
+        }
+
+        // --- ANIMATION ENGINE ---
+        function initAnimation(type, color) {
+            const canvas = document.getElementById('header-canvas'); // Target new canvas in header
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            let animationFrameId;
+
+            // Resize canvas to match header container
+            const header = document.querySelector('.header-container');
+            const resize = () => {
+                canvas.width = header.offsetWidth;
+                canvas.height = header.offsetHeight;
+            };
+            window.addEventListener('resize', resize);
+            resize();
+
+            // Clear previous animation loop
+            if (window.currentAnim) cancelAnimationFrame(window.currentAnim);
+
+            if (type === 'falling-binary') {
+                const fontSize = 18; // Increased from 14
+                const columns = canvas.width / fontSize;
+                const drops = Array(Math.floor(columns)).fill(1);
+                
+                // Add FPS limiting for falling binary
+                let lastTime = 0;
+                const fps = 20;
+                const interval = 1000 / fps;
+
+                function drawMatrix(timestamp) {
+                    window.currentAnim = requestAnimationFrame(drawMatrix);
+                    
+                    // Cap frame rate
+                    const deltaTime = timestamp - lastTime;
+                    if (deltaTime < interval) return;
+                    lastTime = timestamp - (deltaTime % interval);
+
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.fillStyle = color; // e.g. Neon Green
+                    ctx.font = fontSize + "px JetBrains Mono";
+
+                    for (let i = 0; i < drops.length; i++) {
+                        const text = Math.floor(Math.random() * 2);
+                        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                        drops[i]++;
+                    }
+                }
+                requestAnimationFrame(drawMatrix);
+            } else if (type === 'particle-network') {
+                const nodeSize = 5.5; // Increased size
+                const particles = [];
+                for(let i=0; i<60; i++) { // Fewer particles for header
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        vx: (Math.random() - 0.5) * 0.15, // Slowed down from 0.3
+                        vy: (Math.random() - 0.5) * 0.15 // Slowed down from 0.3
+                    });
+                }
+
+                function drawNetwork() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.strokeStyle = color;
+                    ctx.fillStyle = color;
+                    
+                    particles.forEach((p, index) => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        // Bounce off edges
+                        if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                        if(p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, nodeSize, 0, Math.PI*2);
+                        ctx.fill();
+
+                        for(let j=index+1; j<particles.length; j++) {
+                            const p2 = particles[j];
+                            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                            if(dist < 250) { // Increased distance to make it look "fully connected"
+                                ctx.globalAlpha = 1 - (dist/250);
+                                ctx.beginPath();
+                                ctx.moveTo(p.x, p.y);
+                                ctx.lineTo(p2.x, p2.y);
+                                ctx.stroke();
+                                ctx.globalAlpha = 1;
+                            }
+                        }
+                    });
+                    window.currentAnim = requestAnimationFrame(drawNetwork);
+                }
+                drawNetwork();
+            } else if (type === 'floating-orbs') {
+                const particles = [];
+                for(let i=0; i<30; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        radius: Math.random() * 20 + 5,
+                        vy: (Math.random() * 0.5) + 0.2
+                    });
+                }
+
+                function drawOrbs() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.fillStyle = color;
+                    
+                    particles.forEach((p) => {
+                        p.y -= p.vy;
+                        if(p.y + p.radius < 0) p.y = canvas.height + p.radius;
+
+                        ctx.globalAlpha = 0.4;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI*2);
+                        ctx.fill();
+                        ctx.globalAlpha = 1;
+                    });
+                    window.currentAnim = requestAnimationFrame(drawOrbs);
+                }
+                drawOrbs();
+            } else if (type === 'sine-wave') {
+                let time = 0;
+                function drawSine() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 2;
+                    
+                    ctx.beginPath();
+                    for (let x = 0; x < canvas.width; x++) {
+                        const y = canvas.height / 2 + Math.sin(x * 0.01 + time) * 50;
+                        ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+
+                    // Second wave
+                    ctx.beginPath();
+                    ctx.strokeStyle = color + '80'; // 50% opacity
+                    for (let x = 0; x < canvas.width; x++) {
+                        const y = canvas.height / 2 + Math.sin(x * 0.02 + time * 1.5) * 30;
+                        ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+
+                    time += 0.05;
+                    window.currentAnim = requestAnimationFrame(drawSine);
+                }
+                drawSine();
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // Toggle Theme Mode Function
+        window.toggleThemeMode = function() {
+            if (appData) {
+                const current = appData.config.currentTheme;
+                // Simple toggle logic: if cybersecurity -> ai, else -> cybersecurity
+                const nextTheme = (current === 'cybersecurity') ? 'ai' : 'cybersecurity';
+                
+                appData.config.currentTheme = nextTheme;
+                render(appData, "Theme Switch");
+            }
+        };
+
+        // Toggle Function
+        window.toggleSection = function(id) {
+            const sections = ['about', 'experience', 'skills', 'education', 'publications', 'updates'];
+            
+            sections.forEach(key => {
+                const content = document.getElementById(key);
+                const icon = document.getElementById('icon-' + key);
+                if (!content || !icon) return;
+                
+                if (key === id) {
+                    // Toggle the clicked section
+                    const isHidden = content.classList.contains('hidden');
+                    if (isHidden) {
+                        content.classList.remove('hidden');
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        content.classList.add('hidden');
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                } else {
+                    // Close other sections
+                    content.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        };
+
+        function render(data, source) {
+            const app = document.getElementById('app');
+            
+            // 1. Apply Theme Colors
+            const themes = data.config?.themes || DEFAULT_DATA.config.themes;
+            const activeThemeName = data.config?.currentTheme || 'cybersecurity'; // Default to dark if not set
+            const theme = themes[activeThemeName] || themes['ai'];
+
+            if(theme && theme.colors) {
+                const root = document.documentElement;
+                root.style.setProperty('--bg-color', theme.colors.background);
+                root.style.setProperty('--text-main', theme.colors.textMain);
+                root.style.setProperty('--text-muted', theme.colors.textMuted);
+                root.style.setProperty('--primary-color', theme.colors.primary);
+                root.style.setProperty('--secondary-color', theme.colors.secondary);
+                root.style.setProperty('--card-bg', theme.colors.cardBg);
+                root.style.setProperty('--border-color', theme.colors.borderColor);
+                root.style.setProperty('--header-bg-start', theme.colors.headerStart);
+                root.style.setProperty('--header-bg-end', theme.colors.headerEnd);
+                // The hub dock is glass over the page background — flip it to a light
+                // base when the theme's background is light, or the labels vanish.
+                const bg = (theme.colors.background || '').replace('#', '');
+                if (bg.length === 6) {
+                    const [r, g, b] = [0, 2, 4].map(i => parseInt(bg.slice(i, i + 2), 16));
+                    document.body.classList.toggle('dock-light', (r * 299 + g * 587 + b * 114) / 1000 > 140);
+                }
+            }
+
+            // Animation Config
+            let animColor;
+            if (activeThemeName === 'cybersecurity') {
+                animColor = '#00ff41';
+            } else if (activeThemeName === 'ai') {
+                animColor = 'rgba(14, 165, 233, 0.9)'; // Darker, opaque blue/cyan
+            } else if (activeThemeName === 'innovation') {
+                animColor = '#fbbf24'; // Amber-400 for visibility on dark header
+            } else if (activeThemeName === 'wireless') {
+                animColor = '#06b6d4';
+            } else {
+                animColor = 'rgba(255, 255, 255, 0.3)';
+            }
+            
+            // Set image size class
+            const imgSizeClass = theme.imageSize === 'large' ? 'w-48 h-48 md:w-64 md:h-64' : 'w-32 h-32 md:w-44 md:h-44';
+            
+            // Determine toggle icon (Show the icon for the OTHER mode)
+            // If current is cybersecurity, show Brain (to switch to AI).
+            // If current is ai (or default), show Shield (to switch to Security).
+            const toggleIconSvg = (activeThemeName === 'cybersecurity') 
+                ? getIcon('brain', 20) 
+                : getIcon('shield', 20);
+                
+            const toggleTitle = (activeThemeName === 'cybersecurity') ? "Switch to AI Mode" : "Switch to Security Mode";
+
+            // Wait for DOM update to init animation
+            setTimeout(() => initAnimation(theme.animation, animColor), 50);
+
+            // ... (Helpers: same as before) ...
+            const buildSkills = (category) => {
+                if(!data.skills[category]) return '';
+                return data.skills[category].map(skill => 
+                    `<span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full border border-gray-200">${skill}</span>`
+                ).join('');
+            };
+
+            const getCategoryStyle = (cat) => {
+                if (!cat) return 'bg-gray-100 text-gray-600 ring-1 ring-gray-200';
+                const c = cat.toLowerCase();
+                if (c.includes('patent')) return 'bg-amber-50 text-amber-700 ring-1 ring-amber-100';
+                if (c.includes('journal')) return 'bg-blue-50 text-blue-700 ring-1 ring-blue-100';
+                if (c.includes('conference')) return 'bg-purple-50 text-purple-700 ring-1 ring-purple-100';
+                return 'bg-blue-50 text-blue-700 ring-1 ring-blue-100';
+            };
+
+            const experienceHtml = data.experience.map(item => {
+                // ... same tags logic ...
+                let tagsHtml = '';
+                if(item.tags) {
+                    if(item.tags.includes("AI")) tagsHtml += `<div title="AI" class="p-1.5 bg-purple-50 text-purple-600 rounded-md">${getIcon('brain', 16)}</div>`;
+                    if(item.tags.includes("Security")) tagsHtml += `<div title="Security" class="p-1.5 bg-red-50 text-red-600 rounded-md">${getIcon('shield', 16)}</div>`;
+                    if(item.tags.includes("Wireless")) tagsHtml += `<div title="Wireless" class="p-1.5 bg-green-50 text-green-600 rounded-md">${getIcon('wifi', 16)}</div>`;
+                    if(item.tags.includes("Coding")) tagsHtml += `<div title="Coding" class="p-1.5 bg-gray-100 text-gray-600 rounded-md">${getIcon('code', 16)}</div>`;
+                    if(item.tags.includes("System Design")) tagsHtml += `<div title="System" class="p-1.5 bg-orange-50 text-orange-600 rounded-md">${getIcon('layout', 16)}</div>`;
+                    if(item.tags.includes("Research")) tagsHtml += `<div title="Research" class="p-1.5 bg-indigo-50 text-indigo-600 rounded-md">${getIcon('research', 16)}</div>`;
+                }
+
+                return `
+                <div class="mb-8 border-l-2 border-[var(--border-color)] pl-6 relative">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[var(--primary-color)] border-4 border-[var(--bg-color)] shadow-sm"></div>
+                    <div class="theme-card p-6 rounded-xl shadow-sm hover:shadow-md transition-all group">
+                        <div class="flex flex-wrap justify-between items-start mb-2">
+                            <div class="flex items-center gap-3">
+                                <h3 class="text-xl font-bold group-hover:text-[var(--primary-color)] transition-colors">${item.role}</h3>
+                                <div class="flex gap-2">${tagsHtml}</div>
+                            </div>
+                            <span class="text-sm font-medium text-[var(--primary-color)] px-3 py-1 rounded-full border border-[var(--border-color)]">${item.period}</span>
+                        </div>
+                        <div class="text-[var(--text-muted)] font-medium mb-4 flex items-center gap-2 text-sm">
+                            ${getIcon('building', 16)} ${item.company} 
+                            <span class="opacity-30">|</span> 
+                            ${getIcon('mapPin', 16)} ${item.location}
+                        </div>
+                        <p class="text-[var(--text-muted)] leading-relaxed text-sm">${item.description}</p>
+                    </div>
+                </div>`;
+            }).join('');
+
+            const publicationsHtml = data.publications ? data.publications.map(pub => {
+                let focusIcons = '';
+                if (pub.tags) {
+                    focusIcons = pub.tags.map(tag => {
+                        let iconName = 'brain'; // default
+                        let colorClass = 'text-purple-500';
+                        const t = tag.toLowerCase();
+                        if (t.includes('security')) { iconName = 'shield'; colorClass = 'text-red-500'; }
+                        if (t.includes('wireless')) { iconName = 'wifi'; colorClass = 'text-green-500'; }
+                        if (t.includes('ai') || t.includes('ml')) { iconName = 'brain'; colorClass = 'text-blue-500'; }
+                        
+                        return `<span class="${colorClass} ml-2 inline-flex" title="${tag}">${getIcon(iconName, 18)}</span>`;
+                    }).join('');
+                }
+
+                return `
+                <div class="theme-card p-5 rounded-xl hover:shadow-md transition-shadow">
+                    <div class="flex items-start gap-4">
+                        <div class="mt-1 text-[var(--text-muted)] bg-gray-50 p-2.5 rounded-full border border-gray-100">
+                            ${getPubIcon(pub.category)}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg leading-snug flex items-center flex-wrap">
+                                ${pub.link ? `<a href="${pub.link}" target="_blank" class="hover:text-[var(--primary-color)] hover:underline transition-colors">${pub.title}</a>` : pub.title}
+                                ${focusIcons}
+                            </h4>
+                            <div class="flex items-center gap-2 text-sm text-[var(--text-muted)] mt-2 mb-2">
+                                <span class="px-2 py-0.5 rounded font-medium text-xs uppercase tracking-wide ${getCategoryStyle(pub.category)}">
+                                    ${pub.category}
+                                </span>
+                                <span class="text-xs opacity-75">${pub.id}</span>
+                            </div>
+                            <p class="text-sm text-[var(--text-muted)] leading-relaxed">${pub.desc}</p>
+                        </div>
+                    </div>
+                </div>
+            `;}).join('') : '';
+
+            const educationHtml = data.education.map(edu => `
+                <div class="theme-card p-5 rounded-xl flex items-start gap-4 hover:shadow-md transition-shadow">
+                    <div class="mt-1 text-[var(--primary-color)] p-2.5 rounded-full border border-[var(--border-color)]">
+                        ${getIcon('graduationCap', 20)}
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-lg">${edu.degree}</h4>
+                        <p class="text-[var(--text-muted)] font-medium">${edu.school}</p>
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--text-muted)] mt-2 mb-3">
+                            <span class="px-2 py-0.5 rounded border border-[var(--border-color)] font-medium">${edu.year}</span>
+                            <span class="font-semibold text-[var(--primary-color)]">${edu.details}</span>
+                        </div>
+                        ${edu.focus ? `<div class="text-sm text-[var(--text-muted)] p-3 rounded-lg border border-[var(--border-color)] italic">${edu.focus}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            // Helper: Build Recent Activities Items
+            const activitiesHtml = data.recentActivities ? data.recentActivities.map(act => `
+                <div class="flex items-start gap-4 pb-6 last:pb-0 border-l border-[var(--border-color)] pl-6 relative">
+                    <div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-[var(--primary-color)] ring-4 ring-[var(--card-bg)]"></div>
+                    <div class="flex-1">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mb-1">
+                            <span class="text-xs font-mono text-[var(--text-muted)] opacity-70">${act.date}</span>
+                            <span class="hidden sm:inline text-[var(--border-color)]">•</span>
+                            <span class="text-xs font-medium uppercase tracking-wide text-[var(--primary-color)]">${act.type}</span>
+                        </div>
+                        <h4 class="font-bold text-md leading-snug mb-1">
+                            ${act.link ? `<a href="${act.link}" target="_blank" class="hover:text-[var(--primary-color)] hover:underline transition-colors">${act.title}</a>` : act.title}
+                        </h4>
+                        <p class="text-sm text-[var(--text-muted)] leading-relaxed opacity-90">${act.desc}</p>
+                    </div>
+                </div>
+            `).join('') : '';
+
+            // --- HTML STRUCTURE ---
+            app.innerHTML = `
+                <div class="min-h-screen pb-12">
+                    <!-- HEADER SECTION -->
+                    <div class="header-container pt-16 pb-12 px-4">
+                        <canvas id="header-canvas"></canvas>
+                        
+                        <!-- THEME TOGGLE BUTTON -->
+                        <div class="absolute top-4 right-4 z-50">
+                            <button onclick="toggleThemeMode()" class="mode-toggle p-3 rounded-full shadow-lg hover:shadow-xl focus:outline-none" title="${toggleTitle}">
+                                ${toggleIconSvg}
+                            </button>
+                        </div>
+                        
+                        <div class="max-w-5xl mx-auto relative z-10">
+                            <div class="flex flex-col md:flex-row gap-10 items-center md:items-start">
+                                <div class="shrink-0">
+                                    <!-- The portrait is the contact link. The email pill was removed from
+                                         the row below, so this is the only route to it now — hence the
+                                         title/aria-label and the hover ring, which a bare image link
+                                         would not give the reader. -->
+                                    <a href="mailto:${data.personalInfo.email}"
+                                       class="group block rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
+                                       title="Email ${data.personalInfo.name} — ${data.personalInfo.email}"
+                                       aria-label="Email ${data.personalInfo.name} at ${data.personalInfo.email}">
+                                        <img src="assets/ibrahim-image-circle.png" alt="${data.personalInfo.name}" class="${imgSizeClass} rounded-full shadow-2xl border-4 border-white/20 shrink-0 object-cover bg-white transition-all duration-500 cursor-pointer group-hover:border-white/70 group-hover:scale-[1.03]" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=IA&background=0D8ABC&color=fff';"/>
+                                    </a>
+                                </div>
+                                <div class="text-center md:text-left flex-1">
+                                    <h1 class="text-4xl md:text-5xl font-bold mb-3 tracking-tight text-white">${data.personalInfo.name}</h1>
+                                    <p class="text-xl text-blue-100 mb-5 font-light max-w-2xl">${data.personalInfo.title}</p>
+
+                                    ${data.personalInfo.motto ? `
+                                    <!-- Sized above the job title on purpose: this is the line meant to be
+                                         read, and the accent bar picks up the active theme colour rather
+                                         than a flat white rule so it reads as part of the design. -->
+                                    <p class="mb-8 max-w-3xl text-lg md:text-2xl italic leading-snug text-white
+                                              border-l-4 pl-4 md:pl-5"
+                                       style="border-color: var(--primary-color); text-shadow: 0 2px 12px rgba(0,0,0,0.55);">
+                                        ${data.personalInfo.motto.split(/,\s+/).map((clause, i, all) =>
+                                            `<span class="whitespace-nowrap">${clause}${i < all.length - 1 ? ',' : ''}</span>`
+                                        ).join(' ')}
+                                    </p>` : ''}
+
+                                    <div class="flex flex-wrap justify-center md:justify-start gap-3 text-sm text-white/90">
+                                        <a href="https://${data.personalInfo.linkedin}" target="_blank" class="flex items-center gap-2 hover:bg-white/10 transition-all border border-white/30 px-4 py-2 rounded-full">
+                                            ${getIcon('linkedin', 16)} LinkedIn
+                                        </a>
+                                        ${'' /* Hidden 2026-12-05: X pill, kept for the record. URL stays in
+                                           conf/profile.json (personalInfo.x). To show it again, delete this
+                                           wrapper line and the closing comment line below.
+                                        ${data.personalInfo.x ? `
+                                        <a href="${data.personalInfo.x}" target="_blank" class="flex items-center gap-2 hover:bg-white/10 transition-all border border-white/30 px-4 py-2 rounded-full">
+                                            ${getIcon('xLogo', 16)} X
+                                        </a>` : ''}
+                                        */}
+                                        ${data.personalInfo.googleScholar ? `
+                                        <a href="${data.personalInfo.googleScholar}" target="_blank" class="flex items-center gap-2 hover:bg-white/10 transition-all border border-white/30 px-4 py-2 rounded-full">
+                                            ${getIcon('graduationCap', 16)} Google Scholar
+                                        </a>` : ''}
+                                        ${data.personalInfo.github ? `
+                                        <a href="${data.personalInfo.github}" target="_blank" class="flex items-center gap-2 hover:bg-white/10 transition-all border border-white/30 px-4 py-2 rounded-full">
+                                            ${getIcon('code', 16)} GitHub
+                                        </a>` : ''}
+                                        ${'' /* Hidden 2026-11-27: ORCID, Semantic Scholar and arXiv pills, kept for the record.
+                                           URLs stay in conf/profile.json (personalInfo). To show them again, delete this
+                                           wrapper line and the closing comment line below.
+                                        ${data.personalInfo.orcid ? `
+                                        <a href="${data.personalInfo.orcid}" target="_blank" class="flex items-center gap-2 hover:bg-white/10 transition-all border border-white/30 px-4 py-2 rounded-full">
+                                            ${getIcon('research', 16)} ORCID
+                                        </a>` : ''}
+                                        ${data.personalInfo.semanticScholar ? `
+                                        <a href="${data.personalInfo.semanticScholar}" target="_blank" class="flex items-center gap-2 hover:bg-white/10 transition-all border border-white/30 px-4 py-2 rounded-full">
+                                            ${getIcon('bookOpen', 16)} Semantic Scholar
+                                        </a>` : ''}
+                                        ${data.personalInfo.arxiv ? `
+                                        <a href="${data.personalInfo.arxiv}" target="_blank" class="flex items-center gap-2 hover:bg-white/10 transition-all border border-white/30 px-4 py-2 rounded-full">
+                                            ${getIcon('research', 16)} arXiv
+                                        </a>` : ''}
+                                        */}
+                                        <span class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full border border-white/30">
+                                            ${getIcon('mapPin', 16)} ${data.personalInfo.location}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MAIN CONTENT -->
+                    <div class="max-w-6xl mx-auto px-4 mt-8 relative z-20">
+                        <!-- Single full-width column. Technical Expertise used to be a sticky
+                             sidebar card here; it now sits inline after Professional Experience,
+                             so there is no second column left to lay out. -->
+                        <div class="space-y-12">
+                                <section>
+                                    <div class="flex items-center justify-between mb-6 border-b border-[var(--border-color)] pb-4 cursor-pointer group" onclick="toggleSection('about')">
+                                        <div class="flex items-center gap-3">
+                                            <div class="p-2 text-[var(--primary-color)]">${getIcon('user', 24)}</div>
+                                            <h2 class="text-2xl font-bold group-hover:text-[var(--primary-color)] transition-colors">About Me</h2>
+                                        </div>
+                                        <div id="icon-about" class="text-[var(--text-muted)] transition-transform duration-300 transform rotate-0">
+                                            ${getIcon('chevronDown', 24)}
+                                        </div>
+                                    </div>
+                                    <div id="about" class="transition-all duration-300 overflow-hidden hidden">
+                                        <div class="theme-card p-8 rounded-xl leading-relaxed text-lg text-[var(--text-muted)]">
+                                            ${data.personalInfo.summary}
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <section>
+                                    <div class="flex items-center justify-between mb-6 border-b border-[var(--border-color)] pb-4 cursor-pointer group" onclick="toggleSection('experience')">
+                                        <div class="flex items-center gap-3">
+                                            <div class="p-2 text-[var(--primary-color)]">${getIcon('briefcase', 24)}</div>
+                                            <h2 class="text-2xl font-bold group-hover:text-[var(--primary-color)] transition-colors">Professional Experience</h2>
+                                        </div>
+                                        <div id="icon-experience" class="text-[var(--text-muted)] transition-transform duration-300 transform rotate-0">
+                                            ${getIcon('chevronDown', 24)}
+                                        </div>
+                                    </div>
+                                    <div id="experience" class="space-y-4 transition-all duration-300 overflow-hidden hidden">${experienceHtml}</div>
+                                </section>
+
+                                <section>
+                                    <div class="flex items-center justify-between mb-6 border-b border-[var(--border-color)] pb-4 cursor-pointer group" onclick="toggleSection('skills')">
+                                        <div class="flex items-center gap-3">
+                                            <div class="p-2 text-[var(--primary-color)]">${getIcon('layers', 24)}</div>
+                                            <h2 class="text-2xl font-bold group-hover:text-[var(--primary-color)] transition-colors">Technical Expertise</h2>
+                                        </div>
+                                        <div id="icon-skills" class="text-[var(--text-muted)] transition-transform duration-300 transform rotate-0">
+                                            ${getIcon('chevronDown', 24)}
+                                        </div>
+                                    </div>
+                                    <div id="skills" class="theme-card p-8 rounded-xl transition-all duration-300 overflow-hidden hidden">
+                                        <!-- Four categories across the full width, stacking to 2 then 1 on narrow screens. -->
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                                            <div>
+                                                <h4 class="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider mb-3 flex items-center gap-2">
+                                                    ${getIcon('brain', 14)} Agentic &amp; Generative AI
+                                                </h4>
+                                                <div class="flex flex-wrap gap-2">${buildSkills("Agentic & Generative AI")}</div>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider mb-3 flex items-center gap-2">
+                                                    ${getIcon('shield', 14)} Cybersecurity &amp; Networks
+                                                </h4>
+                                                <div class="flex flex-wrap gap-2">${buildSkills("Cybersecurity & Networks")}</div>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider mb-3 flex items-center gap-2">
+                                                    ${getIcon('layout', 14)} Infrastructure &amp; Data
+                                                </h4>
+                                                <div class="flex flex-wrap gap-2">${buildSkills("Infrastructure & Data")}</div>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider mb-3 flex items-center gap-2">
+                                                    ${getIcon('user', 14)} Leadership
+                                                </h4>
+                                                <div class="flex flex-wrap gap-2">${buildSkills("Leadership")}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <section>
+                                    <div class="flex items-center justify-between mb-6 border-b border-[var(--border-color)] pb-4 cursor-pointer group" onclick="toggleSection('education')">
+                                        <div class="flex items-center gap-3">
+                                            <div class="p-2 text-[var(--primary-color)]">${getIcon('graduationCap', 24)}</div>
+                                            <h2 class="text-2xl font-bold group-hover:text-[var(--primary-color)] transition-colors">Education</h2>
+                                        </div>
+                                        <div id="icon-education" class="text-[var(--text-muted)] transition-transform duration-300 transform rotate-0">
+                                            ${getIcon('chevronDown', 24)}
+                                        </div>
+                                    </div>
+                                    <div id="education" class="grid gap-4 transition-all duration-300 overflow-hidden hidden">${educationHtml}</div>
+                                </section>
+
+                                <section>
+                                    <div class="flex items-center justify-between mb-6 border-b border-[var(--border-color)] pb-4 cursor-pointer group" onclick="toggleSection('publications')">
+                                        <div class="flex items-center gap-3">
+                                            <div class="p-2 text-[var(--primary-color)]">${getIcon('lightbulb', 24)}</div>
+                                            <h2 class="text-2xl font-bold group-hover:text-[var(--primary-color)] transition-colors">Selected Publications</h2>
+                                        </div>
+                                        <div id="icon-publications" class="text-[var(--text-muted)] transition-transform duration-300 transform rotate-0">
+                                            ${getIcon('chevronDown', 24)}
+                                        </div>
+                                    </div>
+                                    <div id="publications" class="grid gap-4 md:grid-cols-2 transition-all duration-300 overflow-hidden hidden">${publicationsHtml}</div>
+                                </section>
+
+                                <section>
+                                    <div class="flex items-center justify-between mb-6 border-b border-[var(--border-color)] pb-4 cursor-pointer group" onclick="toggleSection('updates')">
+                                        <div class="flex items-center gap-3">
+                                            <div class="p-2 text-[var(--primary-color)]">${getIcon('clock', 24)}</div>
+                                            <h2 class="text-2xl font-bold group-hover:text-[var(--primary-color)] transition-colors">Latest Updates</h2>
+                                        </div>
+                                        <div id="icon-updates" class="text-[var(--text-muted)] transition-transform duration-300 transform rotate-0">
+                                            ${getIcon('chevronDown', 24)}
+                                        </div>
+                                    </div>
+                                    <div id="updates" class="theme-card p-8 rounded-xl transition-all duration-300 overflow-hidden hidden">
+                                        <div class="mt-2">
+                                            ${activitiesHtml}
+                                        </div>
+                                    </div>
+                                </section>
+                        </div>
+                    </div>
+                    
+                    <footer class="mt-24 border-t border-[var(--border-color)] py-8 text-center text-sm text-[var(--text-muted)]">
+                        <p>© ${new Date().getFullYear()} Ibrahim AbuAlhaol. All rights reserved.</p>
+                        <p class="text-xs mt-2 opacity-50">Last updated: ${data.lastUpdated || 'Data source: ' + source}</p>
+                    </footer>
+                </div>
+            `;
+            
+            renderStatDock(data);
+
+            // Set initial theme selection in dropdown
+            const selector = document.getElementById('theme-selector');
+            if (selector && data.config?.currentTheme) {
+                selector.value = data.config.currentTheme;
+            }
+        }
+
+        async function init() {
+            try {
+                // Initialize globalData with default to prevent errors if fetch fails
+                appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                
+                const profileRes = await fetch('./conf/profile.json');
+                if (profileRes.ok) {
+                    const profileData = await profileRes.json();
+                    
+                    // Try fetch style.json
+                    try {
+                        const styleRes = await fetch('./conf/style.json');
+                        if (styleRes.ok) {
+                            profileData.config = await styleRes.json();
+                        } else {
+                            profileData.config = DEFAULT_DATA.config;
+                        }
+                    } catch (e) {
+                        profileData.config = DEFAULT_DATA.config;
+                    }
+                    
+                    // Merge timestamp from embedded data if missing in file (likely generated by build script)
+                    if (!profileData.lastUpdated && DEFAULT_DATA.lastUpdated) {
+                        profileData.lastUpdated = DEFAULT_DATA.lastUpdated;
+                    }
+                    
+                    appData = profileData;
+                    render(appData, "Loaded from profile.json");
+                } else {
+                    throw new Error('Profile not found');
+                }
+            } catch (err) {
+                // If local fetch fails (e.g. strict CORS), fallback to embedded data
+                // We ensure embedded data has the full theme structure too.
+                console.log("Using embedded data");
+                appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                render(appData, "Embedded Data");
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
