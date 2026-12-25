@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infographs | alhaol.github.io</title>
+<meta name="description" content="One-page visual summaries, made to be remembered.">
+<meta name="theme-color" content="#edf1f5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Infographs">
+<meta property="og:description" content="One-page visual summaries, made to be remembered.">
+<meta property="og:url" content="https://alhaol.github.io/apps/infographs/">
+<meta property="og:image" content="https://alhaol.github.io/assets/og-card.png">
+<link rel="icon" type="image/png" href="../../assets/ibrahim-image-circle.png">
+<style>
+:root{--ink:#17243d;--soft:#53627b;--line:#d3dce5;--bg:#edf1f5;--accent:#2f6388}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Roboto,system-ui,sans-serif}
+body.open{overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid #5b9bc7;outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding:16px 16px 48px}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px}
+h1{font-size:30px;line-height:1.15;margin-bottom:14px}
+#q{width:100%;max-width:420px;height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 16px;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:#fff;text-transform:capitalize}
+.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--accent)}
+.card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.card div{padding:10px 12px 12px}
+.card b{display:block;line-height:1.25}
+.card small{display:block;color:var(--soft);font-size:13px;margin-top:5px}
+.card small span{text-transform:capitalize}
+.card .ok{color:#2f7048}
+#empty{color:var(--soft);padding:28px 0}
+#view{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg)}
+.bar{display:flex;align-items:center;gap:4px;padding:4px 8px;background:#fff;border-bottom:1px solid var(--line)}
+.bar strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.bar button{width:44px;height:44px;border:0;border-radius:10px;background:none;display:grid;place-items:center;flex:none}
+.bar button:hover{background:var(--bg)}
+.bar button:disabled{opacity:.3;cursor:default}
+.bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#stage{flex:1;min-height:0;overflow:auto;display:flex}
+#stage img{display:block;margin:auto;width:100%;height:auto;cursor:zoom-in}
+@media(min-width:700px){#stage img{width:auto;height:auto;max-width:100%;max-height:100%}}
+#stage.zoom img{width:max(200vw,var(--w));max-width:none;max-height:none;cursor:zoom-out;flex:none}
+@media(min-width:700px){#stage.zoom img{width:var(--w)}}
+#info{position:absolute;right:0;bottom:0;width:100%;max-height:75%;overflow:auto;background:#fff;border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px 18px 26px;box-shadow:0 -8px 30px rgba(23,36,61,.18)}
+@media(min-width:700px){#info{top:53px;bottom:0;width:360px;max-height:none;border-radius:0;border-left:1px solid var(--line);border-top:0}}
+@media(min-width:700px){#stage:has(~ #info:not([hidden])){margin-right:360px}}
+#info h2{font-size:20px;line-height:1.25}
+#info p,#info ol,#info dl{margin-top:12px}
+#info ol{padding-left:22px}
+#info li{margin:4px 0}
+#info dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:15px}
+#info dt{color:var(--soft)}
+#info dd{overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acts>*{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;text-decoration:none;color:inherit}
+.acts .main{background:var(--ink);border-color:var(--ink);color:#fff}
+</style>
+</head>
+<body>
+<!-- LOGIN OVERLAY (do not modify — shared site-wide access gate, see CLAUDE.md) -->
+<div id="loginView" style="position:fixed;inset:0;z-index:9999;background:#030712;display:flex;align-items:center;justify-content:center;padding:1rem">
+  <div style="width:100%;max-width:360px;background:rgba(15,23,42,0.95);border:1px solid rgba(255,255,255,0.08);border-radius:1.25rem;padding:2rem;box-shadow:0 25px 50px -12px rgba(0,0,0,0.8)">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="width:3.5rem;height:3.5rem;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem">🔒</div>
+      <h2 style="color:white;font-size:1.25rem;font-weight:700;margin:0 0 0.25rem">Secure Access</h2>
+      <p style="color:#64748b;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;margin:0">Private App</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div>
+        <label style="display:block;color:#94a3b8;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem">Username</label>
+        <input type="text" id="loginUsername" placeholder="Enter username" autocomplete="username"
+          style="width:100%;background:#1e293b;border:1px solid #334155;color:white;border-radius:0.75rem;padding:0.75rem 1rem;font-size:0.875rem;outline:none;box-sizing:border-box;transition:border-color 0.2s"
+          onfocus="this.style.borderColor='#10b981'" onblur="this.style.borderColor='#334155'">
+      </div>
+      <div>
+        <label style="display:block;color:#94a3b8;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password"
+          style="width:100%;background:#1e293b;border:1px solid #334155;color:white;border-radius:0.75rem;padding:0.75rem 1rem;font-size:0.875rem;outline:none;box-sizing:border-box;transition:border-color 0.2s"
+          onfocus="this.style.borderColor='#10b981'" onblur="this.style.borderColor='#334155'"
+          onkeydown="if(event.key==='Enter')_login()">
+      </div>
+      <button onclick="_login()"
+        style="width:100%;background:#059669;color:white;font-weight:700;padding:0.75rem 1rem;border-radius:0.75rem;border:none;cursor:pointer;font-size:0.875rem;transition:background 0.2s;margin-top:0.25rem"
+        onmouseover="this.style.background='#10b981'" onmouseout="this.style.background='#059669'">
+        Unlock
+      </button>
+      <p id="loginError" style="display:none;text-align:center;color:#f87171;font-size:0.75rem;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:0.5rem;padding:0.5rem;margin:0">
+        Incorrect credentials. Try again.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <a class="back" href="../../links/">← Apps</a>
+  <h1>Infographs</h1>
+  <input id="q" type="search" placeholder="Search" aria-label="Search infographs">
+  <div class="chips" id="chips"></div>
+  <main class="grid" id="grid"></main>
+  <p id="empty" hidden></p>
+</div>
+
+<div id="view" role="dialog" aria-modal="true" aria-labelledby="vt" hidden>
+  <div class="bar">
+    <button id="close" aria-label="Back to all infographs"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+    <strong id="vt"></strong>
+    <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button id="toggle" aria-label="Details" aria-expanded="false" aria-controls="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+  </div>
+  <div id="stage"><img id="img" alt=""></div>
+  <aside id="info" aria-label="Details" hidden></aside>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'infographs-reviewed', items = [], cat = 'all', shown = [], cur = null, opener = null, inApp = false;
+  var seen = {};
+  try { seen = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function day(s) { return new Date(s + 'T00:00').toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+  function grid() {
+    var q = $('q').value.trim().toLowerCase();
+    shown = items.filter(function (x) {
+      return (cat === 'all' || x.category === cat) &&
+        [x.title, x.titleAr, x.summary, x.category].concat(x.tags, x.points).join(' ').toLowerCase().indexOf(q) >= 0;
+    });
+    $('grid').innerHTML = shown.map(function (x) {
+      return '<a class="card" href="#' + esc(x.slug) + '"><img src="thumbs/' + esc(x.slug) + '.webp" alt="" width="640" height="800" loading="lazy">' +
+        '<div><b>' + esc(x.title) + '</b><small><span>' + esc(x.category) + '</span> · ' + day(x.added) + '</small>' +
+        (seen[x.slug] ? '<small class="ok">✓ Reviewed ' + day(seen[x.slug]) + '</small>' : '') + '</div></a>';
+    }).join('');
+    $('empty').hidden = shown.length > 0;
+    $('empty').textContent = 'Nothing matches.';
+  }
+  function chips() {
+    var cats = ['all'].concat(items.map(function (x) { return x.category; }).filter(function (c, i, a) { return a.indexOf(c) === i; }).sort());
+    $('chips').hidden = cats.length < 3;
+    $('chips').innerHTML = cats.map(function (c) { return '<button data-c="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + '</button>'; }).join('');
+  }
+  function info() {
+    var x = cur, s = x.source;
+    $('info').innerHTML = '<h2>' + esc(x.title) + '</h2>' + (x.titleAr ? '<p lang="ar" dir="rtl">' + esc(x.titleAr) + '</p>' : '') +
+      '<p>' + esc(x.summary) + '</p><ol>' + x.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol>' +
+      '<dl>' + (s ? '<dt>Source</dt><dd>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title || s.url) + '</a>' : esc(s.title)) + (s.channel ? '<br>' + esc(s.channel) : '') + '</dd>' : '') +
+      '<dt>Added</dt><dd>' + day(x.added) + '</dd><dt>Tags</dt><dd>' + esc(x.tags.join(', ')) + '</dd>' +
+      '<dt>Size</dt><dd>' + x.width + ' × ' + x.height + '</dd>' + (seen[x.slug] ? '<dt>Reviewed</dt><dd>' + day(seen[x.slug]) + '</dd>' : '') + '</dl>' +
+      '<div class="acts"><button class="main" id="rev">✓ Reviewed today</button><a href="' + esc(encodeURI(x.original)) + '" download>Download original</a></div>';
+    $('rev').onclick = function () {
+      seen[x.slug] = today();
+      try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {}
+      grid(); details(false);
+    };
+  }
+  function details(on) { $('info').hidden = !on; $('toggle').setAttribute('aria-expanded', String(on)); if (on) info(); }
+  function list() { return shown.indexOf(cur) >= 0 ? shown : items; }
+  function step(n) { var l = list(), x = l[l.indexOf(cur) + n]; if (x) { history.replaceState(null, '', '#' + x.slug); route(); } }
+
+  function route() {
+    var slug = location.hash.slice(1);
+    cur = items.filter(function (x) { return x.slug === slug; })[0] || null;
+    var was = !$('view').hidden;
+    $('view').hidden = !cur;
+    document.body.classList.toggle('open', !!cur);
+    document.title = (cur ? cur.title : 'Infographs') + ' | alhaol.github.io';
+    if (!cur) { inApp = false; if (was && opener && opener.isConnected) opener.focus(); return; }
+    var im = $('img'), l = list(), i = l.indexOf(cur);
+    $('vt').textContent = cur.title;
+    im.removeAttribute('src');
+    im.width = cur.width; im.height = cur.height;
+    im.alt = cur.title + '. ' + cur.summary + ' ' + cur.points.join('; ');
+    im.src = 'web/' + cur.slug + '.webp';
+    $('stage').style.setProperty('--w', cur.width + 'px');
+    $('stage').className = ''; $('stage').scrollTo(0, 0);
+    $('prev').disabled = i <= 0; $('next').disabled = i >= l.length - 1;
+    details(false);
+    if (!was && $('loginView').style.display === 'none') $('close').focus();
+  }
+  function close() { if (inApp) history.back(); else { history.replaceState(null, '', location.pathname); route(); } }
+
+  $('q').oninput = grid;
+  $('chips').onclick = function (e) { var b = e.target.closest('button'); if (b) { cat = b.dataset.c; chips(); grid(); } };
+  $('grid').onclick = function (e) { var a = e.target.closest('a'); if (a) { opener = a; inApp = true; } };
+  $('close').onclick = close;
+  $('prev').onclick = function () { step(-1); };
+  $('next').onclick = function () { step(1); };
+  $('toggle').onclick = function () { details($('info').hidden); };
+  $('img').onclick = function (e) {
+    var st = $('stage'), r = this.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    st.classList.toggle('zoom');
+    r = this.getBoundingClientRect();
+    st.scrollTo(fx * r.width - st.clientWidth / 2, fy * r.height - st.clientHeight / 2);
+  };
+  document.addEventListener('keydown', function (e) {
+    if (!cur || $('loginView').style.display !== 'none') return;
+    if (e.key === 'Escape') { if ($('info').hidden) close(); else { details(false); $('toggle').focus(); } }
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  window.addEventListener('hashchange', route);
+
+  fetch('./data.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { items = d; chips(); grid(); route(); })
+    .catch(function () { $('empty').hidden = false; $('empty').textContent = 'Could not load the infographs. Reload to try again.'; });
+})();
+</script>
+<script>
+// Shared login gate — do not modify.
+function _login() {
+  var u = document.getElementById('loginUsername').value;
+  var p = document.getElementById('loginPassword').value;
+  if (u.toLowerCase() === 'ibrahim' && p === 'ibrahimwin') {
+    document.getElementById('loginView').style.display = 'none';
+  } else {
+    var err = document.getElementById('loginError');
+    err.style.display = 'block';
+    var inputs = [document.getElementById('loginUsername'), document.getElementById('loginPassword')];
+    inputs.forEach(function(el) {
+      el.style.borderColor = '#ef4444';
+      setTimeout(function() { el.style.borderColor = '#334155'; }, 1000);
+    });
+  }
+}
+document.getElementById('loginUsername').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') _login();
+});
+</script>
+</body>
+</html>
