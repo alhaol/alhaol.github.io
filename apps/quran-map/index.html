@@ -123,6 +123,38 @@
       background: rgba(51,65,85,.55); color: #e2e8f0; border: 1px solid rgba(255,255,255,.08); }
     .icon-btn:hover { background: rgba(71,85,105,.8); }
     .icon-btn:disabled { opacity: .35; cursor: default; }
+
+    /* ---- Print a ruku ---- */
+    @media (max-width: 639px) { #printBtn { display: none; } } /* phones use the button on each ruku */
+    .rk-print { display: inline-flex; vertical-align: middle; margin: -8px 0 -8px 2px; padding: 8px; color: inherit; opacity: .75; }
+    .rk-print:hover, .rk-print:focus-visible { opacity: 1; }
+    #printView { position: fixed; inset: 0; z-index: 80; display: none; flex-direction: column; background: #0b1222; }
+    #printView.open { display: flex; }
+    #pvBar label { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; font-weight: 600; color: #94a3b8; min-width: 0; }
+    #pvBar select { height: 34px; background: #1e293b; color: #f1f5f9; border: 1px solid #475569; border-radius: 9px; padding: 0 8px;
+      font-size: 13px; font-weight: 500; max-width: 100%; }
+    #pvBar select:focus-visible, #pvBar button:focus-visible { outline: 2px solid #fbbf24; outline-offset: 1px; }
+    #pvStage { flex: 1; min-height: 0; overflow: auto; padding: 14px; }
+    #sheetBox { margin: 0 auto; }
+    /* The sheet is laid out at true paper size and only scaled for the preview, so what is measured is what prints. */
+    #sheet { background: #fff; color: #000; transform-origin: 0 0; padding: 12mm 14mm; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+    #sheetHead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #000;
+      padding-bottom: 6px; margin-bottom: 10px; font-size: 15px; line-height: 1.7; }
+    #sheetHead [dir=ltr] { font: 500 12px/1.5 'Inter', sans-serif; }
+    #sheetText { direction: rtl; text-align: justify; text-align-last: center; }
+    #sheetText .p-bas { display: block; text-align: center; }
+    #sheetText .p-end { white-space: nowrap; }
+    #sheetText .p-num { font-family: 'Amiri Quran', serif; font-size: .8em; line-height: 1; margin: 0 .1em; }
+    #sheetText .p-juz { font-size: .5em; line-height: 1; border: 1px solid #000; border-radius: 99px; padding: 0 .7em; margin: 0 .4em; vertical-align: middle; white-space: nowrap; }
+    @media print {
+      html.printing, html.printing body { background: #fff !important; height: auto; padding: 0; overflow: visible; }
+      html.printing body > *:not(#printView), html.printing #pvBar { display: none !important; }
+      html.printing #printView { position: static; display: block; background: #fff; }
+      html.printing #pvStage { overflow: visible; padding: 0; }
+      html.printing #sheetBox { width: auto !important; height: auto !important; margin: 0; }
+      /* No bottom padding or fixed height: leaves spare room so no browser spills onto a blank second page. */
+      html.printing #sheet { transform: none !important; box-shadow: none; min-height: 0 !important; padding-bottom: 0; }
+    }
   </style>
 </head>
 <body>
@@ -193,7 +225,7 @@
 
 <div id="tip" class="glass-panel px-3 py-2 text-xs"></div>
 <div id="gloss" role="dialog" aria-label="Word note"></div>
-<div id="toast" class="glass-panel px-4 py-2 text-sm text-amber-200" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;opacity:0;transition:opacity .25s;pointer-events:none"></div>
+<div id="toast" class="glass-panel px-4 py-2 text-sm text-amber-200" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;opacity:0;transition:opacity .25s;pointer-events:none"></div>
 
 <div id="reader" role="dialog" aria-modal="true">
   <div id="readerBar" class="border-b border-white/10 bg-slate-900/90 px-3 py-2 flex flex-col gap-2">
@@ -212,6 +244,7 @@
         </div>
       </div>
       <div class="flex items-center gap-1">
+        <button class="icon-btn" id="printBtn" title="Print this ruku on one page (p)" aria-label="Print this ruku"><i data-lucide="printer" class="w-4 h-4"></i></button>
         <button class="icon-btn hidden" id="glossBtn" title="Word notes: click an underlined word for its meaning (w)"><i data-lucide="book-a" class="w-4 h-4"></i></button>
         <button class="icon-btn" id="zOut" title="Zoom out (−)"><i data-lucide="zoom-out" class="w-4 h-4"></i></button>
         <button id="zVal" class="text-xs font-semibold text-slate-300 w-12 text-center" title="Reset zoom (0)">100%</button>
@@ -221,6 +254,23 @@
     <div id="rkChips" class="flex gap-1.5 overflow-x-auto pb-0.5" dir="rtl"></div>
   </div>
   <div id="readerBody"><div class="page" id="page"></div></div>
+</div>
+
+<div id="printView" role="dialog" aria-modal="true" aria-label="Print ruku">
+  <div id="pvBar" class="border-b border-white/10 bg-slate-900 px-3 py-2 flex flex-wrap items-end gap-x-3 gap-y-2">
+    <button class="icon-btn" id="pvClose" title="Back to reading (Esc)" aria-label="Back to reading"><i data-lucide="x" class="w-4 h-4"></i></button>
+    <label>Ruku<select id="pvRuku"></select></label>
+    <label>Font<select id="pvFont"></select></label>
+    <label>Line spacing<select id="pvSpace"><option value="0.88">Tight</option><option value="1">Normal</option><option value="1.2">Wide</option></select></label>
+    <label>Paper<select id="pvPaper"><option value="letter">Letter</option><option value="a4">A4</option></select></label>
+    <div role="group" aria-label="Text size" class="flex items-center gap-1">
+      <button class="icon-btn" id="pvMinus" title="Smaller text" aria-label="Smaller text"><i data-lucide="minus" class="w-4 h-4"></i></button>
+      <button id="pvSize" class="text-xs font-semibold text-slate-200 text-center" style="width:82px;height:34px" title="Use the largest size that fits one page"></button>
+      <button class="icon-btn" id="pvPlus" title="Larger text" aria-label="Larger text"><i data-lucide="plus" class="w-4 h-4"></i></button>
+    </div>
+    <button class="btn-accent" id="pvPrint" style="padding:0 20px;height:34px;font-size:13px">Print</button>
+  </div>
+  <div id="pvStage"><div id="sheetBox"><div id="sheet"><div id="sheetIn"><div id="sheetHead"></div><div id="sheetText"></div></div></div></div></div>
 </div>
 
 <script>
@@ -509,6 +559,7 @@
     if (!state.glossOn) closeGloss(); syncGlossBtn();
   };
 
+  var PRINTER = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><path d="M6 14h12v7H6z"/></svg>';
   var observer = null;
   function showReader(n, ayah) {
     var s = state.data[n - 1], wasOpen = $('#reader').classList.contains('open') && state.current === n;
@@ -525,7 +576,7 @@
       s.rk.forEach(function (start, k) {
         var end = (k + 1 < s.rk.length ? s.rk[k + 1] : s.a.length) - 1, rc = RUKU[k % RUKU.length];
         h += '<section class="ruku" id="rk' + k + '" data-k="' + k + '" style="--rc:' + rc + '">' +
-          '<span class="rk-label">Ruku ' + (k + 1) + ' · Ayah ' + (start + 1) + (end > start ? '–' + (end + 1) : '') + '</span>' +
+          '<span class="rk-label">Ruku ' + (k + 1) + ' · Ayah ' + (start + 1) + (end > start ? '–' + (end + 1) : '') + ' <button class="rk-print" data-k="' + k + '" title="Print this ruku" aria-label="Print ruku ' + (k + 1) + '">' + PRINTER + '</button></span>' +
           '<span class="rk-label-ar">الركوع ' + arNum(k + 1) + '</span><p>';
         for (var i = start; i <= end; i++) {
           if (js[i]) h += '<span class="juz-mark" title="Juz ' + js[i] + ' begins"><bdi>الجزء ' + arNum(js[i]) + '</bdi> · <bdi dir="ltr">Juz ' + js[i] + '</bdi></span>';
@@ -593,12 +644,136 @@
   }
   function go(n) { if (n >= 1 && n <= 114) location.replace('#s=' + n); }
   function route() {
+    closePrint();
     var m = location.hash.match(/^#s=(\d+)(?::(\d+))?$/), n = m ? +m[1] : 0;
     if (state.data && n >= 1 && n <= 114) {
       var a = m[2] ? +m[2] : 0;
       showReader(n, a >= 1 && a <= state.data[n - 1].a.length ? a : 0);
     } else { state.pushed = false; hideReader(); }
   }
+
+  // ---- Print one ruku on one white page ----
+  // Every font here covers all the Uthmani marks in data.json; lh is the line height its stacked marks need.
+  // Amiri Quran draws a pause mark correctly only when it touches its word (join); the others expect the space.
+  var FONTS = [
+    { f: 'Amiri Quran', label: 'Amiri Quran (mushaf)', lh: 2.25, join: true },
+    { f: 'Scheherazade New', label: 'Scheherazade', lh: 1.95 },
+    { f: 'Noto Naskh Arabic', label: 'Noto Naskh', lh: 2.0 },
+    { f: 'Lateef', label: 'Lateef', lh: 1.75 },
+    { f: 'Harmattan', label: 'Harmattan', lh: 1.8 },
+    { f: 'Noto Sans Arabic', label: 'Noto Sans (modern)', lh: 2.0 }
+  ];
+  var PAPER = { letter: [816, 1056], a4: [793.7, 1122.5] }; // CSS px at 96 per inch
+  var MAX_PT = 36, MIN_PT = 8;
+  var pv = { k: 0, pt: null, fit: 0, font: 0, space: '1', paper: /-(US|CA|MX)$/i.test(navigator.language) ? 'letter' : 'a4', run: 0, title: '' };
+  try {
+    var saved = JSON.parse(localStorage.getItem('quranMap.print')) || {};
+    if (FONTS[saved.font]) pv.font = saved.font;
+    if (PAPER[saved.paper]) pv.paper = saved.paper;
+    if (/^(0\.88|1|1\.2)$/.test(saved.space)) pv.space = saved.space;
+  } catch (e) { /* defaults */ }
+  var pageRule = document.head.appendChild(document.createElement('style'));
+  $('#pvFont').innerHTML = FONTS.map(function (f, i) { return '<option value="' + i + '">' + f.label + '</option>'; }).join('');
+
+  function rukuRange(s, k) { return [s.rk[k], (k + 1 < s.rk.length ? s.rk[k + 1] : s.a.length) - 1]; }
+  function sheetHTML(s, k, join) {
+    var r = rukuRange(s, k), js = juzStarts(s), h = '';
+    if (k === 0 && s.n !== 1 && s.n !== 9) h += '<span class="p-bas">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>';
+    for (var i = r[0]; i <= r[1]; i++) {
+      // Keep the ayah number on the same line as the last word.
+      // A pause mark (U+06D6-06DC) must never wrap away from its word.
+      var t = s.a[i].replace(/ ([\u06D6-\u06DC])/g, (join ? '' : '\u00A0') + '$1'), cut = t.lastIndexOf(' ') + 1;
+      if (js[i]) h += '<span class="p-juz">الجزء ' + arNum(js[i]) + '</span>';
+      h += esc(t.slice(0, cut)) + '<span class="p-end">' + esc(t.slice(cut)) + (s.sj.indexOf(i) !== -1 ? ' ۩' : '') +
+        '<span class="p-num">﴿' + arNum(i + 1) + '﴾</span></span> ';
+    }
+    return h;
+  }
+  function setPt(pt) { $('#sheetText').style.fontSize = pt + 'pt'; }
+  function scaleSheet() {
+    var P = PAPER[pv.paper], st = $('#pvStage'), z = Math.min(1, (st.clientWidth - 28) / P[0]);
+    $('#sheet').style.transform = 'scale(' + z + ')';
+    $('#sheetBox').style.width = P[0] * z + 'px'; $('#sheetBox').style.height = P[1] * z + 'px';
+  }
+  function renderSheet() {
+    var s = state.data[state.current - 1], k = pv.k, r = rukuRange(s, k), F = FONTS[pv.font], P = PAPER[pv.paper], run = ++pv.run;
+    var sheet = $('#sheet'), body = sheetHTML(s, k, F.join);
+    pageRule.textContent = '@page { size: ' + (pv.paper === 'a4' ? 'A4' : 'letter') + ' portrait; margin: 0; }';
+    document.title = s.en + ' ' + s.n + ' - Ruku ' + (k + 1);
+    $('#pvPrint').disabled = true; $('#pvPrint').style.opacity = '.5';
+    // Measure only once the chosen font has arrived; a fallback font would give the wrong fit.
+    var want = '20px "' + F.f + '"';
+    var ready = Promise.all([document.fonts.load(want, s.a[r[0]]), document.fonts.load('20px "Amiri Quran"', '﴿١﴾'), document.fonts.load('500 12px Inter', 'Ruku')]);
+    var late = new Promise(function (ok) { setTimeout(function () { ok(null); }, 8000); });
+    return Promise.race([ready, late]).catch(function () { return null; }).then(function (got) {
+      if (run !== pv.run || !$('#printView').classList.contains('open')) return;
+      if (!got || !got[0].length) toast(F.label + ' could not be loaded; showing a standard font');
+      sheet.style.width = P[0] + 'px'; sheet.style.minHeight = P[1] + 'px';
+      sheet.style.fontFamily = '"' + F.f + '", "Amiri Quran", "Noto Naskh Arabic", serif';
+      $('#sheetHead').innerHTML = '<span dir="ltr">' + esc(s.en) + ' (' + s.n + ') · Ruku ' + (k + 1) + ' of ' + s.rk.length + ' · Ayah ' + (r[0] + 1) +
+        (r[1] > r[0] ? '–' + (r[1] + 1) : '') + '</span><span dir="rtl">سورة ' + esc(s.ar) + ' · الركوع ' + arNum(k + 1) + '</span>';
+      $('#sheetText').style.lineHeight = F.lh * pv.space;
+      $('#sheetText').innerHTML = body;
+      var cs = getComputedStyle(sheet), room = P[1] - 2 * parseFloat(cs.paddingTop), lo = MIN_PT * 4, hi = MAX_PT * 4;
+      while (lo < hi) { // largest quarter-point size whose text still fits the page
+        var mid = Math.ceil((lo + hi) / 2); setPt(mid / 4);
+        if ($('#sheetIn').offsetHeight <= room) lo = mid; else hi = mid - 1;
+      }
+      pv.fit = lo / 4;
+      showSize(); scaleSheet();
+      $('#pvPrint').disabled = false; $('#pvPrint').style.opacity = '';
+    });
+  }
+  function showSize() {
+    var pt = pv.pt == null ? pv.fit : Math.min(pv.pt, pv.fit);
+    setPt(pt);
+    $('#pvSize').textContent = pt + ' pt' + (pt === pv.fit ? ' max' : '');
+    $('#pvPlus').disabled = pt >= pv.fit; $('#pvMinus').disabled = pt <= MIN_PT;
+  }
+  function stepSize(d) {
+    var pt = pv.pt == null ? pv.fit : Math.min(pv.pt, pv.fit);
+    pt = d < 0 ? Math.ceil(pt) - 1 : Math.floor(pt) + 1;
+    pv.pt = pt >= pv.fit ? null : Math.max(MIN_PT, pt); showSize();
+  }
+  function currentRuku() {
+    var c = document.querySelector('#rkChips .rk-chip.on'); return c ? +c.dataset.k : 0;
+  }
+  function openPrint(k) {
+    var s = state.data[state.current - 1];
+    if (!$('#printFonts')) {
+      var l = document.createElement('link'); l.id = 'printFonts'; l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?' + FONTS.map(function (f) { return 'family=' + f.f.replace(/ /g, '+'); }).join('&') + '&display=swap';
+      pv.css = new Promise(function (ok) { l.onload = l.onerror = ok; setTimeout(ok, 6000); });
+      document.head.appendChild(l);
+    }
+    closeGloss();
+    pv.k = k; pv.pt = null; pv.title = document.title;
+    $('#pvRuku').innerHTML = s.rk.map(function (_, i) { var r = rukuRange(s, i); return '<option value="' + i + '">' + (i + 1) + ' (ayah ' + (r[0] + 1) + '–' + (r[1] + 1) + ')</option>'; }).join('');
+    $('#pvRuku').value = k; $('#pvFont').value = pv.font; $('#pvSpace').value = pv.space; $('#pvPaper').value = pv.paper;
+    $('#printView').classList.add('open'); document.documentElement.classList.add('printing');
+    $('#reader').inert = true; $('#pvPrint').disabled = true; $('#pvStage').scrollTop = 0; $('#pvClose').focus();
+    pv.css.then(function () { if ($('#printView').classList.contains('open')) renderSheet(); });
+  }
+  function closePrint() {
+    if (!$('#printView').classList.contains('open')) return;
+    $('#printView').classList.remove('open'); document.documentElement.classList.remove('printing');
+    pageRule.textContent = ''; document.title = pv.title; $('#reader').inert = false; $('#printBtn').focus({ preventScroll: true });
+  }
+  [['#pvFont', 'font'], ['#pvSpace', 'space'], ['#pvPaper', 'paper'], ['#pvRuku', 'k']].forEach(function (c) {
+    $(c[0]).onchange = function (e) {
+      pv[c[1]] = c[1] === 'font' || c[1] === 'k' ? +e.target.value : e.target.value;
+      localStorage.setItem('quranMap.print', JSON.stringify({ font: pv.font, space: pv.space, paper: pv.paper }));
+      renderSheet();
+    };
+  });
+  $('#pvMinus').onclick = function () { stepSize(-1); };
+  $('#pvPlus').onclick = function () { stepSize(1); };
+  $('#pvSize').onclick = function () { pv.pt = null; showSize(); };
+  $('#pvPrint').onclick = function () { window.print(); };
+  $('#pvClose').onclick = closePrint;
+  $('#printBtn').onclick = function () { openPrint(currentRuku()); };
+  $('#page').addEventListener('click', function (e) { var b = e.target.closest('.rk-print'); if (b) openPrint(+b.dataset.k); });
+  window.addEventListener('resize', function () { if ($('#printView').classList.contains('open')) scaleSheet(); });
 
   var toastT;
   function toast(msg) {
@@ -639,9 +814,11 @@
   $('#readerBody').addEventListener('touchend', function (e) { if (e.touches.length < 2) pinch = null; });
 
   document.addEventListener('keydown', function (e) {
+    if ($('#printView').classList.contains('open')) { if (e.key === 'Escape') closePrint(); return; }
     if (!$('#reader').classList.contains('open') || e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Escape') { if ($('#gloss').classList.contains('open')) closeGloss(); else closeReader(); }
     else if ((e.key === 'w' || e.key === 'W') && !$('#glossBtn').classList.contains('hidden')) $('#glossBtn').click();
+    else if (e.key === 'p' || e.key === 'P') $('#printBtn').click();
     else if (e.key === 'ArrowLeft') go(state.current + 1);
     else if (e.key === 'ArrowRight') go(state.current - 1);
     else if (e.key === '+' || e.key === '=') setZoom(state.zoom + 0.1);
